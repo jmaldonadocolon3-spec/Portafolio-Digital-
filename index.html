@@ -504,22 +504,31 @@
             </div>
             <span class="font-mono text-[10px] uppercase tracking-wider text-cyan-300 border border-cyan/20 bg-cyan/[0.06] rounded-md px-2 py-1">Oncology · PHSU</span>
           </div>
-          <h3 class="mt-5 text-xl font-semibold tracking-tight text-zinc-50">Oncology Research — PHSU</h3>
-          <p class="mt-2 text-[15px] leading-relaxed text-zinc-400" data-i18n="p.onc">Prostate cancer research volunteer applying wet-lab molecular biology techniques to study epigenetic and protein-level mechanisms.</p>
+          <h3 class="mt-5 text-xl font-semibold tracking-tight text-zinc-50" data-i18n="p.title">Oncology Research — PHSU</h3>
+          <p class="mt-2 text-[15px] leading-relaxed text-zinc-400" data-i18n="p.onc">Integrating wet-lab techniques with automated data pipelines for prostate cancer research at <span class="text-zinc-200">Ponce Health Sciences University (PHSU)</span>.</p>
 
-          <div class="mt-5 rounded-2xl border border-zinc-800/80 bg-obsidian p-4" aria-hidden="true">
-            <div class="flex items-center justify-between font-mono text-[10px] text-zinc-500"><span>CpG island · promoter</span><span class="text-zinc-600" data-i18n="p.illus">illustrative</span></div>
-            <div id="cpg" class="mt-3 flex flex-wrap gap-[5px]"></div>
-            <div class="mt-3 flex items-center gap-4 font-mono text-[10px] text-zinc-500">
-              <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-cyan"></span>5mC</span>
-              <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-full border border-zinc-600"></span>C</span>
-            </div>
+          <div class="mt-5 rounded-2xl border border-zinc-800/80 bg-obsidian p-4">
+            <div class="flex items-center justify-between font-mono text-[10px] text-zinc-500"><span>bench → data pipeline</span><span class="text-zinc-600" data-i18n="p.flow">workflow</span></div>
+            <ol class="mt-3 flex flex-wrap items-center gap-1.5 font-mono text-[10.5px]">
+              <li class="rounded-md border border-cyan/25 bg-cyan/[0.07] px-2 py-1 text-cyan-300" data-i18n="p.w1">Cell culture</li><li aria-hidden="true" class="text-zinc-700">→</li>
+              <li class="rounded-md border border-cyan/25 bg-cyan/[0.07] px-2 py-1 text-cyan-300">Docetaxel</li><li aria-hidden="true" class="text-zinc-700">→</li>
+              <li class="rounded-md border border-cyan/25 bg-cyan/[0.07] px-2 py-1 text-cyan-300">FACS</li><li aria-hidden="true" class="text-zinc-700">→</li>
+              <li class="rounded-md border border-emerald/25 bg-emerald/[0.07] px-2 py-1 text-emerald-300">pandas</li><li aria-hidden="true" class="text-zinc-700">→</li>
+              <li class="rounded-md border border-emerald/25 bg-emerald/[0.07] px-2 py-1 text-emerald-300" data-i18n="p.w5">Statistics</li>
+            </ol>
           </div>
 
-          <ul class="mt-4 space-y-2 text-sm">
-            <li class="flex items-center gap-2.5 text-zinc-300"><span class="h-1.5 w-1.5 rounded-full bg-cyan"></span>DNA Hypermethylation</li>
-            <li class="flex items-center gap-2.5 text-zinc-300"><span class="h-1.5 w-1.5 rounded-full bg-cyan"></span>Protein Extraction</li>
-            <li class="flex items-center gap-2.5 text-zinc-300"><span class="h-1.5 w-1.5 rounded-full bg-cyan"></span>Cell Culture &amp; Passage</li>
+          <p class="mt-5 font-mono text-[10px] uppercase tracking-wider text-cyan-300/80">Wet Lab</p>
+          <ul class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-sm text-zinc-300">
+            <li class="flex gap-2.5"><span class="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-cyan"></span><span data-i18n="p.l1">Cell culture maintenance &amp; passage</span></li>
+            <li class="flex gap-2.5"><span class="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-cyan"></span><span data-i18n="p.l2">Controlled docetaxel treatment</span></li>
+            <li class="flex gap-2.5"><span class="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-cyan"></span><span data-i18n="p.l3">Flow cytometry (FACS): viability &amp; response</span></li>
+            <li class="flex gap-2.5"><span class="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-cyan"></span><span data-i18n="p.l4">DNA hypermethylation studies</span></li>
+            <li class="flex gap-2.5"><span class="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-cyan"></span><span data-i18n="p.l5">Protein quantification</span></li>
+          </ul>
+          <p class="mt-4 font-mono text-[10px] uppercase tracking-wider text-emerald-300/80" data-i18n="p.autoH">Automation &amp; AI</p>
+          <ul class="mt-2 text-sm text-zinc-300">
+            <li class="flex gap-2.5"><span class="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-emerald"></span><span data-i18n="p.l6">Python (pandas) scripts that preprocess cytometer exports before statistical analysis</span></li>
           </ul>
           <div class="mt-6 lg:mt-auto lg:pt-6">
             <button type="button" id="openSummary" class="press inline-flex items-center justify-center gap-2 h-11 px-4 rounded-xl border border-cyan/30 bg-cyan/[0.08] text-cyan-300 text-sm font-semibold hover:bg-cyan/[0.14]">
@@ -603,11 +612,58 @@
             </div>
           </div>
         </article>
+
+        <!-- Bioinformatics & automation scripts -->
+        <article id="bioinfo" class="pc card lg:col-span-2 rounded-3xl border border-zinc-800/80 bg-graphite p-6 sm:p-7">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500" data-i18n="py.kicker">Bioinformatics &amp; Automation</p>
+              <h3 class="mt-1 text-xl font-semibold tracking-tight text-zinc-50" data-i18n="py.title">Lab scripts in Python</h3>
+            </div>
+            <span class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider rounded-md border border-emerald/25 bg-emerald/[0.06] px-2 py-1 text-emerald-300">
+              <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span data-i18n="py.badge">synthetic data · no PHI</span>
+            </span>
+          </div>
+          <p class="mt-2 text-[15px] leading-relaxed text-zinc-400 max-w-3xl" data-i18n="py.intro">Routine bench math and cytometer exports turned into reproducible code. Pure logic and synthetic data only — no patient information (HIPAA-safe).</p>
+
+          <div class="mt-5 rounded-2xl border border-zinc-800 bg-[#0b0b0e] overflow-hidden">
+            <div class="flex items-center gap-2 border-b border-zinc-800/80 pl-3 pr-2">
+              <div aria-hidden="true" class="hidden sm:flex gap-1.5 shrink-0 pr-2"><span class="h-2.5 w-2.5 rounded-full bg-zinc-700"></span><span class="h-2.5 w-2.5 rounded-full bg-zinc-700"></span><span class="h-2.5 w-2.5 rounded-full bg-zinc-700"></span></div>
+              <div id="pyTabs" role="tablist" aria-label="Python scripts" class="relative flex min-w-0 flex-1 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                <button type="button" role="tab" data-py="0" class="relative z-10 shrink-0 h-11 px-3 font-mono text-[11.5px] text-zinc-500 whitespace-nowrap transition-colors">docetaxel_dilution.py</button>
+                <button type="button" role="tab" data-py="1" class="relative z-10 shrink-0 h-11 px-3 font-mono text-[11.5px] text-zinc-500 whitespace-nowrap transition-colors">cell_seeding.py</button>
+                <button type="button" role="tab" data-py="2" class="relative z-10 shrink-0 h-11 px-3 font-mono text-[11.5px] text-zinc-500 whitespace-nowrap transition-colors">facs_cleaner.py</button>
+                <span id="pyInd" aria-hidden="true" class="nav-ind absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-cyan to-emerald"></span>
+              </div>
+              <button type="button" id="pyCopy" class="press shrink-0 inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-zinc-800 bg-graphite font-mono text-[11px] text-zinc-400 hover:text-zinc-100 hover:border-zinc-700" aria-label="Copy code">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-8A2.5 2.5 0 0 0 3 5.5v8A2.5 2.5 0 0 0 5.5 16H8"/></svg>
+                <span class="hidden sm:inline" data-i18n="py.copy">Copy</span>
+              </button>
+            </div>
+            <p id="pyDesc" class="px-4 pt-3 pb-1 text-[13px] leading-relaxed text-zinc-400"></p>
+            <div id="pyCode" role="tabpanel" tabindex="0" class="relative grid grid-cols-[auto_minmax(0,1fr)] max-h-[460px] overflow-auto overscroll-contain font-mono text-[11.5px] sm:text-[12.5px] leading-[1.7] pb-3 pt-2 outline-none focus-visible:ring-1 focus-visible:ring-cyan/40">
+              <pre id="pyGutter" aria-hidden="true" class="sticky left-0 z-10 select-none bg-[#0b0b0e] pl-4 pr-3 text-right text-zinc-700"></pre>
+              <pre class="pr-5 w-max"><code id="pyLines" class="text-zinc-300"></code></pre>
+            </div>
+          </div>
+
+          <div class="mt-3 rounded-2xl border border-zinc-800 bg-obsidian overflow-hidden">
+            <div class="flex items-center justify-between gap-3 pl-4 pr-2 h-11 border-b border-zinc-800/80">
+              <span class="font-mono text-[11px] text-zinc-500 truncate">terminal · <span data-i18n="py.out">sample output</span></span>
+              <button type="button" id="pyRun" class="press shrink-0 inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-emerald text-zinc-950 text-[12px] font-semibold hover:bg-emerald-400 disabled:opacity-60 disabled:pointer-events-none">
+                <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg>
+                <span data-i18n="py.run">Run</span>
+              </button>
+            </div>
+            <pre id="pyOut" class="px-4 py-3 font-mono text-[11px] sm:text-[12px] leading-[1.65] text-zinc-300 overflow-x-auto min-h-[8.5rem]" aria-live="polite"></pre>
+          </div>
+        </article>
       </div>
 
       <!-- Panel 1: certifications -->
       <div id="panel-1" role="tabpanel" aria-labelledby="tab-1" class="grid grid-cols-1 md:grid-cols-2 gap-4" hidden>
-        <button type="button" data-cert="assets/harvard-cert.png" data-title="Harvard Medical School — Stem Cell Medicine: Parkinson's Disease"
+        <button type="button" data-cert="assets/harvard-cert.png" data-desc="cert.hDesc" data-title="Harvard Medical School — Stem Cell Medicine: Parkinson's Disease"
           class="pc cert-card press card card-glow text-left rounded-3xl border border-zinc-800/80 bg-graphite p-4 sm:p-5" style="--glow: rgba(6,182,212,0.10)">
           <div class="overflow-hidden rounded-2xl border border-zinc-800 bg-[#f7f3ea] aspect-[16/10]">
             <img src="assets/harvard-cert.png" alt="" decoding="async" class="cert-img h-full w-full object-cover object-[50%_18%]" />
@@ -619,10 +675,11 @@
               <span class="rounded-md border border-cyan/20 bg-cyan/[0.06] px-1.5 py-0.5 text-cyan-300">2.00 Credits · AMA PRA Cat. 1™</span>
               <span class="rounded-md border border-zinc-800 px-1.5 py-0.5 text-zinc-500" data-i18n="cert.dec">Dec 2026</span>
             </div>
+            <p class="mt-2.5 text-[13px] leading-relaxed text-zinc-400" data-i18n="cert.hDesc">Advanced foundations in regenerative medicine that deepen my understanding of cellular and neurodegenerative processes, widening my scientific range.</p>
             <p class="cert-cta mt-3 text-xs text-zinc-500 transition-colors" data-i18n="cert.view">View certificate →</p>
           </div>
         </button>
-        <button type="button" data-cert="assets/stanford-cert.png" data-title="Stanford University School of Medicine — Hypertension in Primary Care"
+        <button type="button" data-cert="assets/stanford-cert.png" data-desc="cert.sDesc" data-title="Stanford University School of Medicine — Hypertension in Primary Care"
           class="pc cert-card press card card-glow text-left rounded-3xl border border-zinc-800/80 bg-graphite p-4 sm:p-5" style="--glow: rgba(6,182,212,0.10)">
           <div class="overflow-hidden rounded-2xl border border-zinc-800 bg-white aspect-[16/10]">
             <img src="assets/stanford-cert.png" alt="" decoding="async" class="cert-img h-full w-full object-cover object-[50%_10%]" />
@@ -635,6 +692,7 @@
               <span class="rounded-md border border-zinc-800 px-1.5 py-0.5 text-zinc-500">Event ID 49147</span>
               <span class="rounded-md border border-zinc-800 px-1.5 py-0.5 text-zinc-500" data-i18n="cert.sep">Sep 2026</span>
             </div>
+            <p class="mt-2.5 text-[13px] leading-relaxed text-zinc-400" data-i18n="cert.sDesc">Solid grounding in comprehensive clinical management and cardiovascular risk reduction, complementing my view of pathophysiology to understand the surgical patient holistically — beyond oncology.</p>
             <p class="cert-cta mt-3 text-xs text-zinc-500 transition-colors" data-i18n="cert.view">View certificate →</p>
           </div>
         </button>
@@ -643,23 +701,23 @@
       <!-- Panel 2: skills -->
       <div id="panel-2" role="tabpanel" aria-labelledby="tab-2" class="grid grid-cols-1 lg:grid-cols-2 gap-4" hidden>
         <div class="pc rounded-3xl border border-zinc-800/80 bg-graphite p-5 sm:p-6">
-          <div class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-cyan shadow-[0_0_10px_#06B6D4]"></span><h3 class="text-sm font-semibold text-zinc-100">Biomedical &amp; Wet Lab</h3></div>
+          <div class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-cyan shadow-[0_0_10px_#06B6D4]"></span><h3 class="text-sm font-semibold text-zinc-100" data-i18n="s.h1">Biomedical &amp; Wet Lab</h3></div>
           <div class="mt-4 grid grid-cols-2 gap-2.5">
-            <div class="magnetic rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-cyan-300">EPIGEN</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug" data-i18n="s.1">DNA Hypermethylation</p></div>
-            <div class="magnetic rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-cyan-300">PROT</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug" data-i18n="s.2">Protein Extraction</p></div>
-            <div class="magnetic rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-cyan-300">CELL</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug" data-i18n="s.3">Cell Culture</p></div>
-            <div class="magnetic rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-cyan-300">ONCO</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug" data-i18n="s.4">Molecular Oncology</p></div>
+            <div class="magnetic rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-cyan-300">FACS</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug" data-i18n="s.1">Flow Cytometry (FACS)</p></div>
+            <div class="magnetic rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-cyan-300">CELL</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug" data-i18n="s.2">Cell Culture &amp; Passaging</p></div>
+            <div class="magnetic rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-cyan-300">DTX</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug" data-i18n="s.3">Docetaxel Assays</p></div>
+            <div class="magnetic rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-cyan-300">EPIGEN · PROT</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug" data-i18n="s.4">DNA Hypermethylation &amp; Proteins</p></div>
           </div>
         </div>
         <div class="pc rounded-3xl border border-zinc-800/80 bg-graphite p-5 sm:p-6">
-          <div class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-emerald shadow-[0_0_10px_#10B981]"></span><h3 class="text-sm font-semibold text-zinc-100">AI &amp; Tech Stack</h3></div>
+          <div class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-emerald shadow-[0_0_10px_#10B981]"></span><h3 class="text-sm font-semibold text-zinc-100" data-i18n="s.h2">AI &amp; Tech Stack</h3></div>
           <div class="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-            <div class="magnetic rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-emerald-300">.py</p><p class="mt-6 text-[13px] font-semibold text-zinc-100">Python</p></div>
-            <div class="magnetic rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-emerald-300">AI</p><p class="mt-6 text-[13px] font-semibold text-zinc-100">Claude Code</p></div>
-            <div class="magnetic rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-emerald-300">FLOW</p><p class="mt-6 text-[13px] font-semibold text-zinc-100">Make</p></div>
-            <div class="magnetic rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-emerald-300">HTTP</p><p class="mt-6 text-[13px] font-semibold text-zinc-100">REST APIs</p></div>
-            <div class="magnetic rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-emerald-300">BOTS</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug">WhatsApp / Telegram Bots</p></div>
-            <div class="magnetic rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-emerald-300">AGENTS</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug">Multi-Agent Systems</p></div>
+            <div class="magnetic rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-emerald-300">.py</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug">Python &amp; Pandas</p></div>
+            <div class="magnetic rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-emerald-300">AI</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug" data-i18n="s.6">AI Automation</p></div>
+            <div class="magnetic rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-emerald-300">CLI</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug">Claude Code</p></div>
+            <div class="magnetic rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-emerald-300">HTTP</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug">Make &amp; REST APIs</p></div>
+            <div class="magnetic rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-emerald-300">BOTS</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug" data-i18n="s.9">WhatsApp / Telegram Bots</p></div>
+            <div class="magnetic rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-emerald-300">AGENTS</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug" data-i18n="s.10">Multi-Agent Systems</p></div>
           </div>
         </div>
       </div>
@@ -713,7 +771,7 @@
             <span class="grid place-items-center h-10 w-10 rounded-xl bg-cyan/10 border border-cyan/25 text-cyan">
               <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
             </span>
-            <div class="mt-4 min-w-0 w-full"><p class="text-sm font-semibold text-zinc-100">Email</p><p class="font-mono text-[10px] text-emerald-300/80" data-i18n="ct.tap">tap to copy</p><p class="font-mono text-[10.5px] text-zinc-500 break-all">Jmaldonadocolon3@pucpr.edu</p></div>
+            <div class="mt-4 min-w-0 w-full"><p class="text-sm font-semibold text-zinc-100">Email</p><p class="mt-0.5 inline-flex max-w-full items-center gap-1 whitespace-nowrap font-mono text-[clamp(8.5px,2.6vw,10px)] text-emerald-300/90"><svg class="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-8A2.5 2.5 0 0 0 3 5.5v8A2.5 2.5 0 0 0 5.5 16H8"/></svg><span data-i18n="ct.tap">tap to copy</span></p><p class="font-mono text-[10.5px] text-zinc-500 break-all">Jmaldonadocolon3@pucpr.edu</p></div>
           </button>
           <a href="Juan_Maldonado_Colon.vcf" download="Juan_Maldonado_Colon.vcf" class="lift card rounded-3xl border border-zinc-800/80 bg-graphite p-5 flex flex-col justify-between min-h-[150px]">
             <span class="grid place-items-center h-10 w-10 rounded-xl bg-zinc-100 text-zinc-950">
@@ -760,6 +818,133 @@
     <span id="toastMsg"></span>
   </div>
 
+  <!-- Python sources (rendered + highlighted by JS) -->
+  <script type="text/plain" id="py-src-0">
+"""Docetaxel working-solution planner (C1·V1 = C2·V2) — synthetic example."""
+
+CONC = {"mM": 1e-3, "uM": 1e-6, "nM": 1e-9}
+VOL = {"mL": 1e-3, "uL": 1e-6}
+MIN_PIPETTE_UL = 1.0  # below this, pipetting error dominates
+
+
+def docetaxel_dilution(stock, stock_unit, final, final_unit, volume, vol_unit="mL"):
+    c1, c2 = stock * CONC[stock_unit], final * CONC[final_unit]
+    v2 = volume * VOL[vol_unit]
+    if not 0 < c2 < c1:
+        raise ValueError("Final concentration must be > 0 and below the stock.")
+
+    v1 = c2 * v2 / c1                      # stock volume
+    plan = {
+        "stock_uL": round(v1 / VOL["uL"], 3),
+        "solvent_uL": round((v2 - v1) / VOL["uL"], 3),
+        "dilution_factor": round(c1 / c2),
+        "dmso_pct": round(100 * v1 / v2, 4),  # stock prepared in DMSO
+    }
+    if plan["stock_uL"] < MIN_PIPETTE_UL:  # suggest a 1:100 intermediate
+        mid = stock / 100
+        plan["intermediate"] = f"{mid:g} {stock_unit} (1:100)"
+        plan["stock_uL"] = round(c2 * v2 / (c1 / 100) / VOL["uL"], 3)
+        plan["solvent_uL"] = round((v2 - plan["stock_uL"] * VOL["uL"]) / VOL["uL"], 3)
+    return plan
+
+
+if __name__ == "__main__":
+    # 10 mM stock → 50 nM in 10 mL of complete medium
+    for key, value in docetaxel_dilution(10, "mM", 50, "nM", 10).items():
+        print(f"{key:>16}: {value}")
+</script>
+  <script type="text/plain" id="py-src-1">
+"""Cell-seeding calculator from a hemocytometer count — synthetic example."""
+
+# plate format: (growth area cm², medium per well mL)
+PLATES = {"6-well": (9.6, 2.0), "12-well": (3.9, 1.0),
+          "24-well": (1.9, 0.5), "96-well": (0.32, 0.1)}
+
+
+def cell_seeding(cells_per_ml, viability_pct, cells_per_cm2,
+                 plate="6-well", wells=6, overage=0.10):
+    area, medium_per_well = PLATES[plate]
+    viable_per_ml = cells_per_ml * viability_pct / 100
+    n = wells * (1 + overage)              # extra volume for pipetting loss
+
+    total_cells = cells_per_cm2 * area * n
+    total_ml = medium_per_well * n
+    suspension_ml = total_cells / viable_per_ml
+    if suspension_ml > total_ml:
+        raise ValueError("Suspension too dilute: spin down and resuspend.")
+
+    return {
+        "cells_per_well": f"{cells_per_cm2 * area:,.0f}",
+        "suspension_mL": round(suspension_ml, 3),
+        "medium_mL": round(total_ml - suspension_ml, 3),
+        "total_mL": round(total_ml, 2),
+    }
+
+
+if __name__ == "__main__":
+    # 1.2e6 cells/mL at 94 % viability → 2e4 cells/cm² in a 6-well plate
+    for key, value in cell_seeding(1.2e6, 94, 2e4).items():
+        print(f"{key:>15}: {value}")
+</script>
+  <script type="text/plain" id="py-src-2">
+"""Clean a synthetic flow-cytometry (FACS) export with pandas."""
+import numpy as np
+import pandas as pd
+
+SATURATED = 262_143  # 18-bit detector ceiling
+
+
+def make_synthetic_export(path, n=600, seed=7):
+    rng = np.random.default_rng(seed)
+    cond = rng.choice(["control", "dtx_10nM", "dtx_50nM"], n)
+    shift = pd.Series(cond).map({"control": 0, "dtx_10nM": .6, "dtx_50nM": 1.2})
+    df = pd.DataFrame({
+        "event_id": [f"E{i:04d}" for i in range(n)],
+        "condition": cond,
+        "FSC-A": rng.normal(85_000, 12_000, n),
+        "SSC-A": rng.normal(40_000, 8_000, n),
+        "FITC-A (Annexin V)": rng.lognormal(6.0 + shift, 0.5),
+        "PI-A": rng.lognormal(5.5 + shift * 0.8, 0.6),
+    })
+    df.loc[rng.choice(n, 12, replace=False), "FITC-A (Annexin V)"] = np.nan
+    df.loc[rng.choice(n, 6, replace=False), "FSC-A"] = SATURATED
+    df.to_csv(path, index=False)
+
+
+def clean_facs(path):
+    df = pd.read_csv(path)
+    df.columns = (df.columns.str.replace(r"\s*\(.*\)", "", regex=True)
+                  .str.replace("-", "_").str.lower())
+    raw = len(df)
+
+    df = df.dropna()                                   # null events
+    df = df[df["fsc_a"] < SATURATED]                   # saturated events
+    q1, q3 = df["fsc_a"].quantile([.25, .75])
+    df = df[df["fsc_a"].between(q1 - 1.5 * (q3 - q1),  # debris / doublets
+                                q3 + 1.5 * (q3 - q1))].copy()
+
+    for ch in ["fitc_a", "pi_a"]:                      # log + z-score
+        log = np.log10(df[ch].clip(lower=1))
+        df[f"{ch}_z"] = (log - log.mean()) / log.std()
+
+    pi_gate = df.loc[df["condition"] == "control", "pi_a"].quantile(.95)
+    df["viable"] = df["pi_a"] < pi_gate
+
+    summary = df.groupby("condition").agg(
+        events=("event_id", "count"),
+        viability_pct=("viable", lambda s: 100 * s.mean()),
+        annexin_median=("fitc_a", "median"),
+    ).round(1)
+    return summary, raw, len(df)
+
+
+if __name__ == "__main__":
+    make_synthetic_export("facs_export_synthetic.csv")
+    summary, raw, kept = clean_facs("facs_export_synthetic.csv")
+    print(f"events: {raw} raw → {kept} clean ({raw - kept} removed)\n")
+    print(summary.to_string())
+</script>
+
   <script>
   (() => {
     'use strict';
@@ -796,14 +981,26 @@
       'stat.ord': 'er', 'stat.1': 'Año', 'stat.1s': 'Ciencias Biomédicas &amp; Investigación PHSU', 'stat.2': 'Créditos',
       'stat.3': 'Activo', 'stat.3s': 'Automatización Multi-Agente',
       'sc.kicker': '// Trabajo seleccionado', 'tab.0': 'Proyectos &amp; Lab', 'tab.1': 'Certificaciones', 'tab.2': 'Skills &amp; Wet Lab',
-      'p.onc': 'Voluntario de investigación en cáncer de próstata aplicando técnicas de biología molecular de wet lab para estudiar mecanismos epigenéticos y proteicos.',
-      'p.illus': 'ilustrativo', 'p.summary': 'Ver resumen técnico',
+      'p.title': 'Investigación Oncológica — PHSU',
+      'p.onc': 'Integración de técnicas de laboratorio húmedo con flujos de datos automatizados para la investigación del cáncer de próstata en <span class="text-zinc-200">Ponce Health Sciences University (PHSU)</span>.',
+      'p.flow': 'flujo de trabajo', 'p.w1': 'Cultivo celular', 'p.w5': 'Estadística',
+      'p.l1': 'Mantenimiento y pasaje de cultivos celulares', 'p.l2': 'Administración controlada de docetaxel',
+      'p.l3': 'Citometría de flujo (FACS): viabilidad y respuesta', 'p.l4': 'Estudios de hipermetilación de ADN', 'p.l5': 'Cuantificación de proteínas',
+      'p.autoH': 'Automatización &amp; IA', 'p.l6': 'Scripts en Python (pandas) que preprocesan las exportaciones del citómetro antes del análisis estadístico',
+      'p.summary': 'Ver resumen técnico',
+      'py.kicker': 'Bioinformática &amp; Automatización', 'py.title': 'Scripts de laboratorio en Python', 'py.badge': 'datos sintéticos · sin PHI',
+      'py.intro': 'Cálculos rutinarios de mesa y exportaciones del citómetro convertidos en código reproducible. Solo lógica pura y datos sintéticos — sin información de pacientes (compatible con HIPAA).',
+      'py.copy': 'Copiar', 'py.out': 'salida de ejemplo', 'py.run': 'Ejecutar',
       'p.msv': 'Negocio digital de decants operado de extremo a extremo por agentes de IA especializados conectados a Python, Claude Code, Make, APIs, WhatsApp y Telegram.',
       'f.0': 'Cliente', 'f.1': 'Agentes IA', 'f.idle': 'pulsa simular para ejecutar el pipeline',
       'c.kicker': 'Mini-herramienta de laboratorio', 'c.title': 'Calculadora de Diluciones', 'c.solve': 'Resolver para', 'c.result': 'Resultado',
       'c.disc': 'Herramienta educativa. Verifica siempre según el protocolo de tu laboratorio.',
       'cert.dec': 'Dic 2026', 'cert.sep': 'Sep 2026', 'cert.view': 'Ver certificado →',
-      's.1': 'Hipermetilación de ADN', 's.2': 'Extracción de Proteínas', 's.3': 'Cultivo Celular', 's.4': 'Oncología Molecular',
+      'cert.hDesc': 'Fundamentos avanzados en medicina regenerativa aplicables a mi comprensión de los procesos celulares y neurodegenerativos, ampliando mi espectro científico.',
+      'cert.sDesc': 'Bases sólidas en el manejo clínico integral y la reducción de riesgos cardiovasculares, complementando mi visión de la fisiopatología para comprender al paciente quirúrgico de forma holística — más allá de la oncología.',
+      's.h1': 'Biomédica &amp; Wet Lab', 's.h2': 'IA &amp; Stack Tecnológico',
+      's.1': 'Citometría de Flujo (FACS)', 's.2': 'Cultivo Celular y Pasajes', 's.3': 'Ensayos con Docetaxel', 's.4': 'Hipermetilación de ADN y Proteínas',
+      's.6': 'Automatización con IA', 's.9': 'Bots de WhatsApp / Telegram', 's.10': 'Sistemas Multi-Agente',
       'ct.kicker': '// Contacto', 'ct.title': 'Construyamos algo <span class="grad-cyan">científico</span> &amp; <span class="grad-emerald">inteligente</span>.',
       'ct.name': 'Tu nombre', 'ct.namePh': 'Tu nombre', 'ct.msg': 'Mensaje', 'ct.msgPh': 'Hola Juan, me encantaría colaborar en…',
       'ct.via': 'Enviar por', 'ct.note': 'Abre WhatsApp (939-332-4625) o tu app de correo con el mensaje ya formateado.',
@@ -818,7 +1015,7 @@
         log: ['client → new WhatsApp message received', 'agents.route(intent="order") → sales_agent', 'make.scenario → inventory ✓ · payment link ✓', 'whatsapp.send ✓  telegram.notify(owner) ✓'],
         chatIn: 'Hi! Do you have 10 ml decants available? 👀',
         chatOut: 'Hi! 👋 Yes — 5 ml and 10 ml decants are in stock. I just sent you the catalog and a secure payment link. Want me to reserve one for you?',
-        summaryTitle: 'Technical summary — Oncology Research (PHSU)',
+        summaryTitle: 'Technical summary — Oncology Research (PHSU)', codeCopied: 'Code copied',
         calc: { c1: 'Stock concentration', v1: 'Stock volume', c2: 'Final concentration', v2: 'Final volume', unknown: 'unknown', family: 'C₁ and C₂ must use the same unit type (molar, % or X).', notDil: '⚠ C₂ > C₁: this is not a dilution.', add: (x, u) => `Add ${x} ${u} of diluent.`, factor: (x) => `Dilution factor 1:${x}` },
       },
       es: {
@@ -829,25 +1026,50 @@
         log: ['cliente → nuevo mensaje de WhatsApp recibido', 'agents.route(intent="pedido") → agente_ventas', 'make.scenario → inventario ✓ · enlace de pago ✓', 'whatsapp.send ✓  telegram.notify(dueño) ✓'],
         chatIn: '¡Hola! ¿Tienen decants de 10 ml disponibles? 👀',
         chatOut: '¡Hola! 👋 Sí, tenemos decants de 5 ml y 10 ml en stock. Te acabo de enviar el catálogo y un enlace de pago seguro. ¿Quieres que te reserve uno?',
-        summaryTitle: 'Resumen técnico — Investigación Oncológica (PHSU)',
+        summaryTitle: 'Resumen técnico — Investigación Oncológica (PHSU)', codeCopied: 'Código copiado',
         calc: { c1: 'Concentración stock', v1: 'Volumen de stock', c2: 'Concentración final', v2: 'Volumen final', unknown: 'incógnita', family: 'C₁ y C₂ deben usar el mismo tipo de unidad (molar, % o X).', notDil: '⚠ C₂ > C₁: no es una dilución.', add: (x, u) => `Añade ${x} ${u} de diluyente.`, factor: (x) => `Factor de dilución 1:${x}` },
       },
     };
-    const summaryCard = (tag, title, body) => `<div class="rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-cyan-300">${tag}</p><p class="mt-2 text-sm font-semibold text-zinc-100">${title}</p><p class="mt-1 text-[13px] text-zinc-500">${body}</p></div>`;
+    const summaryCard = (accent, tag, title, body) => `<div class="rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-${accent}-300">${tag}</p><p class="mt-2 text-sm font-semibold text-zinc-100">${title}</p><p class="mt-1 text-[13px] leading-relaxed text-zinc-500">${body}</p></div>`;
+    const sectionH = (accent, txt) => `<p class="font-mono text-[11px] uppercase tracking-wider text-${accent}-300/80">${txt}</p>`;
     const summaryHTML = (L) => `
-      <div class="space-y-5 text-[15px] leading-relaxed text-zinc-400 p-1 sm:p-2">
-        <div class="flex flex-wrap gap-1.5 font-mono text-[10.5px]"><span class="rounded-md border border-cyan/25 bg-cyan/[0.07] px-2 py-1 text-cyan-300">Ponce Health Sciences University</span><span class="rounded-md border border-zinc-800 px-2 py-1 text-zinc-500">${L.tag}</span><span class="rounded-md border border-zinc-800 px-2 py-1 text-zinc-500">Wet lab</span></div>
-        <div><p class="font-mono text-[11px] uppercase tracking-wider text-zinc-500">${L.roleH}</p><p class="mt-1">${L.role}</p></div>
-        <div class="grid sm:grid-cols-3 gap-3">${L.cards.map((c) => summaryCard(...c)).join('')}</div>
-        <div><p class="font-mono text-[11px] uppercase tracking-wider text-zinc-500">${L.skillsH}</p><p class="mt-1">${L.skills}</p></div>
+      <div class="space-y-6 text-[15px] leading-relaxed text-zinc-400 p-1 sm:p-2">
+        <div class="flex flex-wrap gap-1.5 font-mono text-[10.5px]"><span class="rounded-md border border-cyan/25 bg-cyan/[0.07] px-2 py-1 text-cyan-300">Ponce Health Sciences University</span><span class="rounded-md border border-zinc-800 px-2 py-1 text-zinc-500">${L.tag}</span><span class="rounded-md border border-zinc-800 px-2 py-1 text-zinc-500">Wet lab × Python</span></div>
+        <div>${sectionH('zinc', L.focusH)}<p class="mt-1.5">${L.focus}</p></div>
+        <div>${sectionH('cyan', L.wetH)}<div class="mt-2.5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">${L.wet.map((c) => summaryCard('cyan', ...c)).join('')}</div></div>
+        <div>${sectionH('emerald', L.autoH)}
+          <div class="mt-2.5 rounded-2xl border border-emerald/20 bg-emerald/[0.04] p-4">
+            <p>${L.auto}</p>
+            <ol class="mt-3 flex flex-wrap items-center gap-1.5 font-mono text-[10.5px]">${L.steps.map((s, i) => `${i ? '<li aria-hidden="true" class="text-zinc-700">→</li>' : ''}<li class="rounded-md border border-emerald/25 bg-emerald/[0.07] px-2 py-1 text-emerald-300">${s}</li>`).join('')}</ol>
+          </div>
+        </div>
+        <p class="font-mono text-[11px] text-zinc-600">${L.note}</p>
       </div>`;
     const SUMMARY = {
-      en: { tag: 'Prostate cancer', roleH: 'Role', role: 'Research volunteer supporting a prostate cancer laboratory: preparing samples, following molecular-biology protocols and keeping rigorous lab records.',
-        cards: [['EPIGENETICS', 'DNA Hypermethylation', 'Study of CpG methylation at gene promoters — an epigenetic mechanism linked to gene silencing in cancer.'], ['PROTEOMICS', 'Protein Extraction', 'Cell lysis and protein isolation to prepare samples for downstream analysis.'], ['CELL BIOLOGY', 'Cell Culture &amp; Passage', 'Maintaining cell lines with sterile technique: feeding, passaging and monitoring confluence.']],
-        skillsH: 'Skills built', skills: 'Aseptic technique, protocol discipline, data recording and scientific reasoning — the same analytical approach I apply to designing automation systems.' },
-      es: { tag: 'Cáncer de próstata', roleH: 'Rol', role: 'Voluntario de investigación apoyando un laboratorio de cáncer de próstata: preparación de muestras, ejecución de protocolos de biología molecular y registro riguroso del trabajo de laboratorio.',
-        cards: [['EPIGENÉTICA', 'Hipermetilación de ADN', 'Estudio de la metilación CpG en promotores génicos — un mecanismo epigenético asociado al silenciamiento de genes en cáncer.'], ['PROTEÓMICA', 'Extracción de Proteínas', 'Lisis celular y aislamiento de proteínas para preparar muestras para análisis posteriores.'], ['BIOLOGÍA CELULAR', 'Pasaje y Cultivo Celular', 'Mantenimiento de líneas celulares con técnica estéril: cambio de medio, pasaje y monitoreo de confluencia.']],
-        skillsH: 'Habilidades desarrolladas', skills: 'Técnica aséptica, disciplina de protocolos, registro de datos y razonamiento científico — el mismo enfoque analítico que aplico al diseñar sistemas de automatización.' },
+      en: { tag: 'Prostate cancer',
+        focusH: 'Focus', focus: 'Integrating wet-lab techniques with automated data pipelines for prostate cancer research at Ponce Health Sciences University (PHSU).',
+        wetH: 'Wet Lab',
+        wet: [['CELL BIOLOGY', 'Cell culture &amp; passage', 'Maintaining and passaging cell lines under sterile technique, monitoring confluence and culture health.'],
+              ['CHEMOTHERAPY', 'Docetaxel treatment', 'Controlled administration of the chemotherapeutic agent docetaxel to cell cultures following the experimental design.'],
+              ['FACS', 'Flow cytometry', 'Flow cytometry analysis to evaluate cell viability and treatment response.'],
+              ['EPIGENETICS', 'DNA hypermethylation', 'Studies of promoter CpG hypermethylation — an epigenetic mechanism linked to gene silencing in cancer.'],
+              ['PROTEOMICS', 'Protein quantification', 'Protein extraction and quantification to prepare samples for downstream analysis.']],
+        autoH: 'Automation &amp; AI',
+        auto: 'I develop Python (pandas) scripts that automate the preprocessing of cytometer (FACS) exports — cleaning records and structuring metrics before statistical analysis — reducing human error and speeding up oncology conclusions.',
+        steps: ['FACS export .csv', 'clean nulls &amp; outliers', 'normalize channels', 'summary metrics', 'statistics'],
+        note: 'The code shown in this portfolio uses synthetic data only — no patient information (HIPAA).' },
+      es: { tag: 'Cáncer de próstata',
+        focusH: 'Enfoque', focus: 'Integración de técnicas de laboratorio húmedo con flujos de datos automatizados para la investigación del cáncer de próstata en Ponce Health Sciences University (PHSU).',
+        wetH: 'Laboratorio húmedo (Wet Lab)',
+        wet: [['BIOLOGÍA CELULAR', 'Cultivo y pasaje celular', 'Mantenimiento y pasaje de líneas celulares con técnica estéril, monitoreando la confluencia y el estado del cultivo.'],
+              ['QUIMIOTERAPIA', 'Tratamiento con docetaxel', 'Administración controlada del agente quimioterapéutico docetaxel a los cultivos según el diseño experimental.'],
+              ['FACS', 'Citometría de flujo', 'Análisis por citometría de flujo para evaluar la viabilidad y la respuesta celular al tratamiento.'],
+              ['EPIGENÉTICA', 'Hipermetilación de ADN', 'Estudios de hipermetilación CpG en promotores — un mecanismo epigenético asociado al silenciamiento de genes en cáncer.'],
+              ['PROTEÓMICA', 'Cuantificación de proteínas', 'Extracción y cuantificación de proteínas para preparar muestras para análisis posteriores.']],
+        autoH: 'Automatización &amp; IA',
+        auto: 'Desarrollo scripts en Python (pandas) que automatizan el preprocesamiento de las exportaciones del citómetro (FACS) — limpiando registros y estructurando métricas antes del análisis estadístico — reduciendo el error humano y acelerando las conclusiones oncológicas.',
+        steps: ['exportación FACS .csv', 'limpieza de nulos y atípicos', 'normalización de canales', 'métricas resumen', 'estadística'],
+        note: 'El código mostrado en este portafolio usa solo datos sintéticos — sin información de pacientes (HIPAA).' },
     };
 
     const EN = {};
@@ -1000,9 +1222,6 @@
       for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) if (on(x, y)) d += `M${x} ${y}h1v1h-1z`;
       $('#qr').innerHTML = `<path d="${d}" fill="#09090B"/>`;
     })();
-    $('#cpg').innerHTML = [...'1101011110010111011010111101'].map((b) => b === '1'
-      ? '<span class="h-3 w-3 rounded-full bg-cyan shadow-[0_0_8px_rgba(6,182,212,0.7)]"></span>'
-      : '<span class="h-3 w-3 rounded-full border border-zinc-700"></span>').join('');
 
     /* ================= Lanyard physics: pendulum + drag/fling + 3D tilt ================= */
     const rig = $('#rig'), badge = $('#badge'), shine = $('#shine');
@@ -1095,6 +1314,7 @@
         tb.classList.toggle('text-zinc-100', on); tb.classList.toggle('text-zinc-500', !on);
       });
       const p = panels[i]; p.hidden = false;
+      if (i === 0) placePyInd(true);
       if (!reduce) {
         $$('.pc', p).forEach((c, k) => c.animate(
           [{ opacity: 0, transform: 'translateY(10px)', filter: 'blur(4px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }],
@@ -1130,11 +1350,14 @@
 
     /* ================= Modal (certificates + technical summary) ================= */
     const modal = $('#modal'), modalBody = $('#modalBody');
-    let lastFocus = null, modalKind = null;
+    let lastFocus = null, modalKind = null, modalOpts = null;
     function openModal(kind, opts = {}) {
       lastFocus = document.activeElement; modalKind = kind;
       if (kind === 'img') {
-        modalBody.innerHTML = `<img src="${opts.src}" alt="${opts.title.replace(/"/g, '&quot;')}" class="mx-auto w-full h-auto max-h-[calc(92dvh-6rem)] object-contain rounded-lg bg-white" />`;
+        modalOpts = opts;
+        modalBody.innerHTML = `<img src="${opts.src}" alt="${opts.title.replace(/"/g, '&quot;')}" class="mx-auto w-full h-auto max-h-[calc(92dvh-11rem)] object-contain rounded-lg bg-white" />
+          <p id="certCaption" class="mx-auto max-w-2xl mt-4 px-1 text-[13.5px] leading-relaxed text-zinc-400"></p>`;
+        $('#certCaption').innerHTML = DICT[lang][opts.desc] ?? EN[opts.desc] ?? '';
         $('#modalTitle').textContent = opts.title; $('#modalOpen').href = opts.src; $('#modalOpen').hidden = false;
       } else {
         modalBody.innerHTML = summaryHTML(SUMMARY[lang]); $('#modalTitle').textContent = t().summaryTitle; $('#modalOpen').hidden = true;
@@ -1150,7 +1373,7 @@
       document.documentElement.style.overflow = '';
       if (lastFocus) lastFocus.focus({ preventScroll: true });
     }
-    $$('[data-cert]').forEach((b) => b.addEventListener('click', () => openModal('img', { src: b.dataset.cert, title: b.dataset.title })));
+    $$('[data-cert]').forEach((b) => b.addEventListener('click', () => openModal('img', { src: b.dataset.cert, title: b.dataset.title, desc: b.dataset.desc })));
     $('#openSummary').addEventListener('click', () => openModal('summary'));
     $$('[data-close]', modal).forEach((el) => el.addEventListener('click', closeModal));
     document.addEventListener('keydown', (e) => {
@@ -1162,7 +1385,11 @@
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     });
-    langListeners.push(() => { if (modal.classList.contains('open') && modalKind === 'summary') { modalBody.innerHTML = summaryHTML(SUMMARY[lang]); $('#modalTitle').textContent = t().summaryTitle; } });
+    langListeners.push(() => {
+      if (!modal.classList.contains('open')) return;
+      if (modalKind === 'summary') { modalBody.innerHTML = summaryHTML(SUMMARY[lang]); $('#modalTitle').textContent = t().summaryTitle; }
+      else if (modalOpts && $('#certCaption')) $('#certCaption').innerHTML = DICT[lang][modalOpts.desc] ?? EN[modalOpts.desc] ?? '';
+    });
 
     /* ================= Live flow simulation ================= */
     const simBtn = $('#simBtn'), simLabel = $('#simLabel'), flowLog = $('#flowLog');
@@ -1222,6 +1449,112 @@
     });
     addEventListener('resize', () => conns.forEach((c) => c.classList.toggle('v', isVertical())));
     resetSim();
+
+    /* ================= Python script viewer (syntax highlight + simulated run) ================= */
+    const PY = [
+      { file: 'docetaxel_dilution.py',
+        out: ['        stock_uL: 5.0', '      solvent_uL: 9995.0', ' dilution_factor: 200000', '        dmso_pct: 0.0005', '    intermediate: 0.1 mM (1:100)'],
+        desc: { en: 'Takes the stock concentration, target concentration and final volume, and returns the exact stock and solvent volumes — flagging sub-microliter pipetting with a 1:100 intermediate dilution.',
+                es: 'Recibe la concentración del stock, la concentración final deseada y el volumen final, y devuelve los volúmenes exactos de stock y disolvente — avisando si el pipeteo baja de 1 µL con una dilución intermedia 1:100.' },
+        es: [['Docetaxel working-solution planner (C1·V1 = C2·V2) — synthetic example.', 'Planificador de solución de trabajo de docetaxel (C1·V1 = C2·V2) — ejemplo sintético.'],
+             ['# below this, pipetting error dominates', '# por debajo de esto domina el error de pipeteo'],
+             ['# stock volume', '# volumen de stock'], ['# stock prepared in DMSO', '# stock preparado en DMSO'],
+             ['# suggest a 1:100 intermediate', '# sugiere una dilución intermedia 1:100'],
+             ['# 10 mM stock → 50 nM in 10 mL of complete medium', '# stock 10 mM → 50 nM en 10 mL de medio completo']] },
+      { file: 'cell_seeding.py',
+        out: [' cells_per_well: 192,000', '  suspension_mL: 1.123', '      medium_mL: 12.077', '       total_mL: 13.2'],
+        desc: { en: 'From the initial count (cells/mL) and viability, calculates the exact cell suspension and culture medium needed to reach a target density per cm² in the chosen plate format.',
+                es: 'A partir del conteo inicial (células/mL) y la viabilidad, calcula la suspensión celular y el medio de cultivo exactos para alcanzar la densidad deseada por cm² en el formato de placa elegido.' },
+        es: [['Cell-seeding calculator from a hemocytometer count — synthetic example.', 'Calculadora de siembra celular a partir de un conteo en hemocitómetro — ejemplo sintético.'],
+             ['# plate format: (growth area cm², medium per well mL)', '# formato de placa: (área de crecimiento cm², medio por pozo mL)'],
+             ['# extra volume for pipetting loss', '# volumen extra por pérdidas de pipeteo'],
+             ['# 1.2e6 cells/mL at 94 % viability → 2e4 cells/cm² in a 6-well plate', '# 1.2e6 células/mL al 94 % de viabilidad → 2e4 células/cm² en placa de 6 pozos']] },
+      { file: 'facs_cleaner.py',
+        out: ['events: 600 raw → 576 clean (24 removed)', '', '           events  viability_pct  annexin_median', 'condition                                       ',
+              'control       180           95.0           372.2', 'dtx_10nM      191           77.5           685.6', 'dtx_50nM      205           43.9          1463.0'],
+        desc: { en: 'Processes a synthetic cytometer CSV with pandas: drops null and saturated events, filters FSC outliers (IQR), log-normalizes the fluorescence channels, gates viability by PI and prints a per-condition statistical summary.',
+                es: 'Procesa con pandas un CSV sintético del citómetro: elimina eventos nulos y saturados, filtra atípicos de FSC (IQR), normaliza en log los canales de fluorescencia, define la viabilidad por PI y genera un resumen estadístico por condición.' },
+        es: [['Clean a synthetic flow-cytometry (FACS) export with pandas.', 'Limpieza de una exportación sintética de citometría de flujo (FACS) con pandas.'],
+             ['# 18-bit detector ceiling', '# techo del detector de 18 bits'], ['# null events', '# eventos nulos'],
+             ['# saturated events', '# eventos saturados'], ['# debris / doublets', '# debris / dobletes'], ['# log + z-score', '# log + puntuación z']] },
+    ];
+    PY.forEach((p, i) => { p.src = $(`#py-src-${i}`).textContent.replace(/^\n/, ''); });
+    const pySource = (p) => (lang === 'es' ? p.es.reduce((code, [en, es]) => code.split(en).join(es), p.src) : p.src);
+
+    const escapeHTML = (str) => str.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    const PY_TOKEN = /(#[^\n]*)|("""[\s\S]*?"""|[rRfFbB]{0,2}"(?:\\.|[^"\\\n])*"|[rRfFbB]{0,2}'(?:\\.|[^'\\\n])*')|\b(def|return|if|not|for|in|import|from|as|raise|and|or|lambda|else|elif|True|False|None|with|while)\b|\b(print|round|len|range|dict|float|int|str|ValueError)\b|\b([A-Z][A-Z0-9_]{2,})\b|(\b\d[\d_]*(?:\.\d+)?(?:e[+-]?\d+)?\b|\.\d+\b)|\b([A-Za-z_]\w*)(?=\()/g;
+    const PY_CLASS = ['text-zinc-500 italic', 'text-emerald-300', 'text-cyan-400', 'text-sky-300', 'text-amber-200', 'text-amber-300', 'text-violet-300'];
+    function highlightPy(code) {
+      let html = '', last = 0;
+      code.replace(PY_TOKEN, (m, ...groups) => {
+        const offset = groups[groups.length - 2];
+        const g = groups.slice(0, 7).findIndex((x) => x !== undefined);
+        html += escapeHTML(code.slice(last, offset)) + `<span class="${PY_CLASS[g]}">${escapeHTML(m)}</span>`;
+        last = offset + m.length;
+        return m;
+      });
+      return html + escapeHTML(code.slice(last));
+    }
+
+    const pyTabs = $$('#pyTabs [data-py]'), pyInd = $('#pyInd'), pyCodeBox = $('#pyCode');
+    const pyOut = $('#pyOut'), pyRun = $('#pyRun');
+    let pyIdx = 0, pyRunToken = 0;
+    function placePyInd(instant) {
+      const tab = pyTabs[pyIdx], box = $('#pyTabs');
+      if (!tab.offsetParent) return;
+      if (instant) pyInd.style.transition = 'none';
+      pyInd.style.transform = `translateX(${tab.offsetLeft + 10}px) scaleX(${((tab.offsetWidth - 20) / 100).toFixed(3)})`;
+      if (instant) { void pyInd.offsetWidth; pyInd.style.transition = ''; }
+      const l = tab.offsetLeft, r = l + tab.offsetWidth;  // keep the active file visible on phones
+      if (l < box.scrollLeft || r > box.scrollLeft + box.clientWidth) box.scrollTo({ left: l - 12, behavior: reduce ? 'auto' : 'smooth' });
+    }
+    function idleOut() {
+      ++pyRunToken; pyRun.disabled = false;
+      const hint = lang === 'es' ? '# pulsa Ejecutar para correrlo con datos sintéticos' : '# press Run to execute it with synthetic data';
+      pyOut.innerHTML = `<span class="text-emerald-400">$</span> python3 ${PY[pyIdx].file}\n<span class="text-zinc-600">${hint}</span>`;
+    }
+    function renderPy(animate) {
+      const p = PY[pyIdx], code = pySource(p);
+      $('#pyLines').innerHTML = highlightPy(code);
+      $('#pyGutter').textContent = code.split('\n').map((_, i) => i + 1).join('\n');
+      $('#pyDesc').textContent = p.desc[lang];
+      pyTabs.forEach((b, i) => { const on = i === pyIdx; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; b.classList.toggle('text-zinc-100', on); b.classList.toggle('text-zinc-500', !on); });
+      if (animate && !reduce) pyCodeBox.animate([{ opacity: 0, filter: 'blur(3px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 220, easing: 'ease' });
+    }
+    function selectPy(i, focus) {
+      if (i === pyIdx) return;
+      pyIdx = i; pyCodeBox.scrollTo(0, 0);
+      renderPy(true); idleOut(); placePyInd();
+      if (focus) pyTabs[i].focus();
+    }
+    pyTabs.forEach((b, i) => {
+      b.addEventListener('click', () => selectPy(i));
+      b.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); selectPy((pyIdx + 1) % PY.length, true); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); selectPy((pyIdx + PY.length - 1) % PY.length, true); }
+      });
+    });
+    pyRun.addEventListener('click', async () => {
+      const my = ++pyRunToken, p = PY[pyIdx];
+      pyRun.disabled = true;
+      pyOut.innerHTML = `<span class="text-emerald-400">$</span> python3 ${p.file}\n`;
+      for (const line of p.out) {
+        await sleep(reduce ? 0 : 90);
+        if (my !== pyRunToken) return;
+        pyOut.insertAdjacentHTML('beforeend', `${escapeHTML(line)}\n`);
+      }
+      pyOut.insertAdjacentHTML('beforeend', '<span class="text-emerald-400">✓ exit 0</span>');
+      pyRun.disabled = false;
+    });
+    $('#pyCopy').addEventListener('click', async () => {
+      const code = pySource(PY[pyIdx]);
+      let ok = false;
+      try { await navigator.clipboard.writeText(code); ok = true; } catch (_) { ok = fallbackCopy(code); }
+      if (ok) showToast(`${t().codeCopied} · ${PY[pyIdx].file}`);
+    });
+    langListeners.push(() => { renderPy(false); idleOut(); requestAnimationFrame(() => placePyInd(true)); });
+    addEventListener('resize', () => placePyInd(true));
+    if (document.fonts) document.fonts.ready.then(() => placePyInd(true));
 
     /* ================= C1V1 = C2V2 calculator ================= */
     const CONC = { 'M': 1, 'mM': 1e-3, 'µM': 1e-6, 'nM': 1e-9, '%': 1, 'X': 1 };
