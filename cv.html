@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CV — Juan Maldonado Colón</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: Letter; margin: 14mm 15mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 10pt/1.5 Inter, system-ui, sans-serif; color: #18181B; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page { max-width: 820px; margin: 0 auto; padding: 32px 28px; }
+    @media print { .page { padding: 0; } .no-print { display: none !important; } }
+    header { display: flex; justify-content: space-between; gap: 24px; align-items: flex-end; padding-bottom: 14px; border-bottom: 2px solid #18181B; }
+    h1 { font: 700 26pt/1 "Space Grotesk", Inter, sans-serif; letter-spacing: -0.03em; margin: 0; }
+    .role { margin: 6px 0 0; font-weight: 600; color: #0E7490; }
+    .contact { white-space: nowrap; text-align: right; font: 8.5pt/1.65 "JetBrains Mono", ui-monospace, monospace; color: #3F3F46; }
+    .contact a { color: inherit; text-decoration: none; }
+    h2 { font: 600 9pt/1 "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: 0.16em; color: #0E7490; margin: 20px 0 8px; }
+    .summary { margin: 14px 0 0; color: #27272A; }
+    .item { margin: 0 0 10px; break-inside: avoid; }
+    .row { display: flex; justify-content: space-between; gap: 12px; }
+    .t { font-weight: 600; }
+    .meta { font: 8.5pt "JetBrains Mono", monospace; color: #52525B; white-space: nowrap; }
+    .org { color: #52525B; }
+    ul { margin: 4px 0 0; padding-left: 16px; }
+    li { margin: 1px 0; }
+    .tags { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 4px; }
+    .tag { font: 8pt "JetBrains Mono", monospace; border: 1px solid #D4D4D8; border-radius: 4px; padding: 1px 6px; color: #27272A; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+    .bar { position: sticky; top: 0; display: flex; justify-content: center; gap: 8px; padding: 10px; background: #000; }
+    .bar a, .bar button { font: 600 13px Inter, sans-serif; color: #000; background: #fff; border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; text-decoration: none; }
+    .bar a.alt { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.4); }
+    [data-l] { display: none; }
+    html[lang="en"] [data-l="en"], html[lang="es"] [data-l="es"] { display: revert; }
+  </style>
+</head>
+<body>
+  <div class="bar no-print">
+    <button type="button" onclick="print()"><span data-l="en">Download PDF</span><span data-l="es">Descargar PDF</span></button>
+    <a class="alt" id="swap" href="?lang=es">ES / EN</a>
+    <a class="alt" href="index.html">juan.bio</a>
+  </div>
+  <main class="page">
+    <header>
+      <div>
+        <h1>Juan Maldonado Colón</h1>
+        <p class="role"><span data-l="en">BS (Candidate) · Biomedical Sciences · Oncology Research &amp; AI Automation</span><span data-l="es">BS (Candidato) · Ciencias Biomédicas · Investigación Oncológica &amp; Automatización con IA</span></p>
+      </div>
+      <div class="contact">
+        <div><a href="mailto:Jmaldonadocolon3@pucpr.edu">Jmaldonadocolon3@pucpr.edu</a></div>
+        <div>+1 939-332-4625 · Puerto Rico</div>
+        <div><a href="https://jmaldonadocolon3-spec.github.io/Portafolio-Digital-/">jmaldonadocolon3-spec.github.io/Portafolio-Digital-</a></div>
+      </div>
+    </header>
+
+    <p class="summary" data-l="en">Third-year Biomedical Sciences student at PUCPR and prostate cancer research volunteer at Ponce Health Sciences University (PHSU). I combine wet-lab molecular oncology — docetaxel resistance and DNA hypermethylation — with Python data pipelines and multi-agent automation.</p>
+    <p class="summary" data-l="es">Estudiante de tercer año de Ciencias Biomédicas en la PUCPR y voluntario de investigación en cáncer de próstata en Ponce Health Sciences University (PHSU). Combino la oncología molecular de laboratorio — resistencia a docetaxel e hipermetilación del ADN — con pipelines de datos en Python y automatización multi-agente.</p>
+
+    <h2><span data-l="en">Research experience</span><span data-l="es">Experiencia en investigación</span></h2>
+    <div class="item">
+      <div class="row"><span class="t"><span data-l="en">Prostate Cancer Research Volunteer</span><span data-l="es">Voluntario de Investigación en Cáncer de Próstata</span></span><span class="meta"><span data-l="en">Present</span><span data-l="es">Actualidad</span></span></div>
+      <div class="org">Ponce Health Sciences University (PHSU)</div>
+      <ul data-l="en">
+        <li>Cell culture maintenance and passage of prostate cancer lines (PC3, PC3-DR, DU145, 22Rv1) in RPMI 1640 + 10% FBS + 1% P/S.</li>
+        <li>Treatment with hypomethylating agents (5-azacytidine, zebularine, decitabine), docetaxel and enzalutamide in T-175 flasks.</li>
+        <li>Transwell invasion assays quantified with ImageJ (Cell Counter); flow cytometry (FACS) for viability and treatment response.</li>
+        <li>DNA hypermethylation studies; protein extraction and quantification.</li>
+        <li>Python (pandas) scripts that preprocess cytometer exports and invasion counts before statistical analysis.</li>
+      </ul>
+      <ul data-l="es">
+        <li>Mantenimiento y pasaje de líneas de cáncer de próstata (PC3, PC3-DR, DU145, 22Rv1) en RPMI 1640 + 10% FBS + 1% P/S.</li>
+        <li>Tratamiento con agentes hipometilantes (5-azacitidina, zebularina, decitabina), docetaxel y enzalutamida en frascos T-175.</li>
+        <li>Ensayos de invasión Transwell cuantificados con ImageJ (Cell Counter); citometría de flujo (FACS) de viabilidad y respuesta al tratamiento.</li>
+        <li>Estudios de hipermetilación del ADN; extracción y cuantificación de proteínas.</li>
+        <li>Scripts en Python (pandas) que preprocesan exportaciones del citómetro y conteos de invasión antes del análisis estadístico.</li>
+      </ul>
+    </div>
+
+    <h2><span data-l="en">Education</span><span data-l="es">Educación</span></h2>
+    <div class="item">
+      <div class="row"><span class="t"><span data-l="en">B.S. in Biomedical Sciences</span><span data-l="es">B.S. en Ciencias Biomédicas</span></span><span class="meta"><span data-l="en">In progress (3rd year)</span><span data-l="es">En curso (3er año)</span></span></div>
+      <div class="org">Pontificia Universidad Católica de Puerto Rico (PUCPR)</div>
+    </div>
+
+    <h2><span data-l="en">Continuing medical education</span><span data-l="es">Educación médica continua (CME)</span></h2>
+    <div class="item">
+      <div class="row"><span class="t">Stem Cell Medicine: Parkinson's Disease</span><span class="meta"><span data-l="en">Dec 2026</span><span data-l="es">Dic 2026</span></span></div>
+      <div class="org">Harvard Medical School · 2.00 AMA PRA Category 1 Credits™</div>
+    </div>
+    <div class="item">
+      <div class="row"><span class="t">Hypertension in Primary Care — Improving Control and Reducing Risk</span><span class="meta">Sep 2026</span></div>
+      <div class="org">Stanford University School of Medicine · 1.50 AMA PRA Category 1 Credits™ · Event ID 49147</div>
+    </div>
+
+    <h2><span data-l="en">Entrepreneurship &amp; automation</span><span data-l="es">Emprendimiento &amp; automatización</span></h2>
+    <div class="item">
+      <div class="row"><span class="t"><span data-l="en">Founder &amp; Automation Architect</span><span data-l="es">Fundador &amp; Arquitecto de Automatización</span></span><span class="meta"><span data-l="en">Present</span><span data-l="es">Actualidad</span></span></div>
+      <div class="org">Mystery Scent Vault</div>
+      <ul>
+        <li data-l="en">Digital decant business run end-to-end by specialized AI agents wired to Python, Claude Code, Make, APIs, WhatsApp and Telegram.</li>
+        <li data-l="es">Negocio digital de decants operado de extremo a extremo por agentes de IA conectados a Python, Claude Code, Make, APIs, WhatsApp y Telegram.</li>
+      </ul>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h2><span data-l="en">Wet-lab techniques</span><span data-l="es">Técnicas de laboratorio</span></h2>
+        <div class="tags">
+          <span class="tag" data-l="en">Cell culture</span><span class="tag" data-l="es">Cultivo celular</span>
+          <span class="tag">FACS</span>
+          <span class="tag">Transwell</span>
+          <span class="tag" data-l="en">DNA hypermethylation</span><span class="tag" data-l="es">Hipermetilación del ADN</span>
+          <span class="tag" data-l="en">Protein quantification</span><span class="tag" data-l="es">Cuantificación de proteínas</span>
+          <span class="tag">ImageJ</span>
+          <span class="tag" data-l="en">Drug dosing (C₁V₁ = C₂V₂)</span><span class="tag" data-l="es">Dosificación (C₁V₁ = C₂V₂)</span>
+        </div>
+      </div>
+      <div>
+        <h2><span data-l="en">Computational</span><span data-l="es">Computacional</span></h2>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">pandas</span><span class="tag">NumPy</span><span class="tag">SciPy</span>
+          <span class="tag">Claude Code</span><span class="tag">Make</span><span class="tag">REST APIs</span>
+          <span class="tag" data-l="en">Multi-agent systems</span><span class="tag" data-l="es">Sistemas multi-agente</span>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script>
+    const q = new URLSearchParams(location.search).get('lang');
+    const lang = q === 'es' || q === 'en' ? q : ((navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en');
+    document.documentElement.lang = lang;
+    document.getElementById('swap').href = '?lang=' + (lang === 'es' ? 'en' : 'es');
+  </script>
+</body>
+</html>

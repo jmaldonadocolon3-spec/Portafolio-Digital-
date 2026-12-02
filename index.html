@@ -40,6 +40,7 @@
             graphite: '#050507',
             line: '#18181B',
             cobalt: '#1D4ED8',
+            zinc: { 500: '#9CA3AF', 600: '#6B7280' },
             cyan: { DEFAULT: '#06B6D4', 300: '#22D3EE', 400: '#22D3EE', 500: '#06B6D4' },
             emerald: { DEFAULT: '#10B981', 300: '#34D399', 400: '#34D399', 500: '#10B981' },
           },
@@ -257,7 +258,27 @@
       background: linear-gradient(#000, #000) padding-box,
                   linear-gradient(135deg, rgba(255,255,255,0.55), rgba(113,113,122,0.25) 45%, rgba(255,255,255,0.4) 75%, rgba(113,113,122,0.2)) border-box;
     }
-    .kicker { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: #71717A; }
+    .kicker { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: #9CA3AF; }
+    /* scroll targets clear the floating navbar */
+    #about, #showcase, #certifications, #contact { scroll-margin-top: 110px; }
+    /* reading-progress hairline */
+    #navProgress { transform: scaleX(0); transform-origin: left center; will-change: transform; }
+    /* badge photo: ID-style medium close-up */
+    .badge-photo { object-fit: cover; object-position: 35% 22%; transform: scale(1.45); transform-origin: 0% 20%; }
+    #spec { mix-blend-mode: screen; background: radial-gradient(240px circle at var(--sx, 32%) var(--sy, 18%), rgba(255,255,255,0.20), rgba(103,232,249,0.07) 38%, transparent 62%); }
+    /* python viewer: active file */
+    #pyTabs [aria-selected="true"] { background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), inset 0 -1px 0 rgba(34,211,238,0.35); color: #fff; }
+    /* results panel */
+    .res-in { animation: res-in 520ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
+    @keyframes res-in { from { opacity: 0; transform: translateY(8px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+    .res-table th { font-weight: 500; color: #9CA3AF; text-align: left; padding: 6px 10px; border-bottom: 1px solid rgba(255,255,255,0.08); white-space: nowrap; }
+    .res-table td { padding: 6px 10px; border-bottom: 1px solid rgba(255,255,255,0.05); white-space: nowrap; }
+    .res-table tr:last-child td { border-bottom: 0; }
+    .flask { transition: border-color 200ms ease, background-color 200ms ease, transform 160ms var(--ease-out); }
+    .flask[aria-pressed="true"] { border-color: rgba(34,211,238,0.6); background: rgba(34,211,238,0.07); box-shadow: 0 0 22px -8px rgba(34,211,238,0.7); }
+    .dose-row { cursor: pointer; transition: background-color 150ms ease; }
+    .dose-row[aria-selected="true"] td { background: rgba(34,211,238,0.07); color: #fff; }
+    @media (prefers-reduced-motion: reduce) { .res-in { animation: none; } }
   </style>
 </head>
 
@@ -294,7 +315,8 @@
   <!-- =================== NAV (floating pill) =================== -->
   <header class="fixed top-0 inset-x-0 z-50 pointer-events-none">
     <div class="mx-auto max-w-6xl px-2.5 sm:px-6 pt-[max(0.75rem,env(safe-area-inset-top))] flex flex-col items-center gap-2">
-      <nav class="pill-nav pointer-events-auto w-full md:w-auto max-w-full rounded-full" aria-label="Main">
+      <nav class="pill-nav relative pointer-events-auto w-full md:w-auto max-w-full rounded-full" aria-label="Main">
+        <span aria-hidden="true" class="pointer-events-none absolute left-7 right-7 -bottom-px h-[1.5px] overflow-hidden rounded-full"><span id="navProgress" class="block h-full w-full bg-gradient-to-r from-cyan-300 to-emerald-300 shadow-[0_0_10px_rgba(34,211,238,0.7)]"></span></span>
         <div class="flex items-center justify-between gap-2 md:gap-4 h-14 pl-2 pr-2 sm:pl-3">
           <a href="#home" data-nav-link="home" class="press flex items-center gap-2 rounded-full pr-1 font-mono text-[15px] font-semibold tracking-tight text-white shrink-0" aria-label="juan.bio — Home">
             <span class="grid place-items-center h-8 w-8 rounded-full bg-graphite border border-white/10">
@@ -308,7 +330,6 @@
             <a href="#home" data-nav="home" class="nav-a relative z-10 px-4 py-1.5 rounded-full text-zinc-400 transition-colors" data-i18n="nav.home">Home</a>
             <a href="#about" data-nav="about" class="nav-a relative z-10 px-4 py-1.5 rounded-full text-zinc-400 transition-colors" data-i18n="nav.about">About</a>
             <a href="#showcase" data-nav="showcase" class="nav-a relative z-10 px-4 py-1.5 rounded-full text-zinc-400 transition-colors" data-i18n="nav.showcase">Showcase</a>
-            <a href="#contact" data-nav="contact" class="nav-a relative z-10 px-4 py-1.5 rounded-full text-zinc-400 transition-colors" data-i18n="nav.contact">Contact</a>
           </div>
 
           <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -325,13 +346,12 @@
         </div>
       </nav>
 
-      <nav class="pill-nav md:hidden pointer-events-auto w-full max-w-[22rem] rounded-full" aria-label="Sections">
-        <div class="nav-group relative grid grid-cols-4 p-1 text-[12px] font-medium">
+      <nav class="pill-nav md:hidden pointer-events-auto w-full max-w-[18rem] rounded-full" aria-label="Sections">
+        <div class="nav-group relative grid grid-cols-3 p-1 text-[12px] font-medium">
           <span aria-hidden="true" class="nav-pill-ind absolute top-1 bottom-1 left-0 rounded-full"></span>
           <a href="#home" data-nav="home" class="nav-a relative z-10 h-8 grid place-items-center rounded-full text-zinc-400 transition-colors whitespace-nowrap" data-i18n="nav.home">Home</a>
           <a href="#about" data-nav="about" class="nav-a relative z-10 h-8 grid place-items-center rounded-full text-zinc-400 transition-colors whitespace-nowrap" data-i18n="nav.about">About</a>
           <a href="#showcase" data-nav="showcase" class="nav-a relative z-10 h-8 grid place-items-center rounded-full text-zinc-400 transition-colors whitespace-nowrap" data-i18n="nav.showcase">Showcase</a>
-          <a href="#contact" data-nav="contact" class="nav-a relative z-10 h-8 grid place-items-center rounded-full text-zinc-400 transition-colors whitespace-nowrap" data-i18n="nav.contact">Contact</a>
         </div>
       </nav>
     </div>
@@ -359,6 +379,11 @@
             <span class="font-mono text-[11px] text-zinc-500">BS (Candidate) · PUCPR</span>
           </p>
 
+          <ul class="hero-reveal reveal mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]" aria-label="Research focus">
+            <li class="inline-flex items-center gap-1.5 rounded-full border border-cyan/25 bg-cyan/[0.07] px-2.5 py-1 text-cyan-300"><span class="h-1.5 w-1.5 rounded-full bg-cyan-300"></span><span data-i18n="hero.tag1">Molecular Biology</span></li>
+            <li class="inline-flex items-center gap-1.5 rounded-full border border-emerald/25 bg-emerald/[0.07] px-2.5 py-1 text-emerald-300"><span class="h-1.5 w-1.5 rounded-full bg-emerald-300"></span><span data-i18n="hero.tag2">DNA Hypermethylation</span></li>
+          </ul>
+
           <p class="hero-reveal reveal mt-4 font-mono text-[13px] sm:text-[14px] text-cyan-300 min-h-[3.4em] sm:min-h-[1.7em]" aria-hidden="true">
             <span class="text-emerald-300">❯</span>
             <span id="tw"></span><span id="caret" class="caret"></span>
@@ -367,14 +392,18 @@
 
           <p class="hero-reveal reveal mt-5 max-w-xl text-[15px] sm:text-base leading-relaxed text-zinc-300" data-i18n="hero.summary">A hybrid profile across <span class="text-white">Biomedical Sciences</span>, <span class="text-white">oncology research at PHSU</span> and <span class="text-white">AI automation</span>: I work at the bench on prostate cancer models and turn lab workflows into reproducible Python and multi-agent systems.</p>
 
-          <div class="hero-reveal reveal mt-9 flex flex-wrap items-center gap-3">
-            <a href="#showcase" data-nav-link="showcase" class="press btn-white inline-flex items-center gap-2 h-12 px-6 rounded-full text-sm font-semibold">
+          <div class="hero-reveal reveal mt-9 flex flex-wrap items-center gap-2.5">
+            <a href="#showcase" data-nav-link="showcase" class="press btn-white inline-flex items-center gap-2 h-12 px-5 rounded-full text-sm font-semibold whitespace-nowrap">
               <span data-i18n="hero.projects">View projects</span>
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <a href="Juan_Maldonado_Colon.vcf" download="Juan_Maldonado_Colon.vcf" class="press btn-metal inline-flex items-center gap-2 h-12 px-5 rounded-full text-sm font-medium">
-              <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg>
-              <span data-i18n="hero.vcf">Save contact</span> <span class="font-mono text-[11px] text-zinc-500">vCard</span>
+            <a href="assets/CV_Juan_Maldonado_Colon_EN.pdf" target="_blank" rel="noopener" data-i18n-attr="href:hero.cvHref" class="press btn-metal inline-flex items-center gap-2 h-12 px-5 rounded-full text-sm font-medium whitespace-nowrap">
+              <svg class="h-[17px] w-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+              <span data-i18n="hero.cv">View / Download CV</span>
+            </a>
+            <a href="Juan_Maldonado_Colon.vcf" download="Juan_Maldonado_Colon.vcf" data-i18n-attr="title:hero.vcf;aria-label:hero.vcf" title="Save contact" aria-label="Save contact" class="press btn-metal inline-flex items-center gap-1.5 h-12 px-4 rounded-full text-[13px] font-medium text-zinc-200 whitespace-nowrap">
+              <svg class="h-[17px] w-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg>
+              <span class="font-mono text-[12px]">vCard</span>
             </a>
           </div>
         </div>
@@ -399,6 +428,7 @@
                        role="img" aria-label="ID badge — Juan Maldonado Colón: Biomedical Research, AI & Automation">
                     <div class="badge-glass relative overflow-hidden rounded-[21px] p-4">
                       <div id="shine" aria-hidden="true" class="pointer-events-none absolute -inset-x-1/2 inset-y-0 bg-[linear-gradient(105deg,transparent_35%,rgba(255,255,255,0.10)_45%,rgba(103,232,249,0.08)_50%,transparent_60%)]"></div>
+                      <div id="spec" aria-hidden="true" class="pointer-events-none absolute inset-0 z-20 rounded-[21px]"></div>
                       <div class="mx-auto mb-3 h-2.5 w-14 rounded-full bg-obsidian shadow-[inset_0_1px_3px_rgba(0,0,0,0.9)] border border-zinc-800"></div>
 
                       <div class="flex items-center justify-between font-mono text-[9.5px] tracking-wider">
@@ -408,7 +438,7 @@
 
                       <div class="relative mt-3 overflow-hidden rounded-xl border border-white/10">
                         <img src="assets/perfil.jpg" alt="" width="1376" height="768" decoding="async" draggable="false"
-                             class="block w-full aspect-[4/3.3] object-cover object-[22%_45%] pointer-events-none" />
+                             class="badge-photo block w-full aspect-[4/3.3] pointer-events-none" />
                         <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-obsidian/60 via-transparent to-transparent"></div>
                         <span class="absolute left-2 bottom-2 rounded-md bg-obsidian/70 backdrop-blur px-1.5 py-0.5 font-mono text-[9px] text-zinc-300">ID · JMC-0426</span>
                       </div>
@@ -465,7 +495,7 @@
     </section>
 
     <!-- =================== ABOUT =================== -->
-    <section id="about" data-section class="relative mx-auto max-w-6xl px-4 sm:px-6 py-24 sm:py-32 lg:py-36 scroll-mt-24 isolate overflow-x-clip">
+    <section id="about" data-section class="relative mx-auto max-w-6xl px-4 sm:px-6 py-24 sm:py-32 lg:py-36 isolate overflow-x-clip">
       <div aria-hidden="true" class="ambient ambient-cobalt top-24 left-[-6rem] h-[560px] w-[560px]"></div>
       <div aria-hidden="true" class="ambient ambient-cyan bottom-10 right-[-4rem] h-[520px] w-[520px]"></div>
       <div class="reveal mb-12 sm:mb-14">
@@ -542,11 +572,11 @@
             <p class="mt-3 text-[11px] sm:text-xs font-semibold text-zinc-300 leading-snug" data-i18n="stat.1">Year</p>
             <p class="mt-0.5 text-[10px] sm:text-[11px] text-zinc-500 leading-snug" data-i18n="stat.1s">Biomedical Sciences &amp; PHSU Research</p>
           </div>
-          <div class="card card-glow rounded-3xl glass p-4 sm:p-6" style="--glow: rgba(6,182,212,0.12)">
+          <a href="#certifications" data-cert-link class="lift card card-glow rounded-3xl glass p-4 sm:p-6" style="--glow: rgba(6,182,212,0.12)">
             <p class="font-mono text-[26px] sm:text-4xl font-semibold text-white leading-none"><span data-count="3.5" data-decimals="2">0.00</span></p>
             <p class="mt-3 text-[11px] sm:text-xs font-semibold text-zinc-300 leading-snug" data-i18n="stat.2">Credits</p>
             <p class="mt-0.5 text-[10px] sm:text-[11px] text-zinc-500 leading-snug">AMA PRA Cat. 1 — Harvard &amp; Stanford</p>
-          </div>
+          </a>
           <div class="card card-glow rounded-3xl glass p-4 sm:p-6" style="--glow: rgba(16,185,129,0.12)">
             <p class="font-mono text-[26px] sm:text-4xl font-semibold text-white leading-none"><span data-count="24" data-decimals="0">0</span><span class="text-emerald">/7</span></p>
             <p class="mt-3 text-[11px] sm:text-xs font-semibold text-zinc-300 leading-snug inline-flex items-center gap-1.5"><span class="pulse-dot relative h-1.5 w-1.5 rounded-full bg-emerald text-emerald"></span><span data-i18n="stat.3">Active</span></p>
@@ -593,7 +623,7 @@
     </section>
 
     <!-- =================== SHOWCASE =================== -->
-    <section id="showcase" data-section class="relative mx-auto max-w-6xl px-4 sm:px-6 py-24 sm:py-32 lg:py-36 scroll-mt-24 isolate overflow-x-clip">
+    <section id="showcase" data-section class="relative mx-auto max-w-6xl px-4 sm:px-6 py-24 sm:py-32 lg:py-36 isolate overflow-x-clip">
       <div aria-hidden="true" class="ambient ambient-cyan top-40 left-[10%] h-[620px] w-[620px]"></div>
       <div aria-hidden="true" class="ambient ambient-cobalt top-[45%] right-[-6rem] h-[640px] w-[640px]"></div>
       <div class="reveal flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 sm:mb-14">
@@ -741,15 +771,15 @@
               <span data-i18n="py.badge">synthetic data · no PHI</span>
             </span>
           </div>
-          <p class="mt-2 text-[15px] leading-relaxed text-zinc-300 max-w-3xl" data-i18n="py.intro">Routine bench math and cytometer exports turned into reproducible code. Pure logic and synthetic data only — no patient information (HIPAA-safe).</p>
+          <p class="mt-2 text-[15px] leading-relaxed text-zinc-300 max-w-3xl" data-i18n="py.intro">My molecular-oncology protocols — epigenetic &amp; chemotherapy dosing, Transwell invasion in docetaxel-resistant lines and cytometer exports — turned into reproducible code. Press Run to open the results panel. Synthetic data only — no patient information (HIPAA-safe).</p>
 
           <div class="mt-5 rounded-2xl border border-white/[0.07] bg-[#030304] overflow-hidden">
             <div class="flex items-center gap-2 border-b border-zinc-800/80 pl-3 pr-2">
               <div aria-hidden="true" class="hidden sm:flex gap-1.5 shrink-0 pr-2"><span class="h-2.5 w-2.5 rounded-full bg-zinc-700"></span><span class="h-2.5 w-2.5 rounded-full bg-zinc-700"></span><span class="h-2.5 w-2.5 rounded-full bg-zinc-700"></span></div>
               <div id="pyTabs" role="tablist" aria-label="Python scripts" class="relative flex min-w-0 flex-1 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                <button type="button" role="tab" data-py="0" class="relative z-10 shrink-0 h-11 px-3 font-mono text-[11.5px] text-zinc-500 whitespace-nowrap transition-colors">docetaxel_dilution.py</button>
-                <button type="button" role="tab" data-py="1" class="relative z-10 shrink-0 h-11 px-3 font-mono text-[11.5px] text-zinc-500 whitespace-nowrap transition-colors">cell_seeding.py</button>
-                <button type="button" role="tab" data-py="2" class="relative z-10 shrink-0 h-11 px-3 font-mono text-[11.5px] text-zinc-500 whitespace-nowrap transition-colors">facs_cleaner.py</button>
+                <button type="button" role="tab" data-py="0" class="relative z-10 shrink-0 h-11 px-3 rounded-t-lg font-mono text-[11.5px] text-zinc-500 whitespace-nowrap transition-colors">dnmt_dosing_calc.py</button>
+                <button type="button" role="tab" data-py="1" class="relative z-10 shrink-0 h-11 px-3 rounded-t-lg font-mono text-[11.5px] text-zinc-500 whitespace-nowrap transition-colors">invasion_assay_analyzer.py</button>
+                <button type="button" role="tab" data-py="2" class="relative z-10 shrink-0 h-11 px-3 rounded-t-lg font-mono text-[11.5px] text-zinc-500 whitespace-nowrap transition-colors">facs_cleaner.py</button>
                 <span id="pyInd" aria-hidden="true" class="nav-ind absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-cyan to-emerald"></span>
               </div>
               <button type="button" id="pyCopy" class="press shrink-0 inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-zinc-800 bg-graphite font-mono text-[11px] text-zinc-400 hover:text-zinc-100 hover:border-zinc-700" aria-label="Copy code">
@@ -765,21 +795,21 @@
           </div>
 
           <div class="mt-3 rounded-2xl border border-white/[0.07] bg-obsidian overflow-hidden">
-            <div class="flex items-center justify-between gap-3 pl-4 pr-2 h-11 border-b border-zinc-800/80">
-              <span class="font-mono text-[11px] text-zinc-500 truncate">terminal · <span data-i18n="py.out">sample output</span></span>
+            <div class="flex items-center justify-between gap-3 pl-4 pr-2 h-11 border-b border-white/[0.07]">
+              <span class="font-mono text-[11px] text-zinc-500 truncate">terminal · <span data-i18n="py.out">scientific results panel</span></span>
               <button type="button" id="pyRun" class="press shrink-0 inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-emerald text-zinc-950 text-[12px] font-semibold hover:bg-emerald-400 disabled:opacity-60 disabled:pointer-events-none">
                 <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg>
                 <span data-i18n="py.run">Run</span>
               </button>
             </div>
-            <pre id="pyOut" class="px-4 py-3 font-mono text-[11px] sm:text-[12px] leading-[1.65] text-zinc-300 overflow-x-auto min-h-[8.5rem]" aria-live="polite"></pre>
+            <div id="pyOut" class="p-3 sm:p-4 min-h-[8.5rem]" aria-live="polite"></div>
           </div>
         </article>
       </div>
 
       <!-- Panel 1: certifications -->
       <div id="panel-1" role="tabpanel" aria-labelledby="tab-1" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5" hidden>
-        <div class="pc card md:col-span-2 rounded-3xl glass p-6 sm:p-8 grid grid-cols-1 md:grid-cols-[auto_minmax(0,1fr)_auto] gap-6 md:gap-10 items-center">
+        <div id="certifications" class="pc card md:col-span-2 rounded-3xl glass p-6 sm:p-8 grid grid-cols-1 md:grid-cols-[auto_minmax(0,1fr)_auto] gap-6 md:gap-10 items-center">
           <div>
             <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">CME · AMA PRA Category 1™</p>
             <p class="mt-2 flex items-baseline gap-2"><span class="font-display text-5xl sm:text-6xl font-bold metal-text">3.50</span><span class="font-mono text-sm text-cyan-300" data-i18n="cert.credits">credits</span></p>
@@ -854,7 +884,7 @@
     </section>
 
     <!-- =================== CONTACT =================== -->
-    <section id="contact" data-section class="relative mx-auto max-w-6xl px-4 sm:px-6 py-24 sm:py-32 lg:py-36 scroll-mt-24 isolate overflow-x-clip">
+    <section id="contact" data-section class="relative mx-auto max-w-6xl px-4 sm:px-6 py-24 sm:py-32 lg:py-36 isolate overflow-x-clip">
       <div aria-hidden="true" class="ambient ambient-cobalt top-32 left-[20%] h-[600px] w-[600px]"></div>
       <div class="reveal mb-12 sm:mb-14">
         <p class="kicker" data-i18n="ct.kicker">// Contact</p>
@@ -951,71 +981,109 @@
 
   <!-- Python sources (rendered + highlighted by JS) -->
   <script type="text/plain" id="py-src-0">
-"""Docetaxel working-solution planner (C1·V1 = C2·V2) — synthetic example."""
+"""Epigenetic & chemotherapy dosing for T-175 flasks (C1·V1 = C2·V2)."""
 
-CONC = {"mM": 1e-3, "uM": 1e-6, "nM": 1e-9}
-VOL = {"mL": 1e-3, "uL": 1e-6}
-MIN_PIPETTE_UL = 1.0  # below this, pipetting error dominates
+FLASK_ML = 25.0                       # working volume per T-175 flask
+MEDIUM = {"RPMI 1640": 0.89, "FBS": 0.10, "P/S": 0.01}  # complete medium
+
+# agent: (stock µM, target µM) — molar dosing
+MOLAR = {
+    "5-AZA":       (2_000, [1, 2]),
+    "Zebularine":  (10_000, [25, 100]),   # verify against your stock
+    "Decitabine":  (2_000, [1, 4]),       # verify against your stock
+}
+# agent: µL of working stock per mL of medium — ratio dosing
+RATIO = {"Docetaxel (DTX)": 1.0, "Enzalutamide (ENZ)": 5.0}
 
 
-def docetaxel_dilution(stock, stock_unit, final, final_unit, volume, vol_unit="mL"):
-    c1, c2 = stock * CONC[stock_unit], final * CONC[final_unit]
-    v2 = volume * VOL[vol_unit]
+def c1v1(c1, c2, v2_ml):
+    """Stock volume (µL) needed to reach c2 in v2_ml."""
     if not 0 < c2 < c1:
-        raise ValueError("Final concentration must be > 0 and below the stock.")
+        raise ValueError("Target must be > 0 and below the stock.")
+    return c2 * v2_ml * 1000 / c1
 
-    v1 = c2 * v2 / c1                      # stock volume
-    plan = {
-        "stock_uL": round(v1 / VOL["uL"], 3),
-        "solvent_uL": round((v2 - v1) / VOL["uL"], 3),
-        "dilution_factor": round(c1 / c2),
-        "dmso_pct": round(100 * v1 / v2, 4),  # stock prepared in DMSO
+
+def plan_flask(agent, stock_ul):
+    medium_ml = FLASK_ML - stock_ul / 1000
+    return {
+        "agent": agent,
+        "stock_uL": round(stock_ul, 2),
+        "medium_mL": round(medium_ml, 4),
+        "vv_pct": round(100 * stock_ul / (FLASK_ML * 1000), 3),
+        **{k: round(medium_ml * f, 3) for k, f in MEDIUM.items()},
     }
-    if plan["stock_uL"] < MIN_PIPETTE_UL:  # suggest a 1:100 intermediate
-        mid = stock / 100
-        plan["intermediate"] = f"{mid:g} {stock_unit} (1:100)"
-        plan["stock_uL"] = round(c2 * v2 / (c1 / 100) / VOL["uL"], 3)
-        plan["solvent_uL"] = round((v2 - plan["stock_uL"] * VOL["uL"]) / VOL["uL"], 3)
-    return plan
+
+
+def dosing_table():
+    rows = []
+    for agent, (stock, targets) in MOLAR.items():
+        for c2 in targets:
+            rows.append({**plan_flask(agent, c1v1(stock, c2, FLASK_ML)),
+                         "stock": f"{stock:,} µM", "final": f"{c2} µM"})
+    for agent, ul_per_ml in RATIO.items():
+        rows.append({**plan_flask(agent, ul_per_ml * FLASK_ML),
+                     "stock": "working", "final": f"{ul_per_ml:g} µL/mL"})
+    return rows
 
 
 if __name__ == "__main__":
-    # 10 mM stock → 50 nM in 10 mL of complete medium
-    for key, value in docetaxel_dilution(10, "mM", 50, "nM", 10).items():
-        print(f"{key:>16}: {value}")
+    rows = dosing_table()
+    print(f"{'agent':<20}{'final':>10}{'stock µL':>10}{'RPMI mL':>10}{'% v/v':>8}")
+    for r in rows:
+        print(f"{r['agent']:<20}{r['final']:>10}{r['stock_uL']:>10}"
+              f"{r['medium_mL']:>10}{r['vv_pct']:>8}")
+    total = sum(r["medium_mL"] for r in rows)
+    print(f"\ncomplete medium for {len(rows)} flasks: {total:.2f} mL")
 </script>
   <script type="text/plain" id="py-src-1">
-"""Cell-seeding calculator from a hemocytometer count — synthetic example."""
+"""Transwell invasion: ImageJ Cell Counter counts → invasion index (synthetic)."""
+import numpy as np
+import pandas as pd
+from scipy import stats
 
-# plate format: (growth area cm², medium per well mL)
-PLATES = {"6-well": (9.6, 2.0), "12-well": (3.9, 1.0),
-          "24-well": (1.9, 0.5), "96-well": (0.32, 0.1)}
+LINES = ["PC3", "PC3-DR", "DU145", "22Rv1"]
+TREATMENTS = ["DMSO", "Zeb 25 µM", "5-AZA 2 µM"]
+INSERTS, FIELDS = 3, 5                 # 3 inserts × 5 fields (20x) each
 
 
-def cell_seeding(cells_per_ml, viability_pct, cells_per_cm2,
-                 plate="6-well", wells=6, overage=0.10):
-    area, medium_per_well = PLATES[plate]
-    viable_per_ml = cells_per_ml * viability_pct / 100
-    n = wells * (1 + overage)              # extra volume for pipetting loss
+def synthetic_counts(seed=42):
+    """Mimic a Cell Counter export: one row per counted field."""
+    rng = np.random.default_rng(seed)
+    base = {"PC3": 118, "PC3-DR": 206, "DU145": 152, "22Rv1": 46}
+    effect = {"DMSO": 1.0, "Zeb 25 µM": 0.48, "5-AZA 2 µM": 0.61}
+    rows = []
+    for line in LINES:
+        for tx in TREATMENTS:
+            for ins in range(1, INSERTS + 1):
+                mu = base[line] * effect[tx] * rng.normal(1, 0.06)
+                for field in range(1, FIELDS + 1):
+                    rows.append((line, tx, ins, field, rng.poisson(mu)))
+    return pd.DataFrame(rows, columns=["line", "treatment", "insert",
+                                       "field", "count"])
 
-    total_cells = cells_per_cm2 * area * n
-    total_ml = medium_per_well * n
-    suspension_ml = total_cells / viable_per_ml
-    if suspension_ml > total_ml:
-        raise ValueError("Suspension too dilute: spin down and resuspend.")
 
-    return {
-        "cells_per_well": f"{cells_per_cm2 * area:,.0f}",
-        "suspension_mL": round(suspension_ml, 3),
-        "medium_mL": round(total_ml - suspension_ml, 3),
-        "total_mL": round(total_ml, 2),
-    }
+def analyze(df):
+    per_insert = (df.groupby(["line", "treatment", "insert"])["count"]
+                    .mean().rename("cells_per_field").reset_index())
+    ref = per_insert.query("line == 'PC3' and treatment == 'DMSO'")
+    per_insert["invasion_index"] = (per_insert["cells_per_field"]
+                                    / ref["cells_per_field"].mean())
+    summary = (per_insert.groupby(["line", "treatment"])["invasion_index"]
+                 .agg(["mean", "std"]).round(2))
+
+    ctrl = per_insert.query("line == 'PC3-DR' and treatment == 'DMSO'")
+    zeb = per_insert.query("line == 'PC3-DR' and treatment == 'Zeb 25 µM'")
+    t, p = stats.ttest_ind(ctrl["invasion_index"], zeb["invasion_index"],
+                           equal_var=False)           # Welch, n = 3 inserts
+    reduction = 100 * (1 - zeb["invasion_index"].mean()
+                       / ctrl["invasion_index"].mean())
+    return summary, reduction, p
 
 
 if __name__ == "__main__":
-    # 1.2e6 cells/mL at 94 % viability → 2e4 cells/cm² in a 6-well plate
-    for key, value in cell_seeding(1.2e6, 94, 2e4).items():
-        print(f"{key:>15}: {value}")
+    summary, reduction, p = analyze(synthetic_counts())
+    print(summary["mean"].unstack().loc[LINES, TREATMENTS].to_string(), "\n")
+    print(f"PC3-DR + Zeb 25 µM: invasion −{reduction:.1f} %  (Welch p = {p:.4f})")
 </script>
   <script type="text/plain" id="py-src-2">
 """Clean a synthetic flow-cytometry (FACS) export with pandas."""
@@ -1066,13 +1134,17 @@ def clean_facs(path):
         viability_pct=("viable", lambda s: 100 * s.mean()),
         annexin_median=("fitc_a", "median"),
     ).round(1)
-    return summary, raw, len(df)
+    return df, summary, raw
 
 
 if __name__ == "__main__":
     make_synthetic_export("facs_export_synthetic.csv")
-    summary, raw, kept = clean_facs("facs_export_synthetic.csv")
-    print(f"events: {raw} raw → {kept} clean ({raw - kept} removed)\n")
+    df, summary, raw = clean_facs("facs_export_synthetic.csv")
+    df.round(3).to_csv("facs_processed_synthetic.csv", index=False)
+    kept = len(df)
+    print(f"events: {raw} raw → {kept} clean ({raw - kept} removed)")
+    print(f"viability: {100 * df['viable'].mean():.1f} %  · noise filtered: "
+          f"{100 * (raw - kept) / raw:.1f} %\n")
     print(summary.to_string())
 </script>
 
@@ -1095,12 +1167,13 @@ if __name__ == "__main__":
 
     /* ================= i18n: English lives in the HTML, Spanish here ================= */
     const ES = {
-      'nav.home': 'Inicio', 'nav.about': 'Sobre mí', 'nav.showcase': 'Proyectos', 'nav.contact': 'Contacto', 'nav.cta': 'Contacto',
+      'nav.home': 'Inicio', 'nav.about': 'Sobre mí', 'nav.showcase': 'Proyectos', 'nav.cta': 'Contacto',
       'hero.available': 'DISPONIBLE PARA INVESTIGACIÓN &amp; PROYECTOS IA',
       'hero.title': 'Arquitecto <span class="grad-cyan">Biomédico</span> &amp; de <span class="grad-emerald">IA</span>',
       'hero.srRoles': 'Voluntario de investigación en cáncer de próstata en PHSU; creador de sistemas multi-agente y automatización; Ciencias Biomédicas, 3er año, PUCPR; fundador de Mystery Scent Vault.',
       'hero.summary': 'Perfil híbrido entre las <span class="text-white">Ciencias Biomédicas</span>, la <span class="text-white">investigación oncológica en PHSU</span> y la <span class="text-white">automatización con IA</span>: trabajo en el laboratorio con modelos de cáncer de próstata y convierto los flujos de laboratorio en código Python reproducible y sistemas multi-agente.',
-      'hero.projects': 'Ver proyectos', 'hero.vcf': 'Guardar contacto',
+      'hero.projects': 'Ver proyectos', 'hero.vcf': 'Guardar contacto', 'hero.cv': 'Ver / Descargar CV', 'hero.cvHref': 'assets/CV_Juan_Maldonado_Colon_ES.pdf',
+      'hero.tag1': 'Biología Molecular', 'hero.tag2': 'Hipermetilación del ADN',
       'mini.focusK': 'Enfoque actual', 'mini.focus': 'Oncología Molecular &amp; Bioinformática', 'mini.locK': 'Ubicación',
       'pil.1t': 'Laboratorio Húmedo', 'pil.1d': 'Cultivo celular, ensayos con docetaxel, FACS e hipermetilación de ADN en modelos de cáncer de próstata en PHSU.',
       'pil.2t': 'Automatización con IA', 'pil.2d': 'Sistemas multi-agente conectados a Python, Make y APIs que convierten flujos manuales en pipelines reproducibles.',
@@ -1128,8 +1201,8 @@ if __name__ == "__main__":
       'p.autoH': 'Automatización &amp; IA', 'p.l6': 'Scripts en Python (pandas) que preprocesan las exportaciones del citómetro antes del análisis estadístico',
       'p.summary': 'Ver resumen técnico',
       'py.kicker': 'Bioinformática &amp; Automatización', 'py.title': 'Scripts de laboratorio en Python', 'py.badge': 'datos sintéticos · sin PHI',
-      'py.intro': 'Cálculos rutinarios de mesa y exportaciones del citómetro convertidos en código reproducible. Solo lógica pura y datos sintéticos — sin información de pacientes (compatible con HIPAA).',
-      'py.copy': 'Copiar', 'py.out': 'salida de ejemplo', 'py.run': 'Ejecutar',
+      'py.intro': 'Mis protocolos de oncología molecular — dosificación epigenética y de quimioterapia, invasión Transwell en líneas resistentes a docetaxel y exportaciones del citómetro — convertidos en código reproducible. Pulsa Ejecutar para abrir el panel de resultados. Solo datos sintéticos — sin información de pacientes (compatible con HIPAA).',
+      'py.copy': 'Copiar', 'py.out': 'panel de resultados científicos', 'py.run': 'Ejecutar',
       'p.msv': 'Negocio digital de decants operado de extremo a extremo por agentes de IA especializados conectados a Python, Claude Code, Make, APIs, WhatsApp y Telegram.',
       'f.0': 'Cliente', 'f.1': 'Agentes IA', 'f.idle': 'pulsa simular para ejecutar el pipeline',
       'c.kicker': 'Mini-herramienta de laboratorio', 'c.title': 'Calculadora de Diluciones', 'c.solve': 'Resolver para', 'c.result': 'Resultado',
@@ -1297,6 +1370,8 @@ if __name__ == "__main__":
           if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
         });
         if (!g.offsetParent) return;
+        ind.style.opacity = link ? '1' : '0';
+        if (!link) return;
         const gr = g.getBoundingClientRect(), r = link.getBoundingClientRect();
         if (instant) ind.style.transition = 'none';
         ind.style.width = `${r.width.toFixed(1)}px`;
@@ -1315,6 +1390,18 @@ if __name__ == "__main__":
       navLock = performance.now() + 1000;
     }));
     addEventListener('resize', () => placeIndicators(true));
+
+    /* Reading progress hairline under the navbar */
+    const navProgress = $('#navProgress');
+    let progRaf = 0;
+    const paintProgress = () => {
+      progRaf = 0;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      navProgress.style.transform = `scaleX(${max > 0 ? clamp(scrollY / max, 0, 1).toFixed(4) : 0})`;
+    };
+    addEventListener('scroll', () => { if (!progRaf) progRaf = requestAnimationFrame(paintProgress); }, { passive: true });
+    addEventListener('resize', paintProgress);
+    paintProgress();
     langListeners.push(() => requestAnimationFrame(() => placeIndicators(true)));
     if (document.fonts) document.fonts.ready.then(() => placeIndicators(true));
 
@@ -1363,7 +1450,7 @@ if __name__ == "__main__":
     })();
 
     /* ================= Lanyard physics: pendulum + drag/fling + 3D tilt ================= */
-    const rig = $('#rig'), badge = $('#badge'), shine = $('#shine');
+    const rig = $('#rig'), badge = $('#badge'), shine = $('#shine'), spec = $('#spec');
     const S = { a: 0, v: 0, rx: 0, vrx: 0, ry: 0, vry: 0, trx: 0, try: 0, drag: false };
     let heroVisible = true, rafId = 0, lastT = 0;
     const soft = (x, lim) => lim * Math.tanh(x / lim); // friction near the limits instead of a hard stop
@@ -1380,6 +1467,8 @@ if __name__ == "__main__":
       rig.style.transform = `rotate(${S.a.toFixed(3)}deg)`;
       badge.style.transform = `rotateX(${S.rx.toFixed(3)}deg) rotateY(${yaw.toFixed(3)}deg)`;
       shine.style.transform = `translateX(${(yaw * 2.2).toFixed(2)}%)`;
+      spec.style.setProperty('--sx', `${clamp(50 + yaw * 3.2, -10, 110).toFixed(1)}%`);
+      spec.style.setProperty('--sy', `${clamp(38 - S.rx * 4, -10, 110).toFixed(1)}%`);
       schedule();
     }
     function schedule() { if (!rafId && heroVisible && !document.hidden) rafId = requestAnimationFrame(frame); }
@@ -1468,6 +1557,16 @@ if __name__ == "__main__":
         if (e.key === 'ArrowLeft') { e.preventDefault(); selectTab((tabIdx + tabs.length - 1) % tabs.length, true); }
       });
     });
+
+    function openCerts(smooth) {
+      selectTab(1);
+      requestAnimationFrame(() => $('#certifications').scrollIntoView({ behavior: smooth && !reduce ? 'smooth' : 'auto', block: 'start' }));
+    }
+    $$('[data-cert-link]').forEach((el) => el.addEventListener('click', (e) => {
+      e.preventDefault(); history.replaceState(null, '', '#certifications');
+      setActive('showcase'); navLock = performance.now() + 1000; openCerts(true);
+    }));
+    addEventListener('hashchange', () => { if (location.hash === '#certifications') openCerts(true); });
 
     /* ================= Magnetic hover + cursor glow (real pointers only) ================= */
     if (finePointer && !reduce) {
@@ -1590,35 +1689,158 @@ if __name__ == "__main__":
     resetSim();
 
     /* ================= Python script viewer (syntax highlight + simulated run) ================= */
+    const SCI = {"dose":[{"agent":"5-AZA","final":"1 µM","stock":"2,000 µM","stock_uL":12.5,"medium_mL":24.9875,"vv_pct":0.05,"RPMI 1640":22.239,"FBS":2.499,"P/S":0.25},{"agent":"5-AZA","final":"2 µM","stock":"2,000 µM","stock_uL":25.0,"medium_mL":24.975,"vv_pct":0.1,"RPMI 1640":22.228,"FBS":2.498,"P/S":0.25},{"agent":"Zebularine","final":"25 µM","stock":"10,000 µM","stock_uL":62.5,"medium_mL":24.9375,"vv_pct":0.25,"RPMI 1640":22.194,"FBS":2.494,"P/S":0.249},{"agent":"Zebularine","final":"100 µM","stock":"10,000 µM","stock_uL":250.0,"medium_mL":24.75,"vv_pct":1.0,"RPMI 1640":22.027,"FBS":2.475,"P/S":0.247},{"agent":"Decitabine","final":"1 µM","stock":"2,000 µM","stock_uL":12.5,"medium_mL":24.9875,"vv_pct":0.05,"RPMI 1640":22.239,"FBS":2.499,"P/S":0.25},{"agent":"Decitabine","final":"4 µM","stock":"2,000 µM","stock_uL":50.0,"medium_mL":24.95,"vv_pct":0.2,"RPMI 1640":22.206,"FBS":2.495,"P/S":0.249},{"agent":"Docetaxel (DTX)","final":"1 µL/mL","stock":"working","stock_uL":25.0,"medium_mL":24.975,"vv_pct":0.1,"RPMI 1640":22.228,"FBS":2.498,"P/S":0.25},{"agent":"Enzalutamide (ENZ)","final":"5 µL/mL","stock":"working","stock_uL":125.0,"medium_mL":24.875,"vv_pct":0.5,"RPMI 1640":22.139,"FBS":2.488,"P/S":0.249}],"inv":{"reduction":50.3,"p":0.0007,"rii":1.53,"ctrl":{"fields":[1.397,1.341,1.539,1.436,1.483,1.499,1.523,1.389,1.554,1.72,1.523,1.767,1.586,1.483,1.704],"inserts":[1.439,1.537,1.613]},"zeb":{"fields":[0.631,0.686,0.789,0.694,0.718,0.844,0.679,0.726,0.805,0.876,0.915,0.742,0.884,0.552,0.852],"inserts":[0.704,0.786,0.789]},"table":{"PC3":[1.0,0.46,0.52],"PC3-DR":[1.53,0.76,1.01],"DU145":[1.2,0.51,0.7],"22Rv1":[0.36,0.19,0.23]}},"facs":{"raw":600,"kept":576,"viab":71.0,"noise":4.0,"counts":{"c":576,"n":12,"s":6,"o":6},"table":[["control",180,95.0,372.2],["dtx_10nM",191,77.5,685.6],["dtx_50nM",205,43.9,1463.0]],"pts":[[87586,1082,"c"],[81976,1066,"c"],[82557,1097,"c"],[85652,1214,"c"],[103142,400,"c"],[91668,3048,"c"],[84298,1726,"c"],[78047,987,"c"],[77380,601,"c"],[104232,850,"c"],[91080,null,"n"],[85811,1917,"c"],[80846,5181,"c"],[71691,219,"c"],[84198,1324,"c"],[95484,3131,"c"],[80290,498,"c"],[82273,1964,"c"],[82348,765,"c"],[86315,526,"c"],[65884,1650,"c"],[82175,259,"c"],[74747,520,"c"],[95615,294,"c"],[75753,1245,"c"],[91925,435,"c"],[103293,1688,"c"],[81237,356,"c"],[77781,2025,"c"],[87297,1328,"c"],[84976,1066,"c"],[73077,612,"c"],[90531,702,"c"],[109186,1773,"c"],[81903,1654,"c"],[82565,566,"c"],[72461,1958,"c"],[88829,3275,"c"],[70036,285,"c"],[71717,2230,"c"],[100356,888,"c"],[74135,381,"c"],[97976,2707,"c"],[103292,220,"c"],[88112,1456,"c"],[91641,1558,"c"],[108427,365,"c"],[82639,326,"c"],[77884,780,"c"],[68761,321,"c"],[85500,893,"c"],[102750,461,"c"],[96515,2097,"c"],[73695,386,"c"],[74735,1889,"c"],[78950,1269,"c"],[88507,355,"c"],[82536,733,"c"],[87573,425,"c"],[88561,585,"c"],[81415,890,"c"],[84518,414,"c"],[87479,426,"c"],[83992,846,"c"],[91042,1422,"c"],[107451,891,"c"],[92104,476,"c"],[85670,256,"c"],[64767,1295,"c"],[89655,2520,"c"],[61640,2173,"c"],[262143,404,"s"],[95256,1373,"c"],[93475,694,"c"],[83201,546,"c"],[64480,1089,"c"],[80544,738,"c"],[76855,749,"c"],[92642,575,"c"],[112093,586,"c"],[87603,1022,"c"],[75648,376,"c"],[70953,950,"c"],[84327,1356,"c"],[82878,171,"c"],[71182,376,"c"],[86396,2020,"c"],[71189,1047,"c"],[98345,1624,"c"],[97752,1375,"c"],[98017,null,"n"],[79311,1354,"c"],[91174,2195,"c"],[83415,569,"c"],[80334,336,"c"],[80930,1071,"c"],[69403,1652,"c"],[67674,473,"c"],[94532,763,"c"],[82705,null,"n"],[87597,487,"c"],[97021,null,"n"],[64202,636,"c"],[75590,587,"c"],[87104,173,"c"],[89705,336,"c"],[80475,720,"c"],[97350,775,"c"],[87525,410,"c"],[70439,558,"c"],[73831,216,"c"],[94666,360,"c"],[90566,null,"n"],[62211,938,"c"],[101173,565,"c"],[92176,1276,"c"],[101120,603,"c"],[80396,1150,"c"],[81452,824,"c"],[71483,1260,"c"],[115443,237,"o"],[82895,480,"c"],[104050,438,"c"],[77232,421,"c"],[86966,474,"c"],[64944,null,"n"],[80406,1563,"c"],[96805,256,"c"],[69979,783,"c"],[97867,903,"c"],[89047,506,"c"],[72473,431,"c"],[78981,933,"c"],[79491,867,"c"],[84406,966,"c"],[78566,390,"c"],[75073,460,"c"],[81345,1539,"c"],[72677,2082,"c"],[69526,265,"c"],[84422,null,"n"],[262143,2365,"s"],[66648,313,"c"],[85042,444,"c"],[77201,436,"c"],[73274,881,"c"],[95241,311,"c"],[78782,2182,"c"],[102980,599,"c"],[75642,310,"c"],[89638,1011,"c"],[82273,1233,"c"],[75952,1020,"c"],[92052,1473,"c"],[83140,2057,"c"],[92239,1491,"c"],[84433,2762,"c"],[71970,844,"c"],[83775,546,"c"],[85623,196,"c"],[96502,690,"c"],[74125,390,"c"],[84528,1186,"c"],[64337,456,"c"],[92818,627,"c"],[72022,606,"c"],[63324,324,"c"],[84289,355,"c"],[98268,656,"c"],[66707,1642,"c"],[71944,709,"c"],[76081,461,"c"],[71446,850,"c"],[89553,791,"c"],[75312,334,"c"],[76342,552,"c"],[92000,883,"c"],[75934,714,"c"],[90193,728,"c"],[73343,238,"c"],[70454,2869,"c"],[62975,615,"c"],[107334,1068,"c"],[81157,1981,"c"],[87927,353,"c"],[84627,309,"c"],[86920,703,"c"],[85596,599,"c"],[107899,625,"c"],[72533,312,"c"],[66310,773,"c"],[72856,461,"c"],[68983,517,"c"],[93964,198,"c"],[94845,963,"c"],[73464,598,"c"],[68315,751,"c"],[80742,203,"c"],[101693,810,"c"],[51165,401,"o"],[91320,987,"c"],[262143,1776,"s"],[97484,245,"c"],[72065,495,"c"],[81575,845,"c"],[66925,920,"c"],[73273,146,"c"],[101630,1365,"c"],[94847,577,"c"],[80180,905,"c"],[74558,1587,"c"],[62274,1232,"c"],[80276,479,"c"],[84629,1244,"c"],[83991,431,"c"],[83874,2477,"c"],[71538,2496,"c"],[84205,null,"n"],[84536,2751,"c"],[100487,798,"c"],[107401,768,"c"],[83356,845,"c"],[75804,1159,"c"],[84220,1976,"c"],[77709,695,"c"],[76091,558,"c"],[84296,875,"c"],[72480,1539,"c"],[92273,134,"c"],[83753,383,"c"],[88000,1017,"c"],[82805,915,"c"],[76273,1401,"c"],[73624,408,"c"],[82153,1028,"c"],[78415,290,"c"],[87807,2071,"c"],[84947,293,"c"],[68652,1893,"c"],[85805,1190,"c"],[68886,2006,"c"],[77602,254,"c"],[81468,983,"c"],[60097,2256,"c"],[86098,485,"c"],[86812,941,"c"],[83104,1166,"c"],[79908,441,"c"],[80517,732,"c"],[73282,3173,"c"],[81764,284,"c"],[78369,170,"c"],[86100,725,"c"],[70550,702,"c"],[87827,2020,"c"],[86719,1311,"c"],[83301,261,"c"],[79730,371,"c"],[91628,368,"c"],[65025,362,"c"],[90525,659,"c"],[87916,957,"c"],[88401,4187,"c"],[89600,763,"c"],[77156,972,"c"],[81886,1095,"c"],[92645,993,"c"],[90168,514,"c"],[87481,220,"c"],[66828,1612,"c"],[91455,803,"c"],[99034,574,"c"],[97116,274,"c"],[87807,2227,"c"],[66308,433,"c"],[96311,424,"c"],[83233,1108,"c"],[54610,504,"c"],[89526,null,"n"],[67094,1415,"c"],[69443,2381,"c"],[77380,1910,"c"],[100271,336,"c"],[80550,901,"c"],[88252,2097,"c"],[105976,923,"c"],[104128,2242,"c"],[83760,1018,"c"],[82102,457,"c"],[69870,1170,"c"],[76667,786,"c"],[90104,455,"c"],[89749,674,"c"],[86323,281,"c"],[96938,346,"c"],[75732,365,"c"],[84327,208,"c"],[93775,412,"c"],[92010,614,"c"],[97851,1612,"c"],[89764,425,"c"],[81287,588,"c"],[89346,742,"c"],[72969,786,"c"],[65326,1880,"c"],[91968,1290,"c"],[84338,187,"c"],[88701,3369,"c"],[64628,262,"c"],[80619,832,"c"],[77802,1480,"c"],[74629,2713,"c"],[57940,321,"c"],[80982,668,"c"],[95768,507,"c"],[89572,1288,"c"],[77789,915,"c"],[84821,337,"c"],[94082,1041,"c"],[51875,473,"o"],[83506,777,"c"],[262143,1238,"s"],[93186,483,"c"],[105409,891,"c"],[98621,1934,"c"],[88751,742,"c"],[88624,1292,"c"],[94443,737,"c"],[78528,1006,"c"],[84518,537,"c"],[95875,1463,"c"],[108489,740,"c"],[83089,247,"c"],[84419,977,"c"],[87382,265,"c"],[101118,592,"c"],[84636,601,"c"],[102632,352,"c"],[73400,null,"n"],[82768,725,"c"],[82622,1798,"c"],[94438,672,"c"],[97543,291,"c"],[66887,371,"c"],[74019,407,"c"],[89042,880,"c"],[77096,249,"c"],[66731,417,"c"],[97462,2278,"c"],[90928,676,"c"],[90918,2923,"c"],[79295,634,"c"],[97347,234,"c"],[82120,2231,"c"],[98157,1564,"c"],[74060,2350,"c"],[74750,1347,"c"],[87456,2435,"c"],[76572,2045,"c"],[93105,577,"c"],[88121,1723,"c"],[73924,1634,"c"],[85874,1505,"c"],[80785,1500,"c"],[95990,2198,"c"],[77409,1037,"c"],[79730,3190,"c"],[99535,697,"c"],[111863,2192,"c"],[108988,1280,"c"],[85759,357,"c"],[87626,1114,"c"],[103402,346,"c"],[83507,213,"c"],[73284,514,"c"],[86403,344,"c"],[90418,1185,"c"],[75050,447,"c"],[65245,2137,"c"],[67759,244,"c"],[92985,1598,"c"],[75899,564,"c"],[83304,3297,"c"],[87551,519,"c"],[92430,546,"c"],[80981,469,"c"],[90985,242,"c"],[74319,728,"c"],[80659,354,"c"],[72707,126,"c"],[98581,544,"c"],[84675,1755,"c"],[76128,324,"c"],[80772,207,"c"],[82339,1541,"c"],[93406,461,"c"],[65852,1222,"c"],[72554,2711,"c"],[80463,1032,"c"],[115388,1103,"o"],[96468,652,"c"],[83663,1298,"c"],[93544,704,"c"],[109689,735,"c"],[82195,704,"c"],[80603,782,"c"],[99543,null,"n"],[90930,351,"c"],[93056,1589,"c"],[78901,470,"c"],[108090,572,"c"],[105515,393,"c"],[91791,304,"c"],[93211,1262,"c"],[60673,542,"c"],[92653,3648,"c"],[82671,2603,"c"],[90207,1677,"c"],[93190,393,"c"],[80904,1206,"c"],[64714,864,"c"],[89414,704,"c"],[76103,1559,"c"],[81038,470,"c"],[77746,817,"c"],[80901,400,"c"],[57286,1152,"c"],[99603,473,"c"],[88040,571,"c"],[98337,812,"c"],[108758,1001,"c"],[85271,342,"c"],[63371,714,"c"],[74273,2126,"c"],[70517,1377,"c"],[78978,768,"c"],[85956,339,"c"],[60974,201,"c"],[89110,1435,"c"],[66876,1273,"c"],[88568,1125,"c"],[83686,951,"c"],[81236,606,"c"],[84123,278,"c"],[78523,958,"c"],[77650,1569,"c"],[64807,280,"c"],[84644,694,"c"],[107146,327,"c"],[108766,940,"c"],[100862,832,"c"],[93470,375,"c"],[76882,437,"c"],[102313,1041,"c"],[84326,424,"c"],[84173,678,"c"],[81505,1612,"c"],[86104,1184,"c"],[79777,616,"c"],[83995,1804,"c"],[71985,849,"c"],[80516,374,"c"],[112367,660,"c"],[84165,2463,"c"],[82136,234,"c"],[91388,906,"c"],[93497,1593,"c"],[71635,2723,"c"],[82514,279,"c"],[96019,224,"c"],[88238,534,"c"],[86463,314,"c"],[103648,333,"c"],[76867,747,"c"],[85993,388,"c"],[78759,220,"c"],[102884,638,"c"],[61578,522,"c"],[76958,709,"c"],[78650,1835,"c"],[92962,2011,"c"],[92275,621,"c"],[101742,412,"c"],[66112,267,"c"],[94006,3209,"c"],[81481,1017,"c"],[77012,772,"c"],[91475,737,"c"],[73958,1050,"c"],[60077,513,"c"],[80557,1835,"c"],[67027,1460,"c"],[77213,1023,"c"],[89459,386,"c"],[88744,213,"c"],[104043,833,"c"],[82604,1444,"c"],[66600,5176,"c"],[75927,772,"c"],[73967,258,"c"],[70386,288,"c"],[90224,778,"c"],[77257,392,"c"],[262143,476,"s"],[93363,336,"c"],[83663,479,"c"],[89282,1233,"c"],[86269,259,"c"],[92580,598,"c"],[85456,308,"c"],[99834,1044,"c"],[90100,369,"c"],[89705,496,"c"],[89918,null,"n"],[67520,327,"c"],[83024,1293,"c"],[81888,1918,"c"],[87491,609,"c"],[68696,1510,"c"],[104609,231,"c"],[86253,777,"c"],[70464,700,"c"],[64493,454,"c"],[81625,557,"c"],[83924,794,"c"],[76380,657,"c"],[86105,1731,"c"],[77306,468,"c"],[91620,2499,"c"],[76305,298,"c"],[84538,669,"c"],[96746,404,"c"],[115860,1655,"o"],[72908,624,"c"],[79426,2144,"c"],[74922,782,"c"],[94412,754,"c"],[71223,205,"c"],[79188,1596,"c"],[84645,966,"c"],[73256,225,"c"],[262143,1101,"s"],[79293,1448,"c"],[59795,318,"c"],[67654,1161,"c"],[80044,788,"c"],[86779,277,"c"],[82771,1409,"c"],[63712,796,"c"],[79435,502,"c"],[94581,489,"c"],[91670,1015,"c"],[84055,587,"c"],[74352,929,"c"],[92575,1130,"c"],[78053,2001,"c"],[70969,526,"c"],[75374,1706,"c"],[102380,1523,"c"],[87642,1326,"c"],[98911,3387,"c"],[79248,832,"c"],[96258,647,"c"],[77782,369,"c"],[83111,1128,"c"],[114836,523,"o"],[94206,833,"c"],[78986,528,"c"],[83982,1343,"c"],[88915,1119,"c"],[99525,926,"c"],[79130,223,"c"],[64104,416,"c"],[81644,170,"c"],[85185,1416,"c"],[86314,743,"c"],[100800,290,"c"],[88800,808,"c"],[94755,368,"c"],[71787,3414,"c"],[95415,376,"c"],[110155,879,"c"],[94275,1808,"c"],[88043,336,"c"],[86848,226,"c"],[106446,2256,"c"],[73874,1746,"c"],[83667,461,"c"],[90522,347,"c"],[93928,2266,"c"],[79752,869,"c"],[88688,3641,"c"],[81665,553,"c"],[86446,1757,"c"],[83415,717,"c"],[71301,3820,"c"],[84747,280,"c"],[95526,444,"c"],[73396,690,"c"],[82107,686,"c"]]}};
     const PY = [
-      { file: 'docetaxel_dilution.py',
-        out: ['        stock_uL: 5.0', '      solvent_uL: 9995.0', ' dilution_factor: 200000', '        dmso_pct: 0.0005', '    intermediate: 0.1 mM (1:100)'],
-        desc: { en: 'Takes the stock concentration, target concentration and final volume, and returns the exact stock and solvent volumes — flagging sub-microliter pipetting with a 1:100 intermediate dilution.',
-                es: 'Recibe la concentración del stock, la concentración final deseada y el volumen final, y devuelve los volúmenes exactos de stock y disolvente — avisando si el pipeteo baja de 1 µL con una dilución intermedia 1:100.' },
-        es: [['Docetaxel working-solution planner (C1·V1 = C2·V2) — synthetic example.', 'Planificador de solución de trabajo de docetaxel (C1·V1 = C2·V2) — ejemplo sintético.'],
-             ['# below this, pipetting error dominates', '# por debajo de esto domina el error de pipeteo'],
-             ['# stock volume', '# volumen de stock'], ['# stock prepared in DMSO', '# stock preparado en DMSO'],
-             ['# suggest a 1:100 intermediate', '# sugiere una dilución intermedia 1:100'],
-             ['# 10 mM stock → 50 nM in 10 mL of complete medium', '# stock 10 mM → 50 nM en 10 mL de medio completo']] },
-      { file: 'cell_seeding.py',
-        out: [' cells_per_well: 192,000', '  suspension_mL: 1.123', '      medium_mL: 12.077', '       total_mL: 13.2'],
-        desc: { en: 'From the initial count (cells/mL) and viability, calculates the exact cell suspension and culture medium needed to reach a target density per cm² in the chosen plate format.',
-                es: 'A partir del conteo inicial (células/mL) y la viabilidad, calcula la suspensión celular y el medio de cultivo exactos para alcanzar la densidad deseada por cm² en el formato de placa elegido.' },
-        es: [['Cell-seeding calculator from a hemocytometer count — synthetic example.', 'Calculadora de siembra celular a partir de un conteo en hemocitómetro — ejemplo sintético.'],
-             ['# plate format: (growth area cm², medium per well mL)', '# formato de placa: (área de crecimiento cm², medio por pozo mL)'],
-             ['# extra volume for pipetting loss', '# volumen extra por pérdidas de pipeteo'],
-             ['# 1.2e6 cells/mL at 94 % viability → 2e4 cells/cm² in a 6-well plate', '# 1.2e6 células/mL al 94 % de viabilidad → 2e4 células/cm² en placa de 6 pozos']] },
+      { file: 'dnmt_dosing_calc.py',
+        desc: { en: 'Plans each T-175 flask (25 mL of RPMI 1640 + 10% FBS + 1% P/S) from real stocks: molar dosing for 5-AZA, zebularine and decitabine (C₁V₁ = C₂V₂) and µL/mL dosing for docetaxel and enzalutamide.',
+                es: 'Planifica cada frasco T-175 (25 mL de RPMI 1640 + 10% FBS + 1% P/S) a partir de los stocks reales: dosificación molar de 5-AZA, zebularina y decitabina (C₁V₁ = C₂V₂) y por µL/mL para docetaxel y enzalutamida.' },
+        es: [['Epigenetic & chemotherapy dosing for T-175 flasks (C1·V1 = C2·V2).', 'Dosificación epigenética y de quimioterapia para frascos T-175 (C1·V1 = C2·V2).'],
+             ['# working volume per T-175 flask', '# volumen de trabajo por frasco T-175'], ['# complete medium', '# medio completo'],
+             ['# agent: (stock µM, target µM) — molar dosing', '# agente: (stock µM, objetivo µM) — dosificación molar'],
+             ['# verify against your stock', '# verificar contra tu stock'],
+             ['# agent: µL of working stock per mL of medium — ratio dosing', '# agente: µL de stock de trabajo por mL de medio — dosificación por proporción'],
+             ['Stock volume (µL) needed to reach c2 in v2_ml.', 'Volumen de stock (µL) necesario para alcanzar c2 en v2_ml.']] },
+      { file: 'invasion_assay_analyzer.py',
+        desc: { en: 'Turns ImageJ Cell Counter field counts from Transwell inserts into a relative invasion index (vs PC3 parental DMSO), comparing PC3, PC3-DR, DU145 and 22Rv1 under DMSO, zebularine 25 µM and 5-AZA 2 µM, with a Welch t-test on biological replicates.',
+                es: 'Convierte los conteos por campo de ImageJ Cell Counter en insertos Transwell en un índice de invasión relativa (vs PC3 parental DMSO), comparando PC3, PC3-DR, DU145 y 22Rv1 con DMSO, zebularina 25 µM y 5-AZA 2 µM, con prueba t de Welch sobre réplicas biológicas.' },
+        es: [['Transwell invasion: ImageJ Cell Counter counts → invasion index (synthetic).', 'Invasión Transwell: conteos de ImageJ Cell Counter → índice de invasión (sintético).'],
+             ['# 3 inserts × 5 fields (20x) each', '# 3 insertos × 5 campos (20x) cada uno'],
+             ['Mimic a Cell Counter export: one row per counted field.', 'Imita una exportación de Cell Counter: una fila por campo contado.'],
+             ['# Welch, n = 3 inserts', '# Welch, n = 3 insertos']] },
       { file: 'facs_cleaner.py',
-        out: ['events: 600 raw → 576 clean (24 removed)', '', '           events  viability_pct  annexin_median', 'condition                                       ',
-              'control       180           95.0           372.2', 'dtx_10nM      191           77.5           685.6', 'dtx_50nM      205           43.9          1463.0'],
-        desc: { en: 'Processes a synthetic cytometer CSV with pandas: drops null and saturated events, filters FSC outliers (IQR), log-normalizes the fluorescence channels, gates viability by PI and prints a per-condition statistical summary.',
-                es: 'Procesa con pandas un CSV sintético del citómetro: elimina eventos nulos y saturados, filtra atípicos de FSC (IQR), normaliza en log los canales de fluorescencia, define la viabilidad por PI y genera un resumen estadístico por condición.' },
+        desc: { en: 'Processes a synthetic cytometer CSV with pandas: drops null and saturated events, filters FSC debris/doublets (IQR), log-normalizes FITC (Annexin V) and PI, gates viability by PI and exports the processed table.',
+                es: 'Procesa con pandas un CSV sintético del citómetro: elimina eventos nulos y saturados, filtra debris/dobletes de FSC (IQR), normaliza en log FITC (Annexin V) y PI, define la viabilidad por PI y exporta la tabla procesada.' },
         es: [['Clean a synthetic flow-cytometry (FACS) export with pandas.', 'Limpieza de una exportación sintética de citometría de flujo (FACS) con pandas.'],
              ['# 18-bit detector ceiling', '# techo del detector de 18 bits'], ['# null events', '# eventos nulos'],
              ['# saturated events', '# eventos saturados'], ['# debris / doublets', '# debris / dobletes'], ['# log + z-score', '# log + puntuación z']] },
     ];
     PY.forEach((p, i) => { p.src = $(`#py-src-${i}`).textContent.replace(/^\n/, ''); });
     const pySource = (p) => (lang === 'es' ? p.es.reduce((code, [en, es]) => code.split(en).join(es), p.src) : p.src);
+
+    /* ---------- Scientific results panels (data = real output of the scripts above) ---------- */
+    const RES = {
+      en: { synth: 'synthetic data · real protocol', exit: 'exit 0', running: 'running', hint: '# press Run to open the results panel',
+        dose: { k1: 'Stock to pipette', k2: 'Final concentration', k3: 'RPMI complete medium', flasks: 'T-175 flasks · 25 mL each', pick: 'tap a flask or row',
+          th: ['Agent', 'Final', 'Stock', 'µL', 'Medium mL', '% v/v'], total: (n, v) => `Complete medium for ${n} flasks: ${v} mL`, working: 'working stock', vv: 'v/v' },
+        inv: { k1: 'Relative invasion index', k1s: 'PC3-DR DMSO vs PC3 parental = 1.00', k2: 'Invasion reduction', k2s: 'PC3-DR + zebularine 25 µM', k3: 'p-value', k3s: 'Welch t-test · n = 3 inserts',
+          chart: 'PC3-DR · relative invasion', ctrl: 'Control (DMSO)', zeb: 'Zeb 25 µM', legend: 'bars = mean ± SD of inserts · dots = fields', th: ['Line', 'AR', 'AR-V7', 'MDR1', 'DMSO', 'Zeb 25', '5-AZA 2'],
+          pheno: 'Phenotype from the literature · indices from synthetic counts', high: 'high', low: 'low' },
+        facs: { k1: 'Events retained', k2: 'Cell viability', k2s: 'PI gate · 95th pct of control', k3: 'Noise filtered', k3s: (c) => `${c.n} null · ${c.s} saturated · ${c.o} IQR`,
+          plot: 'Dot plot · FSC-A vs FITC-A (Annexin V)', clean: 'clean', out: 'removed', nulls: (n) => `${n} null events not plotted`,
+          th: ['Condition', 'Events', 'Viability %', 'Annexin median'], dl: 'Download processed CSV' } },
+      es: { synth: 'datos sintéticos · protocolo real', exit: 'exit 0', running: 'ejecutando', hint: '# pulsa Ejecutar para abrir el panel de resultados',
+        dose: { k1: 'Stock a pipetear', k2: 'Concentración final', k3: 'Medio RPMI completo', flasks: 'Frascos T-175 · 25 mL cada uno', pick: 'toca un frasco o una fila',
+          th: ['Agente', 'Final', 'Stock', 'µL', 'Medio mL', '% v/v'], total: (n, v) => `Medio completo para ${n} frascos: ${v} mL`, working: 'stock de trabajo', vv: 'v/v' },
+        inv: { k1: 'Índice de invasión relativa', k1s: 'PC3-DR DMSO vs PC3 parental = 1.00', k2: 'Reducción de invasión', k2s: 'PC3-DR + zebularina 25 µM', k3: 'p-value', k3s: 't de Welch · n = 3 insertos',
+          chart: 'PC3-DR · invasión relativa', ctrl: 'Control (DMSO)', zeb: 'Zeb 25 µM', legend: 'barras = media ± DE de insertos · puntos = campos', th: ['Línea', 'AR', 'AR-V7', 'MDR1', 'DMSO', 'Zeb 25', '5-AZA 2'],
+          pheno: 'Fenotipo según la literatura · índices de conteos sintéticos', high: 'alto', low: 'bajo' },
+        facs: { k1: 'Eventos retenidos', k2: 'Viabilidad celular', k2s: 'gate PI · pct 95 del control', k3: 'Ruido filtrado', k3s: (c) => `${c.n} nulos · ${c.s} saturados · ${c.o} IQR`,
+          plot: 'Dot plot · FSC-A vs FITC-A (Annexin V)', clean: 'limpios', out: 'filtrados', nulls: (n) => `${n} eventos nulos no graficados`,
+          th: ['Condición', 'Eventos', 'Viabilidad %', 'Mediana Annexin'], dl: 'Descargar CSV procesado' } },
+    };
+    const num = (n, d = 2) => Number(n).toLocaleString(lang === 'es' ? 'es-PR' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const kpi = (label, value, unit, sub, accent = 'text-white', d = 0) => `<div class="res-in glass rounded-2xl p-4 min-w-0" style="--d:${d}ms">
+        <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">${label}</p>
+        <p class="mt-2 font-display text-[1.9rem] leading-none font-bold ${accent}">${value}<span class="ml-1 font-mono text-[13px] font-medium text-zinc-400">${unit}</span></p>
+        <p class="mt-2 font-mono text-[10.5px] leading-snug text-zinc-500">${sub}</p></div>`;
+    const box = (inner, d, cls = '') => `<div class="res-in glass rounded-2xl p-4 min-w-0 ${cls}" style="--d:${d}ms">${inner}</div>`;
+    const boxH = (t, right = '') => `<div class="flex items-center justify-between gap-2 mb-3"><p class="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">${t}</p>${right}</div>`;
+    const table = (head, rows, extra = '') => `<div class="overflow-x-auto overscroll-x-contain -mx-1"><table class="res-table w-full font-mono text-[11px] text-zinc-300 ${extra}"><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+
+    let doseSel = 1;
+    const DRUG = { '5-AZA': ['5-AZA', '#22D3EE'], 'Zebularine': ['ZEB', '#22D3EE'], 'Decitabine': ['DAC', '#22D3EE'], 'Docetaxel (DTX)': ['DTX', '#34D399'], 'Enzalutamide (ENZ)': ['ENZ', '#60A5FA'] };
+    const agentName = (a) => (lang === 'es' ? { 'Zebularine': 'Zebularina', 'Decitabine': 'Decitabina', 'Docetaxel (DTX)': 'Docetaxel (DTX)', 'Enzalutamide (ENZ)': 'Enzalutamida (ENZ)' }[a] || a : a);
+    const flaskSVG = (color, on) => `<svg viewBox="0 0 64 72" class="w-full h-auto" aria-hidden="true">
+        <path d="M37 16 L43 4 h11 l-2 12" fill="none" stroke="${on ? color : '#52525B'}" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="42" y="1" width="13" height="5" rx="1.5" fill="${on ? color : '#3F3F46'}"/>
+        <rect x="5" y="16" width="50" height="52" rx="6" fill="rgba(255,255,255,0.03)" stroke="${on ? color : '#52525B'}" stroke-width="2"/>
+        <rect x="7" y="40" width="46" height="26" rx="4" fill="${color}" opacity="${on ? 0.55 : 0.22}"/>
+        <path d="M11 46h38" stroke="#fff" stroke-opacity="${on ? 0.35 : 0.12}" stroke-width="1.2" stroke-dasharray="3 3"/></svg>`;
+    function renderDose(animate) {
+      const L = RES[lang].dose, R = SCI.dose, r = R[doseSel], ratio = r.stock === 'working';
+      const fin = ratio ? r.final : r.final, sub2 = ratio ? `${L.working} · 1:${Math.round(1000 / parseFloat(r.final))} ${L.vv}` : `stock ${r.stock} · ${r.vv_pct} % ${L.vv}`;
+      const flasks = R.map((x, i) => { const [sh, col] = DRUG[x.agent]; return `<button type="button" class="flask press rounded-xl border border-white/[0.07] bg-black/40 p-1.5 pb-2 text-center" data-dose="${i}" aria-pressed="${i === doseSel}">
+          ${flaskSVG(col, i === doseSel)}<span class="mt-1 block font-mono text-[9.5px] leading-tight text-zinc-300">${sh} ${x.final.replace(' µL/mL', '')}</span><span class="block font-mono text-[9px] text-zinc-500">${num(x.stock_uL, x.stock_uL % 1 ? 1 : 0)} µL</span></button>`; }).join('');
+      const rows = R.map((x, i) => `<tr class="dose-row" data-dose="${i}" aria-selected="${i === doseSel}"><td class="text-white">${agentName(x.agent)}</td><td class="text-cyan-300">${x.final}</td><td>${x.stock === 'working' ? L.working : x.stock}</td><td class="text-emerald-300">${num(x.stock_uL, 2)}</td><td>${num(x.medium_mL, 3)}</td><td>${x.vv_pct}</td></tr>`).join('');
+      const total = R.reduce((a, x) => a + x.medium_mL, 0);
+      pyOut.querySelector('[data-res]').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          ${kpi(L.k1, num(r.stock_uL, Number.isInteger(r.stock_uL) ? 0 : (r.stock_uL * 10) % 1 ? 2 : 1), 'µL', `${agentName(r.agent)} → 25 mL`, 'text-white', 0)}
+          ${kpi(L.k2, fin.split(' ')[0], fin.split(' ').slice(1).join(' '), sub2, 'text-cyan-300', 60)}
+          ${kpi(L.k3, num(r.medium_mL, 3), 'mL', `RPMI ${num(r['RPMI 1640'], 2)} · FBS ${num(r.FBS, 2)} · P/S ${num(r['P/S'], 2)}`, 'text-white', 110)}
+        </div>
+        <div class="mt-3 grid grid-cols-1 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-3">
+          ${box(boxH(L.flasks, `<span class="font-mono text-[10px] text-zinc-600">${L.pick}</span>`) + `<div class="grid grid-cols-4 gap-2">${flasks}</div>`, 150)}
+          ${box(table(L.th, rows) + `<p class="mt-3 font-mono text-[10.5px] text-zinc-500">${L.total(R.length, num(total, 2))} · RPMI 1640 + 10% FBS + 1% P/S</p>`, 190)}
+        </div>`;
+      if (!animate) pyOut.querySelectorAll('.res-in').forEach((el) => (el.style.animation = 'none'));
+    }
+
+    function invChart(L) {
+      const I = SCI.inv, W = 340, H = 220, x0 = 38, y0 = 186, top = 14, ymax = 2.4, sy = (v) => y0 - (v / ymax) * (y0 - top);
+      const mean = (a) => a.reduce((s, v) => s + v, 0) / a.length, sd = (a) => { const m = mean(a); return Math.sqrt(a.reduce((s, v) => s + (v - m) ** 2, 0) / (a.length - 1)); };
+      let g = '';
+      for (let t = 0; t <= ymax + 1e-9; t += 0.6) g += `<line x1="${x0}" x2="${W - 8}" y1="${sy(t)}" y2="${sy(t)}" stroke="rgba(255,255,255,0.06)"/><text x="${x0 - 6}" y="${sy(t) + 3}" text-anchor="end" fill="#6B7280" font-size="9">${t.toFixed(1)}</text>`;
+      g += `<line x1="${x0}" x2="${W - 8}" y1="${sy(1)}" y2="${sy(1)}" stroke="#9CA3AF" stroke-dasharray="3 3" stroke-opacity="0.5"/><text x="${W - 10}" y="${sy(1) - 4}" text-anchor="end" fill="#9CA3AF" font-size="8.5">PC3 = 1.00</text>`;
+      [[I.ctrl, '#22D3EE', 120, L.ctrl], [I.zeb, '#34D399', 250, L.zeb]].forEach(([d, col, cx, lab], k) => {
+        const m = mean(d.inserts), s = sd(d.inserts);
+        g += `<rect x="${cx - 36}" y="${sy(m)}" width="72" height="${y0 - sy(m)}" rx="6" fill="${col}" fill-opacity="0.16" stroke="${col}" stroke-opacity="0.7"/>`;
+        g += `<path d="M${cx} ${sy(m + s)}V${sy(m - s)}M${cx - 9} ${sy(m + s)}h18M${cx - 9} ${sy(m - s)}h18" stroke="#fff" stroke-opacity="0.8" stroke-width="1.4"/>`;
+        d.fields.forEach((v, i) => { const jx = cx - 26 + ((i * 37) % 53); g += `<circle cx="${jx}" cy="${sy(v)}" r="2.6" fill="${col}" fill-opacity="0.85"/>`; });
+        g += `<text x="${cx}" y="${y0 + 16}" text-anchor="middle" fill="#D4D4D8" font-size="10">${lab}</text><text x="${cx}" y="${y0 - 8}" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">${m.toFixed(2)}</text>`;
+      });
+      const by = sy(Math.max(...I.ctrl.fields, ...I.zeb.fields)) - 14;
+      g += `<path d="M120 ${by + 8}V${by}H250V${by + 8}" fill="none" stroke="#D4D4D8" stroke-opacity="0.7"/><text x="185" y="${by - 4}" text-anchor="middle" fill="#fff" font-size="10">p = ${I.p.toFixed(4)} · ***</text>`;
+      return `<svg viewBox="0 -8 ${W} ${H + 8}" class="w-full h-auto font-mono" role="img" aria-label="${L.chart}">${g}<line x1="${x0}" x2="${W - 8}" y1="${y0}" y2="${y0}" stroke="rgba(255,255,255,0.25)"/></svg>`;
+    }
+    function renderInv() {
+      const L = RES[lang].inv, I = SCI.inv;
+      const PHENO = { 'PC3': ['−', '−', L.low], 'PC3-DR': ['−', '−', `<span class="text-amber-300">↑ ${L.high}</span>`], 'DU145': ['− / ' + L.low, '−', L.low], '22Rv1': ['<span class="text-cyan-300">+</span>', '<span class="text-cyan-300">+</span>', L.low] };
+      const rows = Object.entries(I.table).map(([line, v]) => `<tr><td class="text-white">${line}</td>${PHENO[line].map((p) => `<td>${p}</td>`).join('')}<td>${v[0].toFixed(2)}</td><td class="text-emerald-300">${v[1].toFixed(2)}</td><td>${v[2].toFixed(2)}</td></tr>`).join('');
+      pyOut.querySelector('[data-res]').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          ${kpi(L.k1, num(I.rii, 2), '×', L.k1s, 'text-white', 0)}
+          ${kpi(L.k2, '−' + num(I.reduction, 1), '%', L.k2s, 'text-emerald-300', 60)}
+          ${kpi(L.k3, I.p.toFixed(4), '***', L.k3s, 'text-cyan-300', 110)}
+        </div>
+        <div class="mt-3 grid grid-cols-1 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] gap-3">
+          ${box(boxH(L.chart) + invChart(L) + `<p class="mt-2 font-mono text-[10px] text-zinc-500">${L.legend}</p>`, 150)}
+          ${box(boxH('Transwell · ImageJ Cell Counter') + table(L.th, rows) + `<p class="mt-3 font-mono text-[10px] text-zinc-500">${L.pheno}</p>`, 190)}
+        </div>`;
+    }
+
+    function facsPlot(L) {
+      const F = SCI.facs, W = 340, H = 230, x0 = 40, x1 = W - 10, y0 = 196, y1 = 12;
+      const sx = (v) => x0 + (v / 270000) * (x1 - x0), ly0 = 1.5, ly1 = 4.5, sy = (v) => y0 - ((Math.log10(Math.max(v, 32)) - ly0) / (ly1 - ly0)) * (y0 - y1);
+      let g = '';
+      [2, 3, 4].forEach((e) => (g += `<line x1="${x0}" x2="${x1}" y1="${sy(10 ** e)}" y2="${sy(10 ** e)}" stroke="rgba(255,255,255,0.06)"/><text x="${x0 - 6}" y="${sy(10 ** e) + 3}" text-anchor="end" fill="#6B7280" font-size="9">10${'⁰¹²³⁴'[e]}</text>`));
+      [0, 100000, 200000].forEach((v) => (g += `<text x="${sx(v)}" y="${y0 + 14}" text-anchor="middle" fill="#6B7280" font-size="9">${v / 1000}k</text>`));
+      g += `<line x1="${sx(262143)}" x2="${sx(262143)}" y1="${y1}" y2="${y0}" stroke="#FB7185" stroke-opacity="0.35" stroke-dasharray="3 3"/>`;
+      let clean = '', bad = '';
+      F.pts.forEach(([x, y, st]) => { if (y == null) return; const c = `<circle cx="${sx(x).toFixed(1)}" cy="${sy(y).toFixed(1)}" r="${st === 'c' ? 1.7 : 2.8}"/>`; if (st === 'c') clean += c; else bad += c; });
+      g += `<g fill="#22D3EE" fill-opacity="0.5">${clean}</g><g fill="#FB7185" fill-opacity="0.85" stroke="#FB7185" stroke-opacity="0.4">${bad}</g>`;
+      g += `<text x="${(x0 + x1) / 2}" y="${H - 4}" text-anchor="middle" fill="#9CA3AF" font-size="9.5">FSC-A</text><text transform="translate(10 ${(y0 + y1) / 2}) rotate(-90)" text-anchor="middle" fill="#9CA3AF" font-size="9.5">FITC-A · Annexin V</text>`;
+      return `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto font-mono" role="img" aria-label="${L.plot}">${g}<path d="M${x0} ${y1}V${y0}H${x1}" fill="none" stroke="rgba(255,255,255,0.25)"/></svg>`;
+    }
+    function renderFacs() {
+      const L = RES[lang].facs, F = SCI.facs;
+      const rows = F.table.map(([c, ev, v, a]) => `<tr><td class="text-white">${c}</td><td>${ev}</td><td class="text-emerald-300">${num(v, 1)}</td><td>${num(a, 1)}</td></tr>`).join('');
+      const dot = (col, t) => `<span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-full" style="background:${col}"></span>${t}</span>`;
+      pyOut.querySelector('[data-res]').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          ${kpi(L.k1, F.kept, `/ ${F.raw}`, `${num((100 * F.kept) / F.raw, 1)} % · IQR FSC-A`, 'text-white', 0)}
+          ${kpi(L.k2, num(F.viab, 1), '%', L.k2s, 'text-emerald-300', 60)}
+          ${kpi(L.k3, num(F.noise, 1), '%', L.k3s(F.counts), 'text-cyan-300', 110)}
+        </div>
+        <div class="mt-3 grid grid-cols-1 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] gap-3">
+          ${box(boxH(L.plot) + facsPlot(L) + `<p class="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[10px] text-zinc-400">${dot('#22D3EE', `${L.clean} · ${F.counts.c}`)}${dot('#FB7185', `${L.out} · ${F.counts.s + F.counts.o}`)}<span class="text-zinc-600">${L.nulls(F.counts.n)}</span></p>`, 150)}
+          ${box(boxH('summary · groupby(condition)') + table(L.th, rows) + `
+            <a href="assets/facs_processed_synthetic.csv" download="facs_processed_synthetic.csv" class="press btn-white mt-4 inline-flex w-full sm:w-auto items-center justify-center gap-2 h-10 px-4 rounded-full text-[13px] font-semibold">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>${L.dl}</a>
+            <p class="mt-2 font-mono text-[10px] text-zinc-600">facs_processed_synthetic.csv · ${F.kept} rows · 9 cols</p>`, 190)}
+        </div>`;
+    }
+    const RENDER = [renderDose, renderInv, renderFacs];
 
     const escapeHTML = (str) => str.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
     const PY_TOKEN = /(#[^\n]*)|("""[\s\S]*?"""|[rRfFbB]{0,2}"(?:\\.|[^"\\\n])*"|[rRfFbB]{0,2}'(?:\\.|[^'\\\n])*')|\b(def|return|if|not|for|in|import|from|as|raise|and|or|lambda|else|elif|True|False|None|with|while)\b|\b(print|round|len|range|dict|float|int|str|ValueError)\b|\b([A-Z][A-Z0-9_]{2,})\b|(\b\d[\d_]*(?:\.\d+)?(?:e[+-]?\d+)?\b|\.\d+\b)|\b([A-Za-z_]\w*)(?=\()/g;
@@ -1647,11 +1869,30 @@ if __name__ == "__main__":
       const l = tab.offsetLeft, r = l + tab.offsetWidth;  // keep the active file visible on phones
       if (l < box.scrollLeft || r > box.scrollLeft + box.clientWidth) box.scrollTo({ left: l - 12, behavior: reduce ? 'auto' : 'smooth' });
     }
-    function idleOut() {
-      ++pyRunToken; pyRun.disabled = false;
-      const hint = lang === 'es' ? '# pulsa Ejecutar para correrlo con datos sintéticos' : '# press Run to execute it with synthetic data';
-      pyOut.innerHTML = `<span class="text-emerald-400">$</span> python3 ${PY[pyIdx].file}\n<span class="text-zinc-600">${hint}</span>`;
+    let pyShown = false;
+    function termLine(state) {
+      const R = RES[lang];
+      const right = state === 'done' ? `<span class="inline-flex items-center gap-2"><span class="text-zinc-500">${R.synth}</span><span class="text-emerald-300">✓ ${R.exit}</span></span>`
+        : state === 'run' ? `<span class="text-zinc-500 typing">${R.running} <span>.</span><span>.</span><span>.</span></span>` : '';
+      return `<div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-1 font-mono text-[11px] sm:text-[12px] text-zinc-300"><span><span class="text-emerald-400">$</span> python3 ${PY[pyIdx].file}</span>${right}</div>`;
     }
+    function idleOut() {
+      ++pyRunToken; pyRun.disabled = false; pyShown = false;
+      pyOut.innerHTML = termLine('idle') + `<p class="mt-1 px-1 font-mono text-[11px] text-zinc-600">${RES[lang].hint}</p>`;
+    }
+    function paint(animate) {
+      pyOut.innerHTML = termLine('done') + '<div data-res class="mt-3"></div>';
+      RENDER[pyIdx](animate); pyShown = true;
+      if (!animate || reduce) pyOut.querySelectorAll('.res-in').forEach((el) => (el.style.animation = 'none'));
+    }
+    pyOut.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-dose]');
+      if (t && pyIdx === 0) {
+        doseSel = +t.dataset.dose; paint(false);
+        const btn = pyOut.querySelector(`button[data-dose="${doseSel}"]`);
+        if (btn && t.tagName === 'BUTTON') btn.focus({ preventScroll: true });
+      }
+    });
     function renderPy(animate) {
       const p = PY[pyIdx], code = pySource(p);
       $('#pyLines').innerHTML = highlightPy(code);
@@ -1674,16 +1915,12 @@ if __name__ == "__main__":
       });
     });
     pyRun.addEventListener('click', async () => {
-      const my = ++pyRunToken, p = PY[pyIdx];
-      pyRun.disabled = true;
-      pyOut.innerHTML = `<span class="text-emerald-400">$</span> python3 ${p.file}\n`;
-      for (const line of p.out) {
-        await sleep(reduce ? 0 : 90);
-        if (my !== pyRunToken) return;
-        pyOut.insertAdjacentHTML('beforeend', `${escapeHTML(line)}\n`);
-      }
-      pyOut.insertAdjacentHTML('beforeend', '<span class="text-emerald-400">✓ exit 0</span>');
-      pyRun.disabled = false;
+      const my = ++pyRunToken;
+      pyRun.disabled = true; pyShown = false;
+      pyOut.innerHTML = termLine('run');
+      await sleep(reduce ? 0 : 650);
+      if (my !== pyRunToken) return;
+      paint(true); pyRun.disabled = false;
     });
     $('#pyCopy').addEventListener('click', async () => {
       const code = pySource(PY[pyIdx]);
@@ -1691,7 +1928,7 @@ if __name__ == "__main__":
       try { await navigator.clipboard.writeText(code); ok = true; } catch (_) { ok = fallbackCopy(code); }
       if (ok) showToast(`${t().codeCopied} · ${PY[pyIdx].file}`);
     });
-    langListeners.push(() => { renderPy(false); idleOut(); requestAnimationFrame(() => placePyInd(true)); });
+    langListeners.push(() => { renderPy(false); if (pyShown) paint(false); else idleOut(); requestAnimationFrame(() => placePyInd(true)); });
     addEventListener('resize', () => placePyInd(true));
     if (document.fonts) document.fonts.ready.then(() => placePyInd(true));
 
@@ -1808,7 +2045,7 @@ if __name__ == "__main__":
       document.documentElement.classList.remove('is-loading');
       setTimeout(() => pl.remove(), 600);
       $$('.hero-reveal').forEach((el, i) => { el.style.setProperty('--d', `${80 + STAGGER[i]}ms`); el.classList.add('in'); });
-      setTimeout(() => { $('#rigWrap').classList.remove('rig-enter'); if (!reduce) { S.a = -9; S.v = 40; } }, 220);
+      setTimeout(() => { $('#rigWrap').classList.remove('rig-enter'); if (!reduce) { S.a = -9; S.v = 40; S.ry = 18; S.rx = -6; } }, 220);
       setTimeout(startTypewriter, reduce ? 0 : 650);
       $$('.reveal:not(.hero-reveal)').forEach((el) => revealIO.observe(el));
       $$('[data-count]').forEach((el) => countIO.observe(el));
@@ -1816,6 +2053,7 @@ if __name__ == "__main__":
     }
     const bootT = performance.now(), MIN = reduce ? 600 : 1400;
     const go = () => setTimeout(startSite, Math.max(0, MIN - (performance.now() - bootT)));
+    if (location.hash === '#certifications') addEventListener('load', () => setTimeout(() => openCerts(false), 50), { once: true });
     if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
     setTimeout(startSite, 3000); // never hold the page hostage on a slow asset
   })();
