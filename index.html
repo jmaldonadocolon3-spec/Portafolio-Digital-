@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Juan Maldonado Colón — Ciencias Biomédicas & AI Automation</title>
+  <meta name="description" content="Estudiante de Ciencias Biomédicas (3er año), voluntario de investigación en cáncer de próstata en PHSU y arquitecto de automatizaciones con IA." />
+  <meta name="theme-color" content="#09090B" />
+  <meta name="color-scheme" content="dark" />
+
+  <!-- Open Graph (Instagram DM / WhatsApp) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_PR" />
+  <meta property="og:site_name" content="Juan Maldonado Colón" />
+  <meta property="og:title" content="Juan Maldonado Colón — Biomedicina × IA" />
+  <meta property="og:description" content="Investigación en cáncer de próstata (PHSU) · Certificaciones CME de Harvard y Stanford · Arquitecto de automatizaciones multi-agente con Python, Make y Claude Code." />
+  <meta property="og:image" content="https://jmaldonadocolon3-spec.github.io/Portafolio-Digital-/assets/perfil.jpg" />
+  <meta property="og:image:width" content="1376" />
+  <meta property="og:image:height" content="768" />
+  <meta property="og:image:alt" content="Juan Maldonado Colón" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Juan Maldonado Colón — Biomedicina × IA" />
+  <meta name="twitter:description" content="Investigación oncológica en PHSU y sistemas de automatización multi-agente." />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090B'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='700' font-size='14' fill='%2306B6D4'%3EJ%3Ctspan fill='%2310B981'%3EM%3C/tspan%3E%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/perfil.jpg" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090B',
+            graphite: '#121215',
+            cyan: { DEFAULT: '#06B6D4', 300: '#67E8F9', 400: '#22D3EE', 500: '#06B6D4' },
+            emerald: { DEFAULT: '#10B981', 300: '#6EE7B7', 400: '#34D399', 500: '#10B981' },
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+      --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    html { -webkit-tap-highlight-color: transparent; }
+    body { background: #09090B; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+    ::selection { background: rgba(6, 182, 212, 0.3); color: #fff; }
+
+    /* Hero grid, fading out toward the edges */
+    .hero-grid {
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px);
+      background-size: 44px 44px;
+      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+              mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+    }
+
+    /* Press feedback for anything pressable */
+    .press { transition: transform 160ms var(--ease-out), background-color 200ms ease, border-color 200ms ease, color 200ms ease; }
+    .press:active { transform: scale(0.97); }
+
+    /* Bento cards: border glow only on devices with real hover */
+    .card { transition: border-color 200ms ease, background-color 200ms ease; }
+    .card-glow { position: relative; isolation: isolate; }
+    .card-glow::before {
+      content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), var(--glow, rgba(255,255,255,0.06)), transparent 60%);
+      opacity: 0; transition: opacity 250ms ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .card:hover { border-color: rgb(63 63 70); }
+      .card-glow:hover::before { opacity: 1; }
+      .cert-card:hover .cert-thumb { transform: scale(1.03); }
+      .cert-card:hover .cert-cta { color: #fff; }
+    }
+    .cert-thumb { transition: transform 300ms var(--ease-out); }
+
+    /* Availability pulse */
+    @keyframes ping-soft { 0% { transform: scale(1); opacity: .7; } 80%, 100% { transform: scale(2.4); opacity: 0; } }
+    .pulse-dot::after {
+      content: ''; position: absolute; inset: 0; border-radius: 9999px; background: #10B981;
+      animation: ping-soft 2s var(--ease-out) infinite;
+    }
+
+    /* Entrance: one per section, short stagger */
+    .reveal { opacity: 0; transform: translateY(10px); transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out); transition-delay: var(--d, 0ms); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* Flow diagram: travelling packet */
+    @keyframes travel { 0% { transform: translateX(-100%); } 100% { transform: translateX(400%); } }
+    .flow-line { position: relative; overflow: hidden; }
+    .flow-line::after {
+      content: ''; position: absolute; top: 0; left: 0; height: 100%; width: 25%;
+      background: linear-gradient(90deg, transparent, #10B981, transparent);
+      animation: travel 2.4s linear infinite; animation-delay: var(--d, 0s);
+    }
+    @keyframes travel-y { 0% { transform: translateY(-100%); } 100% { transform: translateY(400%); } }
+    .flow-line-y { position: relative; overflow: hidden; }
+    .flow-line-y::after {
+      content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 25%;
+      background: linear-gradient(180deg, transparent, #10B981, transparent);
+      animation: travel-y 2.4s linear infinite; animation-delay: var(--d, 0s);
+    }
+
+    /* Modal (centered, so transform-origin stays center) */
+    .modal { transition: opacity 250ms ease, visibility 0s linear 250ms; opacity: 0; visibility: hidden; }
+    .modal.open { opacity: 1; visibility: visible; transition: opacity 300ms ease, visibility 0s; }
+    .modal-panel { transform: scale(0.96) translateY(8px); opacity: 0; transition: transform 200ms var(--ease-out), opacity 200ms ease; }
+    .modal.open .modal-panel { transform: none; opacity: 1; transition: transform 350ms var(--ease-out), opacity 300ms ease; }
+
+    /* Toast */
+    .toast { transform: translate(-50%, 16px); opacity: 0; transition: transform 400ms ease, opacity 400ms ease; }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+    /* Copy button label crossfade with blur */
+    .swap { transition: filter 200ms ease, opacity 200ms ease; }
+    .swap.out { filter: blur(2px); opacity: 0; }
+
+    /* Calculator */
+    input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type=number] { -moz-appearance: textfield; }
+    .seg-indicator { transition: transform 250ms var(--ease-in-out); }
+    .result-num { transition: filter 200ms ease, opacity 200ms ease; }
+    .result-num.updating { filter: blur(2px); opacity: .6; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { transform: none; transition: opacity 300ms ease; }
+      .pulse-dot::after, .flow-line::after, .flow-line-y::after { animation: none; display: none; }
+      .modal-panel, .modal.open .modal-panel { transform: none; }
+      .toast, .toast.show { transform: translate(-50%, 0); }
+      .press:active { transform: none; }
+      .cert-thumb { transition: none; }
+      .seg-indicator { transition: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+
+<body class="font-sans text-zinc-300 antialiased min-h-screen overflow-x-hidden">
+
+  <!-- ============ NAV ============ -->
+  <header class="fixed top-0 inset-x-0 z-40">
+    <nav class="mx-auto max-w-6xl px-4 sm:px-6 pt-[max(0.75rem,env(safe-area-inset-top))]">
+      <div class="flex items-center justify-between h-14 px-3 sm:px-4 rounded-2xl border border-zinc-800/80 bg-obsidian/60 backdrop-blur-md supports-[backdrop-filter]:bg-obsidian/50">
+        <a href="#top" class="press flex items-center gap-2.5 rounded-lg" aria-label="Inicio">
+          <span class="flex items-center justify-center h-8 w-8 rounded-lg bg-graphite border border-zinc-800 font-mono text-[12px] font-semibold tracking-tight">
+            <span class="text-cyan">J</span><span class="text-emerald">M</span>
+          </span>
+          <span class="hidden sm:block text-sm font-semibold text-zinc-100 tracking-tight">Juan Maldonado</span>
+        </a>
+        <div class="hidden md:flex items-center gap-1 text-[13px] text-zinc-400">
+          <a href="#investigacion" class="px-3 py-1.5 rounded-lg hover:text-zinc-100 transition-colors">Investigación</a>
+          <a href="#automatizacion" class="px-3 py-1.5 rounded-lg hover:text-zinc-100 transition-colors">Automatización</a>
+          <a href="#certificaciones" class="px-3 py-1.5 rounded-lg hover:text-zinc-100 transition-colors">Certificaciones</a>
+          <a href="#laboratorio" class="px-3 py-1.5 rounded-lg hover:text-zinc-100 transition-colors">Lab Tool</a>
+        </div>
+        <a href="https://wa.me/19393324625" target="_blank" rel="noopener" class="press inline-flex items-center gap-2 h-9 px-3.5 rounded-xl bg-zinc-100 text-zinc-950 text-[13px] font-semibold hover:bg-white">
+          Contactar
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO / SOBRE MÍ ============ -->
+    <section id="sobre-mi" class="relative overflow-x-clip pt-28 sm:pt-32 pb-16 sm:pb-24">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 hero-grid"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-[420px] w-[min(900px,120vw)] rounded-full bg-[radial-gradient(closest-side,rgba(6,182,212,0.14),rgba(16,185,129,0.06),transparent)] blur-2xl"></div>
+
+      <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal flex justify-center lg:justify-start mb-8">
+          <span class="inline-flex items-center gap-2.5 rounded-full border border-emerald/25 bg-emerald/[0.07] px-3.5 py-1.5 font-mono text-[11px] sm:text-xs text-emerald-300">
+            <span class="pulse-dot relative h-2 w-2 rounded-full bg-emerald"></span>
+            Disponible para investigación &amp; colaboraciones
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] gap-8 lg:gap-14 items-center">
+          <!-- Left: photo -->
+          <div class="reveal relative" style="--d:60ms">
+            <div aria-hidden="true" class="absolute -inset-3 sm:-inset-4 rounded-[2rem] bg-gradient-to-br from-cyan/25 via-transparent to-emerald/25 blur-2xl opacity-70"></div>
+            <figure class="relative rounded-3xl p-[1px] bg-gradient-to-br from-cyan/40 via-zinc-800 to-emerald/40 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)]">
+              <div class="relative overflow-hidden rounded-[calc(1.5rem-1px)] bg-graphite">
+                <img
+                  src="assets/perfil.jpg"
+                  alt="Juan Maldonado Colón sentado con atuendo negro, revisando su teléfono"
+                  width="1376" height="768"
+                  fetchpriority="high" decoding="async"
+                  class="block w-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-[5/4] object-cover object-[32%_50%]"
+                />
+                <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-transparent"></div>
+                <figcaption class="absolute left-3 right-3 bottom-3 sm:left-4 sm:bottom-4 sm:right-auto flex flex-wrap items-center gap-2">
+                  <span class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-obsidian/60 backdrop-blur-md px-2.5 py-1 font-mono text-[10px] sm:text-[11px] text-cyan-300">
+                    <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                    Ponce, Puerto Rico
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-obsidian/60 backdrop-blur-md px-2.5 py-1 font-mono text-[10px] sm:text-[11px] text-emerald-300">
+                    BIO × AI
+                  </span>
+                </figcaption>
+              </div>
+            </figure>
+          </div>
+
+          <!-- Right: story -->
+          <div class="reveal" style="--d:120ms">
+            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500 mb-3">// Sobre mí</p>
+            <h1 class="text-[2rem] leading-[1.1] sm:text-5xl font-bold tracking-tight text-zinc-50">
+              Juan Maldonado Colón<span class="text-zinc-500 font-semibold">, BS</span>
+              <span class="block mt-1 text-base sm:text-lg font-mono font-medium text-zinc-500 tracking-normal">(Candidate)</span>
+            </h1>
+
+            <p class="mt-4 flex flex-col sm:flex-row sm:flex-wrap gap-x-2 gap-y-1 text-sm sm:text-[15px] font-medium leading-relaxed">
+              <span class="text-cyan-300">Ciencias Biomédicas (3er Año)</span>
+              <span class="hidden sm:inline text-zinc-700">•</span>
+              <span class="text-cyan-300">Investigación en Cáncer de Próstata</span>
+              <span class="hidden sm:inline text-zinc-700">•</span>
+              <span class="text-emerald-300">AI &amp; Automation Architect</span>
+            </p>
+
+            <div class="mt-6 space-y-4 text-[15px] leading-relaxed text-zinc-400">
+              <p>Soy estudiante de 3er año de Bachillerato en Ciencias Biomédicas y voluntario de investigación en cáncer de próstata en <span class="text-zinc-200">Ponce Health Sciences University (PHSU)</span>, donde trabajo en el laboratorio con técnicas moleculares como hipermetilación de ADN, extracción de proteínas y cultivo celular.</p>
+              <p>Paralelamente, soy <span class="text-zinc-200">Claude Coder</span> y arquitecto de automatizaciones. Creo sistemas inteligentes y flujos multi-agente conectados a Python, Make, APIs, WhatsApp y Telegram, aplicando esa misma mentalidad analítica tanto para resolver problemas científicos como para operar mi propia oficina digital de venta de decants (<span class="text-zinc-200">Mystery Scent Vault</span>).</p>
+            </div>
+
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <a href="https://wa.me/19393324625" target="_blank" rel="noopener"
+                 class="press group inline-flex items-center justify-center gap-2 h-12 px-4 rounded-xl bg-emerald text-zinc-950 font-semibold text-sm shadow-[0_0_0_1px_rgba(16,185,129,0.4),0_8px_30px_-8px_rgba(16,185,129,0.6)] hover:bg-emerald-400">
+                <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35ZM12.05 21.5h-.01a9.43 9.43 0 0 1-4.8-1.32l-.35-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44 2.52 0 4.89.99 6.67 2.77a9.37 9.37 0 0 1 2.76 6.68c0 5.2-4.24 9.44-9.44 9.44Zm8.04-17.48A11.3 11.3 0 0 0 12.05.7C5.78.7.68 5.8.68 12.06c0 2 .52 3.96 1.52 5.68L.58 23.7l6.1-1.6a11.33 11.33 0 0 0 5.37 1.37h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.04-1.18-5.89-3.33-8.04Z"/></svg>
+                WhatsApp
+              </a>
+              <a href="https://instagram.com/xx_g4brielll" target="_blank" rel="noopener"
+                 class="press inline-flex items-center justify-center gap-2 h-12 px-4 rounded-xl border border-zinc-800 bg-graphite text-zinc-200 text-sm font-medium hover:border-zinc-700 hover:bg-zinc-900">
+                <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg>
+                <span class="font-mono text-[13px]">@xx_g4brielll</span>
+              </a>
+              <button type="button" id="copyEmail" data-email="Jmaldonadocolon3@pucpr.edu"
+                 class="press inline-flex items-center justify-center gap-2 h-12 px-4 rounded-xl border border-zinc-800 bg-graphite text-zinc-200 text-sm font-medium hover:border-zinc-700 hover:bg-zinc-900"
+                 aria-label="Copiar correo Jmaldonadocolon3@pucpr.edu">
+                <span class="relative grid place-items-center h-[18px] w-[18px]">
+                  <svg id="icoMail" class="swap absolute h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+                  <svg id="icoCheck" class="swap out absolute h-[18px] w-[18px] text-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                </span>
+                <span class="relative">
+                  <span id="lblCopy" class="swap">Copiar correo</span>
+                  <span id="lblCopied" class="swap out absolute inset-0 whitespace-nowrap text-emerald-300">¡Copiado!</span>
+                </span>
+              </button>
+            </div>
+            <p class="mt-3 font-mono text-[11px] text-zinc-600 break-all">Jmaldonadocolon3@pucpr.edu</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BENTO ============ -->
+    <section class="relative mx-auto max-w-6xl px-4 sm:px-6 pb-20 space-y-4">
+
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+        <!-- Research -->
+        <article id="investigacion" class="reveal card card-glow lg:col-span-3 rounded-3xl border border-zinc-800/80 bg-graphite p-6 sm:p-8 scroll-mt-24" style="--glow: rgba(6,182,212,0.10)">
+          <div class="flex items-start justify-between gap-4">
+            <div class="grid place-items-center h-11 w-11 rounded-xl border border-cyan/25 bg-cyan/10 text-cyan">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.5L4.5 19A1.5 1.5 0 0 0 5.8 21h12.4a1.5 1.5 0 0 0 1.3-2L14 9.5V3"/><path d="M7.5 15h9"/></svg>
+            </div>
+            <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-cyan-300 border border-cyan/20 bg-cyan/[0.06] rounded-md px-2 py-1">Wet Lab · Oncología</span>
+          </div>
+          <p class="mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500">Investigación Científica en Oncología</p>
+          <h2 class="mt-2 text-xl sm:text-2xl font-semibold tracking-tight text-zinc-50">Voluntario de Investigación en Cáncer de Próstata</h2>
+          <p class="mt-1 text-sm text-cyan-300/90 font-medium">Ponce Health Sciences University (PHSU)</p>
+          <p class="mt-4 text-[15px] leading-relaxed text-zinc-400">Apoyo en el laboratorio de investigación oncológica con técnicas de biología molecular orientadas a entender mecanismos epigenéticos y proteicos asociados al cáncer de próstata.</p>
+
+          <ul class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <li class="flex items-center gap-2.5 rounded-xl border border-zinc-800/80 bg-obsidian/60 px-3 py-2.5 text-sm text-zinc-300"><span class="h-1.5 w-1.5 rounded-full bg-cyan"></span>Biología Molecular</li>
+            <li class="flex items-center gap-2.5 rounded-xl border border-zinc-800/80 bg-obsidian/60 px-3 py-2.5 text-sm text-zinc-300"><span class="h-1.5 w-1.5 rounded-full bg-cyan"></span>Hipermetilación de ADN</li>
+            <li class="flex items-center gap-2.5 rounded-xl border border-zinc-800/80 bg-obsidian/60 px-3 py-2.5 text-sm text-zinc-300"><span class="h-1.5 w-1.5 rounded-full bg-cyan"></span>Extracción de Proteínas</li>
+            <li class="flex items-center gap-2.5 rounded-xl border border-zinc-800/80 bg-obsidian/60 px-3 py-2.5 text-sm text-zinc-300"><span class="h-1.5 w-1.5 rounded-full bg-cyan"></span>Pasaje y Cultivo Celular</li>
+            <li class="sm:col-span-2 flex items-center gap-2.5 rounded-xl border border-zinc-800/80 bg-obsidian/60 px-3 py-2.5 text-sm text-zinc-300"><span class="h-1.5 w-1.5 rounded-full bg-cyan"></span>Oncología</li>
+          </ul>
+        </article>
+
+        <!-- Stats -->
+        <div class="reveal lg:col-span-2 grid grid-cols-2 gap-4" style="--d:60ms">
+          <div class="card card-glow rounded-3xl border border-zinc-800/80 bg-graphite p-5 flex flex-col justify-between min-h-[140px]" style="--glow: rgba(6,182,212,0.10)">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Año académico</span>
+            <div><p class="font-mono text-4xl font-semibold text-zinc-50">3<span class="text-cyan text-2xl align-top">er</span></p><p class="text-xs text-zinc-500 mt-1">BS Ciencias Biomédicas</p></div>
+          </div>
+          <div class="card card-glow rounded-3xl border border-zinc-800/80 bg-graphite p-5 flex flex-col justify-between min-h-[140px]" style="--glow: rgba(6,182,212,0.10)">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">CME Credits</span>
+            <div><p class="font-mono text-4xl font-semibold text-zinc-50">3.5</p><p class="text-xs text-zinc-500 mt-1">AMA PRA Category 1™</p></div>
+          </div>
+          <div class="card card-glow rounded-3xl border border-zinc-800/80 bg-graphite p-5 flex flex-col justify-between min-h-[140px]" style="--glow: rgba(16,185,129,0.10)">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Stack</span>
+            <div><p class="font-mono text-lg font-semibold text-emerald-300 leading-snug">Python<br/>Claude Code</p></div>
+          </div>
+          <div class="card card-glow rounded-3xl border border-zinc-800/80 bg-graphite p-5 flex flex-col justify-between min-h-[140px]" style="--glow: rgba(16,185,129,0.10)">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Modo</span>
+            <div><p class="font-mono text-lg font-semibold text-zinc-50 leading-snug">Bio <span class="text-zinc-600">×</span> <span class="text-emerald-300">AI</span></p><p class="text-xs text-zinc-500 mt-1">Mentalidad analítica</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Automation -->
+      <article id="automatizacion" class="reveal card card-glow rounded-3xl border border-zinc-800/80 bg-graphite p-6 sm:p-8 scroll-mt-24" style="--glow: rgba(16,185,129,0.10)">
+        <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] gap-8 items-center">
+          <div>
+            <div class="flex items-center gap-3">
+              <div class="grid place-items-center h-11 w-11 rounded-xl border border-emerald/25 bg-emerald/10 text-emerald">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14M14 17.5h-4a3 3 0 0 1-3-3V10"/></svg>
+              </div>
+              <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-emerald-300 border border-emerald/20 bg-emerald/[0.06] rounded-md px-2 py-1">Multi-Agent · E2E</span>
+            </div>
+            <p class="mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500">Oficina Digital &amp; Arquitectura Multi-Agente</p>
+            <h2 class="mt-2 text-xl sm:text-2xl font-semibold tracking-tight text-zinc-50">Mystery Scent Vault</h2>
+            <p class="mt-4 text-[15px] leading-relaxed text-zinc-400">Negocio digital de venta de decants operado mediante automatización de extremo a extremo con agentes especializados conectados a Python, Claude Code, Make, APIs, WhatsApp y Telegram.</p>
+            <div class="mt-5 flex flex-wrap gap-1.5">
+              <span class="font-mono text-[11px] rounded-md border border-zinc-800 bg-obsidian/60 px-2 py-1 text-zinc-400">Python</span>
+              <span class="font-mono text-[11px] rounded-md border border-zinc-800 bg-obsidian/60 px-2 py-1 text-zinc-400">Claude Code</span>
+              <span class="font-mono text-[11px] rounded-md border border-zinc-800 bg-obsidian/60 px-2 py-1 text-zinc-400">Make</span>
+              <span class="font-mono text-[11px] rounded-md border border-zinc-800 bg-obsidian/60 px-2 py-1 text-zinc-400">REST APIs</span>
+              <span class="font-mono text-[11px] rounded-md border border-zinc-800 bg-obsidian/60 px-2 py-1 text-zinc-400">WhatsApp</span>
+              <span class="font-mono text-[11px] rounded-md border border-zinc-800 bg-obsidian/60 px-2 py-1 text-zinc-400">Telegram</span>
+            </div>
+          </div>
+
+          <!-- Flow diagram -->
+          <div class="rounded-2xl border border-zinc-800/80 bg-obsidian p-4 sm:p-5" role="img" aria-label="Flujo: Cliente, Agentes Especializados, Make y APIs, WhatsApp y Telegram">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">pipeline.flow</span>
+              <span class="inline-flex items-center gap-1.5 font-mono text-[10px] text-emerald-300"><span class="pulse-dot relative h-1.5 w-1.5 rounded-full bg-emerald"></span>live</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-0">
+              <div class="flow-node flex-1 rounded-xl border border-zinc-800 bg-graphite px-3 py-3 text-center">
+                <p class="font-mono text-[10px] text-zinc-500">01</p>
+                <p class="text-[13px] font-semibold text-zinc-100 mt-0.5">Cliente</p>
+              </div>
+              <div class="flow-line sm:block hidden h-px w-6 bg-zinc-800" style="--d:0s"></div>
+              <div class="flow-line-y sm:hidden mx-auto h-5 w-px bg-zinc-800" style="--d:0s"></div>
+              <div class="flex-1 rounded-xl border border-emerald/30 bg-emerald/[0.06] px-3 py-3 text-center">
+                <p class="font-mono text-[10px] text-emerald-400/70">02</p>
+                <p class="text-[13px] font-semibold text-emerald-300 mt-0.5">Agentes Especializados</p>
+              </div>
+              <div class="flow-line sm:block hidden h-px w-6 bg-zinc-800" style="--d:.6s"></div>
+              <div class="flow-line-y sm:hidden mx-auto h-5 w-px bg-zinc-800" style="--d:.6s"></div>
+              <div class="flex-1 rounded-xl border border-zinc-800 bg-graphite px-3 py-3 text-center">
+                <p class="font-mono text-[10px] text-zinc-500">03</p>
+                <p class="text-[13px] font-semibold text-zinc-100 mt-0.5">Make &amp; APIs</p>
+              </div>
+              <div class="flow-line sm:block hidden h-px w-6 bg-zinc-800" style="--d:1.2s"></div>
+              <div class="flow-line-y sm:hidden mx-auto h-5 w-px bg-zinc-800" style="--d:1.2s"></div>
+              <div class="flex-1 rounded-xl border border-zinc-800 bg-graphite px-3 py-3 text-center">
+                <p class="font-mono text-[10px] text-zinc-500">04</p>
+                <p class="text-[13px] font-semibold text-zinc-100 mt-0.5">WhatsApp &amp; Telegram</p>
+              </div>
+            </div>
+            <div class="mt-4 rounded-lg border border-zinc-800/80 bg-graphite/60 px-3 py-2 font-mono text-[11px] leading-relaxed text-zinc-500 overflow-x-auto whitespace-nowrap">
+              <span class="text-emerald-400">❯</span> order.received <span class="text-zinc-700">→</span> agent.route() <span class="text-zinc-700">→</span> make.webhook <span class="text-zinc-700">→</span> notify(<span class="text-emerald-300">"wa"</span>, <span class="text-emerald-300">"tg"</span>) <span class="text-emerald-400">✓</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Certifications -->
+      <div id="certificaciones" class="reveal scroll-mt-24 pt-6">
+        <div class="flex items-end justify-between gap-4 mb-4 px-1">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500">Educación Médica Continua</p>
+            <h2 class="mt-1 text-xl sm:text-2xl font-semibold tracking-tight text-zinc-50">Certificaciones</h2>
+          </div>
+          <span class="hidden sm:inline font-mono text-[11px] text-zinc-600">Toca para ver ↗</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <button type="button" data-cert="assets/harvard-cert.png" data-title="Harvard Medical School — Stem Cell Medicine: Parkinson's Disease"
+            class="cert-card press card card-glow text-left rounded-3xl border border-zinc-800/80 bg-graphite p-4 sm:p-5 flex gap-4 items-center" style="--glow: rgba(6,182,212,0.10)">
+            <div class="shrink-0 h-24 w-[74px] sm:h-28 sm:w-[86px] overflow-hidden rounded-lg border border-zinc-800 bg-zinc-100">
+              <img src="assets/harvard-cert.png" alt="" decoding="async" class="cert-thumb h-full w-full object-cover object-top" />
+            </div>
+            <div class="min-w-0">
+              <p class="font-mono text-[10px] uppercase tracking-wider text-cyan-300">Harvard Medical School</p>
+              <h3 class="mt-1 text-[15px] font-semibold leading-snug text-zinc-100">Stem Cell Medicine: Parkinson's Disease</h3>
+              <div class="mt-2.5 flex flex-wrap items-center gap-1.5">
+                <span class="font-mono text-[10px] rounded-md border border-cyan/20 bg-cyan/[0.06] px-1.5 py-0.5 text-cyan-300">2.00 AMA PRA Cat. 1™</span>
+                <span class="font-mono text-[10px] rounded-md border border-zinc-800 px-1.5 py-0.5 text-zinc-500">Dic 2026</span>
+              </div>
+              <p class="cert-cta mt-2.5 text-xs text-zinc-500 transition-colors">Ver certificado →</p>
+            </div>
+          </button>
+
+          <button type="button" data-cert="assets/stanford-cert.png" data-title="Stanford Medicine — Hypertension in Primary Care"
+            class="cert-card press card card-glow text-left rounded-3xl border border-zinc-800/80 bg-graphite p-4 sm:p-5 flex gap-4 items-center" style="--glow: rgba(6,182,212,0.10)">
+            <div class="shrink-0 h-24 w-[74px] sm:h-28 sm:w-[86px] overflow-hidden rounded-lg border border-zinc-800 bg-white">
+              <img src="assets/stanford-cert.png" alt="" decoding="async" class="cert-thumb h-full w-full object-cover object-[50%_20%]" />
+            </div>
+            <div class="min-w-0">
+              <p class="font-mono text-[10px] uppercase tracking-wider text-cyan-300">Stanford University School of Medicine</p>
+              <h3 class="mt-1 text-[15px] font-semibold leading-snug text-zinc-100">Hypertension in Primary Care - Improving Control and Reducing Risk</h3>
+              <div class="mt-2.5 flex flex-wrap items-center gap-1.5">
+                <span class="font-mono text-[10px] rounded-md border border-cyan/20 bg-cyan/[0.06] px-1.5 py-0.5 text-cyan-300">1.50 AMA PRA Cat. 1™</span>
+                <span class="font-mono text-[10px] rounded-md border border-zinc-800 px-1.5 py-0.5 text-zinc-500">ID 49147</span>
+                <span class="font-mono text-[10px] rounded-md border border-zinc-800 px-1.5 py-0.5 text-zinc-500">Sep 2026</span>
+              </div>
+              <p class="cert-cta mt-2.5 text-xs text-zinc-500 transition-colors">Ver certificado →</p>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Skills -->
+      <div class="reveal pt-6">
+        <div class="mb-4 px-1">
+          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500">Perfil híbrido</p>
+          <h2 class="mt-1 text-xl sm:text-2xl font-semibold tracking-tight text-zinc-50">Habilidades</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="card card-glow rounded-3xl border border-zinc-800/80 bg-graphite p-6" style="--glow: rgba(6,182,212,0.10)">
+            <div class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-cyan"></span><h3 class="text-sm font-semibold text-zinc-100">Ciencias Biomédicas &amp; Wet Lab</h3></div>
+            <ul class="mt-5 divide-y divide-zinc-800/80 text-sm">
+              <li class="flex items-center justify-between py-2.5"><span class="text-zinc-300">Hipermetilación de ADN</span><span class="font-mono text-[10px] text-cyan-300/80">EPIGEN</span></li>
+              <li class="flex items-center justify-between py-2.5"><span class="text-zinc-300">Extracción de Proteínas</span><span class="font-mono text-[10px] text-cyan-300/80">PROT</span></li>
+              <li class="flex items-center justify-between py-2.5"><span class="text-zinc-300">Pasaje y Cultivo Celular</span><span class="font-mono text-[10px] text-cyan-300/80">CELL</span></li>
+              <li class="flex items-center justify-between py-2.5"><span class="text-zinc-300">Investigación Oncológica</span><span class="font-mono text-[10px] text-cyan-300/80">ONCO</span></li>
+              <li class="flex items-center justify-between py-2.5"><span class="text-zinc-300">Análisis Científico</span><span class="font-mono text-[10px] text-cyan-300/80">DATA</span></li>
+            </ul>
+          </div>
+          <div class="card card-glow rounded-3xl border border-zinc-800/80 bg-graphite p-6" style="--glow: rgba(16,185,129,0.10)">
+            <div class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-emerald"></span><h3 class="text-sm font-semibold text-zinc-100">Desarrollo, IA &amp; Automatización</h3></div>
+            <ul class="mt-5 divide-y divide-zinc-800/80 text-sm">
+              <li class="flex items-center justify-between py-2.5"><span class="text-zinc-300">Python</span><span class="font-mono text-[10px] text-emerald-300/80">.py</span></li>
+              <li class="flex items-center justify-between py-2.5"><span class="text-zinc-300">Claude Code</span><span class="font-mono text-[10px] text-emerald-300/80">AI</span></li>
+              <li class="flex items-center justify-between py-2.5"><span class="text-zinc-300">Make</span><span class="font-mono text-[10px] text-emerald-300/80">NO-CODE</span></li>
+              <li class="flex items-center justify-between py-2.5"><span class="text-zinc-300">Integración de APIs</span><span class="font-mono text-[10px] text-emerald-300/80">REST</span></li>
+              <li class="flex items-center justify-between py-2.5"><span class="text-zinc-300">Sistemas Multi-Agente</span><span class="font-mono text-[10px] text-emerald-300/80">AGENTS</span></li>
+              <li class="flex items-center justify-between py-2.5"><span class="text-zinc-300">Bots de WhatsApp/Telegram</span><span class="font-mono text-[10px] text-emerald-300/80">BOTS</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lab calculator -->
+      <article id="laboratorio" class="reveal card rounded-3xl border border-zinc-800/80 bg-graphite p-6 sm:p-8 scroll-mt-24 mt-6">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500">Mini-herramienta de laboratorio</p>
+            <h2 class="mt-1 text-xl sm:text-2xl font-semibold tracking-tight text-zinc-50">Calculadora de Diluciones</h2>
+          </div>
+          <span class="font-mono text-sm sm:text-base rounded-lg border border-cyan/25 bg-cyan/[0.06] px-3 py-1.5 text-cyan-300">C<sub>1</sub>V<sub>1</sub> = C<sub>2</sub>V<sub>2</sub></span>
+        </div>
+
+        <!-- Solve-for segmented control -->
+        <div class="mt-6">
+          <p class="font-mono text-[10px] uppercase tracking-wider text-zinc-500 mb-2">Resolver para</p>
+          <div id="seg" role="radiogroup" aria-label="Variable a resolver" class="relative grid grid-cols-4 p-1 rounded-xl border border-zinc-800 bg-obsidian">
+            <span id="segInd" aria-hidden="true" class="seg-indicator absolute top-1 bottom-1 left-1 w-[calc((100%-0.5rem)/4)] rounded-lg bg-zinc-800/90 border border-zinc-700/60"></span>
+            <button type="button" role="radio" data-solve="c1" class="relative z-10 h-9 font-mono text-[13px] text-zinc-100">C₁</button>
+            <button type="button" role="radio" data-solve="v1" class="relative z-10 h-9 font-mono text-[13px] text-zinc-500">V₁</button>
+            <button type="button" role="radio" data-solve="c2" class="relative z-10 h-9 font-mono text-[13px] text-zinc-500">C₂</button>
+            <button type="button" role="radio" data-solve="v2" class="relative z-10 h-9 font-mono text-[13px] text-zinc-500">V₂</button>
+          </div>
+        </div>
+
+        <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3" id="calcFields">
+          <!-- generated by JS -->
+        </div>
+
+        <div class="mt-5 rounded-2xl border border-zinc-800 bg-obsidian p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3" aria-live="polite">
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Resultado · <span id="resLabel">C₁</span></p>
+            <p class="mt-1 font-mono text-3xl font-semibold text-zinc-50"><span id="resNum" class="result-num">—</span> <span id="resUnit" class="text-lg text-cyan-300"></span></p>
+          </div>
+          <p id="resNote" class="font-mono text-[11px] text-zinc-500 sm:text-right max-w-xs"></p>
+        </div>
+        <p class="mt-3 font-mono text-[10px] text-zinc-600">Herramienta educativa. Verifica siempre tus cálculos según el protocolo del laboratorio.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="border-t border-zinc-900">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-8 pb-[max(2rem,env(safe-area-inset-bottom))] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-600">
+      <p>© <span id="year">2026</span> Juan Maldonado Colón</p>
+      <p class="font-mono">Biomedicina <span class="text-cyan">●</span> × IA <span class="text-emerald">●</span></p>
+    </div>
+  </footer>
+
+  <!-- ============ MODAL ============ -->
+  <div id="modal" class="modal fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-8" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div data-close class="absolute inset-0 bg-obsidian/70 backdrop-blur-md"></div>
+    <div class="modal-panel relative w-full max-w-4xl max-h-[92dvh] flex flex-col rounded-2xl sm:rounded-3xl border border-zinc-800 bg-graphite/90 backdrop-blur-md shadow-[0_40px_120px_-20px_rgba(0,0,0,0.9)]">
+      <div class="flex items-center justify-between gap-3 px-4 sm:px-5 h-14 border-b border-zinc-800/80 shrink-0">
+        <p id="modalTitle" class="text-sm font-medium text-zinc-200 truncate"></p>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <a id="modalOpen" href="#" target="_blank" rel="noopener" class="press grid place-items-center h-9 w-9 rounded-lg text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800" aria-label="Abrir en pestaña nueva">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+          </a>
+          <button type="button" data-close class="press grid place-items-center h-9 w-9 rounded-lg text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800" aria-label="Cerrar">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="overflow-auto p-3 sm:p-5">
+        <img id="modalImg" src="" alt="" class="mx-auto w-full h-auto max-h-[calc(92dvh-6rem)] object-contain rounded-lg bg-white" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite" class="toast fixed left-1/2 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-[60] inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-graphite/90 backdrop-blur-md px-4 py-2.5 text-sm text-zinc-200 shadow-2xl pointer-events-none">
+    <span class="grid place-items-center h-5 w-5 rounded-full bg-emerald/15 text-emerald">
+      <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+    </span>
+    <span id="toastMsg">¡Copiado!</span>
+  </div>
+
+  <script>
+  (() => {
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    $('#year').textContent = new Date().getFullYear();
+
+    /* ---------- Reveal on scroll ---------- */
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -60px 0px', threshold: 0.05 });
+    $$('.reveal').forEach((el) => io.observe(el));
+
+    /* ---------- Cursor-follow glow (pointer devices only) ---------- */
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      $$('.card-glow').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          card.style.setProperty('--my', `${e.clientY - r.top}px`);
+        });
+      });
+    }
+
+    /* ---------- Toast ---------- */
+    const toast = $('#toast');
+    let toastTimer;
+    const showToast = (msg) => {
+      $('#toastMsg').textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+    };
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { clearTimeout(toastTimer); toast.classList.remove('show'); } });
+
+    /* ---------- Copy email ---------- */
+    const copyBtn = $('#copyEmail');
+    let copyTimer;
+    const fallbackCopy = (text) => {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
+      ta.remove(); return ok;
+    };
+    const setCopied = (on) => {
+      $('#lblCopy').classList.toggle('out', on);
+      $('#icoMail').classList.toggle('out', on);
+      $('#lblCopied').classList.toggle('out', !on);
+      $('#icoCheck').classList.toggle('out', !on);
+    };
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.dataset.email;
+      let ok = false;
+      try { await navigator.clipboard.writeText(email); ok = true; } catch (_) { ok = fallbackCopy(email); }
+      if (!ok) { window.location.href = `mailto:${email}`; return; }
+      setCopied(true);
+      showToast('¡Copiado! ' + email);
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => setCopied(false), 1800);
+    });
+
+    /* ---------- Certificate modal ---------- */
+    const modal = $('#modal');
+    const modalImg = $('#modalImg');
+    let lastFocus = null;
+    const openModal = (src, title) => {
+      lastFocus = document.activeElement;
+      modalImg.src = src; modalImg.alt = title;
+      $('#modalTitle').textContent = title;
+      $('#modalOpen').href = src;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.documentElement.style.overflow = 'hidden';
+      requestAnimationFrame(() => $('[data-close].press', modal).focus({ preventScroll: true }));
+    };
+    const closeModal = () => {
+      if (!modal.classList.contains('open')) return;
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.documentElement.style.overflow = '';
+      lastFocus && lastFocus.focus({ preventScroll: true });
+    };
+    $$('[data-cert]').forEach((b) => b.addEventListener('click', () => openModal(b.dataset.cert, b.dataset.title)));
+    $$('[data-close]', modal).forEach((el) => el.addEventListener('click', closeModal));
+    document.addEventListener('keydown', (e) => {
+      if (!modal.classList.contains('open')) return;
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'Tab') {
+        const f = $$('a[href], button', modal);
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    /* ---------- C1V1 = C2V2 calculator ---------- */
+    const CONC = { 'M': 1, 'mM': 1e-3, 'µM': 1e-6, 'nM': 1e-9, '%': 1, 'X': 1 };
+    const VOL = { 'L': 1, 'mL': 1e-3, 'µL': 1e-6 };
+    const FIELDS = {
+      c1: { label: 'C₁', hint: 'Concentración stock', kind: 'conc', unit: 'mM', value: '' },
+      v1: { label: 'V₁', hint: 'Volumen de stock', kind: 'vol', unit: 'µL', value: '' },
+      c2: { label: 'C₂', hint: 'Concentración final', kind: 'conc', unit: 'µM', value: '100' },
+      v2: { label: 'V₂', hint: 'Volumen final', kind: 'vol', unit: 'mL', value: '1' },
+    };
+    // sensible default example: 10 mM stock → 100 µM in 1 mL
+    FIELDS.c1.value = '10';
+    let solve = 'v1';
+
+    const fieldsEl = $('#calcFields');
+    const segBtns = $$('#seg [data-solve]');
+    const segInd = $('#segInd');
+
+    const isConc = (u) => u in CONC;
+    const sameFamily = () => {
+      // % and X only make sense with themselves
+      const a = FIELDS.c1.unit, b = FIELDS.c2.unit;
+      const rel = (u) => (u === '%' || u === 'X') ? u : 'molar';
+      return rel(a) === rel(b);
+    };
+
+    const renderFields = () => {
+      fieldsEl.innerHTML = '';
+      Object.entries(FIELDS).forEach(([key, f]) => {
+        if (key === solve) return;
+        const units = f.kind === 'conc' ? Object.keys(CONC) : Object.keys(VOL);
+        const accent = f.kind === 'conc' ? 'focus-within:border-cyan/60' : 'focus-within:border-emerald/60';
+        const wrap = document.createElement('label');
+        wrap.className = `block rounded-xl border border-zinc-800 bg-obsidian px-3.5 pt-2.5 pb-2 transition-colors ${accent}`;
+        wrap.innerHTML = `
+          <span class="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+            <span><span class="text-zinc-300">${f.label}</span> · ${f.hint}</span>
+          </span>
+          <span class="mt-1 flex items-center gap-2">
+            <input type="number" inputmode="decimal" step="any" min="0" placeholder="0" value="${f.value}"
+              data-key="${key}" class="w-full min-w-0 bg-transparent font-mono text-xl text-zinc-50 placeholder:text-zinc-700 outline-none" />
+            <select data-unit="${key}" aria-label="Unidad de ${f.label}"
+              class="shrink-0 rounded-lg border border-zinc-800 bg-graphite px-2 py-1.5 font-mono text-xs text-zinc-300 outline-none focus:border-zinc-600">
+              ${units.map((u) => `<option ${u === f.unit ? 'selected' : ''}>${u}</option>`).join('')}
+            </select>
+          </span>`;
+        fieldsEl.appendChild(wrap);
+      });
+      // Unit selector for the solved variable
+      const sf = FIELDS[solve];
+      const units = sf.kind === 'conc' ? Object.keys(CONC) : Object.keys(VOL);
+      const out = document.createElement('label');
+      out.className = 'block rounded-xl border border-dashed border-zinc-800 px-3.5 pt-2.5 pb-2';
+      out.innerHTML = `
+        <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-500"><span class="text-cyan-300">${sf.label}</span> · ${sf.hint} (incógnita)</span>
+        <span class="mt-1 flex items-center justify-between gap-2">
+          <span class="font-mono text-xl text-zinc-600">?</span>
+          <select data-unit="${solve}" aria-label="Unidad del resultado"
+            class="shrink-0 rounded-lg border border-zinc-800 bg-graphite px-2 py-1.5 font-mono text-xs text-zinc-300 outline-none focus:border-zinc-600">
+            ${units.map((u) => `<option ${u === sf.unit ? 'selected' : ''}>${u}</option>`).join('')}
+          </select>
+        </span>`;
+      fieldsEl.appendChild(out);
+    };
+
+    const fmt = (n) => {
+      if (!isFinite(n)) return '—';
+      const abs = Math.abs(n);
+      if (abs !== 0 && (abs < 1e-3 || abs >= 1e7)) return n.toExponential(3);
+      return Number(n.toPrecision(5)).toLocaleString('es-PR', { maximumFractionDigits: 4 });
+    };
+
+    let lastShown = '';
+    const compute = () => {
+      const toBase = (k) => {
+        const f = FIELDS[k];
+        const v = parseFloat(f.value);
+        if (!isFinite(v) || v < 0) return NaN;
+        return v * (f.kind === 'conc' ? CONC[f.unit] : VOL[f.unit]);
+      };
+      const c1 = toBase('c1'), v1 = toBase('v1'), c2 = toBase('c2'), v2 = toBase('v2');
+      let base = NaN, note = '';
+      if (!sameFamily()) {
+        note = 'C₁ y C₂ deben usar el mismo tipo de unidad (molar, % o X).';
+      } else {
+        switch (solve) {
+          case 'c1': base = (c2 * v2) / v1; break;
+          case 'v1': base = (c2 * v2) / c1; break;
+          case 'c2': base = (c1 * v1) / v2; break;
+          case 'v2': base = (c1 * v1) / c2; break;
+        }
+      }
+      const sf = FIELDS[solve];
+      const val = base / (sf.kind === 'conc' ? CONC[sf.unit] : VOL[sf.unit]);
+      const shown = isFinite(val) ? fmt(val) : '—';
+
+      if (!note && isFinite(c1) && isFinite(c2) && solve !== 'c1' && solve !== 'c2' && c2 > c1) note = '⚠ C₂ > C₁: no es una dilución.';
+      if (!note && solve === 'v1' && isFinite(base) && isFinite(v2)) {
+        const diluent = (v2 - base) / VOL[FIELDS.v2.unit];
+        if (diluent >= 0) note = `Añade ${fmt(diluent)} ${FIELDS.v2.unit} de diluyente.`;
+      }
+      if (!note && solve === 'v2' && isFinite(base) && isFinite(v1)) {
+        const diluent = (base - v1) / VOL[sf.unit];
+        if (diluent >= 0) note = `Añade ${fmt(diluent)} ${sf.unit} de diluyente.`;
+      }
+      if (!note && isFinite(c1) && isFinite(c2) && c2 > 0 && sameFamily() && solve !== 'c1' && solve !== 'c2') note = `Factor de dilución 1:${fmt(c1 / c2)}`;
+
+      const numEl = $('#resNum');
+      if (shown !== lastShown) {
+        numEl.classList.add('updating');
+        requestAnimationFrame(() => requestAnimationFrame(() => numEl.classList.remove('updating')));
+      }
+      lastShown = shown;
+      numEl.textContent = shown;
+      $('#resUnit').textContent = isFinite(val) ? sf.unit : '';
+      $('#resLabel').textContent = sf.label;
+      $('#resNote').textContent = note;
+    };
+
+    const setSolve = (key) => {
+      solve = key;
+      const i = segBtns.findIndex((b) => b.dataset.solve === key);
+      segInd.style.transform = `translateX(${i * 100}%)`;
+      segBtns.forEach((b) => {
+        const on = b.dataset.solve === key;
+        b.setAttribute('aria-checked', on);
+        b.classList.toggle('text-zinc-100', on);
+        b.classList.toggle('text-zinc-500', !on);
+      });
+      renderFields();
+      compute();
+    };
+
+    segBtns.forEach((b) => b.addEventListener('click', () => setSolve(b.dataset.solve)));
+    fieldsEl.addEventListener('input', (e) => {
+      const k = e.target.dataset.key;
+      if (k) { FIELDS[k].value = e.target.value; compute(); }
+    });
+    fieldsEl.addEventListener('change', (e) => {
+      const k = e.target.dataset.unit;
+      if (k) { FIELDS[k].unit = e.target.value; compute(); }
+    });
+
+    setSolve('v1');
+  })();
+  </script>
+</body>
+</html>
