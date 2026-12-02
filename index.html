@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Juan Maldonado Colón — Biomedical & AI Architect</title>
   <meta name="description" content="Biomedical Sciences student (3rd year, PUCPR), prostate cancer research volunteer at PHSU and multi-agent AI & automation architect." />
-  <meta name="theme-color" content="#09090B" />
+  <meta name="theme-color" content="#000000" />
   <meta name="color-scheme" content="dark" />
 
   <!-- Open Graph (Instagram DM / WhatsApp) -->
@@ -27,7 +27,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="assets/perfil.jpg" />
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -36,14 +36,16 @@
       theme: {
         extend: {
           colors: {
-            obsidian: '#09090B',
-            graphite: '#121215',
+            obsidian: '#000000',
+            graphite: '#050507',
             line: '#18181B',
-            cyan: { DEFAULT: '#06B6D4', 300: '#67E8F9', 400: '#22D3EE', 500: '#06B6D4' },
-            emerald: { DEFAULT: '#10B981', 300: '#6EE7B7', 400: '#34D399', 500: '#10B981' },
+            cobalt: '#1D4ED8',
+            cyan: { DEFAULT: '#06B6D4', 300: '#22D3EE', 400: '#22D3EE', 500: '#06B6D4' },
+            emerald: { DEFAULT: '#10B981', 300: '#34D399', 400: '#34D399', 500: '#10B981' },
           },
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
           },
         },
@@ -58,7 +60,7 @@
       --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
     }
     html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
-    body { background: #09090B; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; }
+    body { background: #000000; color: #D4D4D8; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; }
     html.is-loading body { overflow: hidden; }
     ::selection { background: rgba(6, 182, 212, 0.3); color: #fff; }
     [hidden] { display: none !important; }
@@ -77,8 +79,8 @@
     /* ---------- Backgrounds ---------- */
     .arch-grid {
       background-image:
-        linear-gradient(to right, #18181B 1px, transparent 1px),
-        linear-gradient(to bottom, #18181B 1px, transparent 1px);
+        linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px);
       background-size: 56px 56px;
       -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 35%, transparent 80%);
               mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 35%, transparent 80%);
@@ -107,7 +109,11 @@
       opacity: 0; transition: opacity 250ms ease;
     }
     @media (hover: hover) and (pointer: fine) {
-      .card:hover { border-color: rgb(63 63 70); }
+      .card:hover { border-color: rgba(255,255,255,0.14); }
+      .glass:hover::after { opacity: 1; }
+      .btn-white:hover { background: #E4E4E7; }
+      .btn-metal:hover { background: linear-gradient(#0A0A0E, #0A0A0E) padding-box, linear-gradient(135deg, rgba(255,255,255,0.75), rgba(161,161,170,0.35) 45%, rgba(255,255,255,0.55) 75%, rgba(113,113,122,0.3)) border-box; }
+      .pill-nav .nav-a:hover { color: #fff; }
       .card-glow:hover::before { opacity: 1; }
       .cert-card:hover .cert-img { transform: scale(1.03); }
       .cert-card:hover .cert-cta { color: #fafafa; }
@@ -208,9 +214,50 @@
       .rig-enter { transform: none; }
       .modal-panel, .modal.open .modal-panel { transform: none; }
       .toast, .toast.show { transform: translate(-50%, 0); }
-      .nav-ind, .seg-pill, .tab-pill, .conn-fill, .magnetic, .lift, .cert-img { transition-duration: 0ms; }
+      .nav-ind, .nav-pill-ind, .seg-pill, .tab-pill, .conn-fill, .magnetic, .lift, .cert-img { transition-duration: 0ms; }
       .bubble { transform: none; }
     }
+
+    /* ================= Art direction: OLED black · Bento glass ================= */
+    h1, h2, .font-display { font-family: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif; letter-spacing: -0.03em; }
+    h3 { font-family: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif; letter-spacing: -0.02em; }
+    .metal-text {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 38%, #A1A1AA 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 0.06em;
+    }
+    .glass {
+      position: relative;
+      background: rgba(10, 10, 14, 0.80);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.03), 0 30px 60px -40px rgba(0,0,0,0.9);
+    }
+    .glass::after {
+      content: ''; position: absolute; left: 10%; right: 10%; top: -1px; height: 1px; pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.65) 50%, transparent);
+      opacity: 0; transition: opacity 300ms ease;
+    }
+    .ambient { position: absolute; z-index: -1; pointer-events: none; border-radius: 9999px; }
+    .ambient-cobalt { background: radial-gradient(closest-side, rgba(29,78,216,0.12), transparent); }
+    .ambient-cyan { background: radial-gradient(closest-side, rgba(6,182,212,0.09), transparent); }
+    .pill-nav {
+      background: rgba(0, 0, 0, 0.62);
+      -webkit-backdrop-filter: blur(20px) saturate(140%); backdrop-filter: blur(20px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 16px 40px -16px rgba(0,0,0,0.95);
+    }
+    .nav-pill-ind {
+      width: 0; transition: transform 380ms var(--ease-in-out), width 380ms var(--ease-in-out);
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 0 20px -6px rgba(34,211,238,0.45);
+    }
+    .btn-white { background: #FFFFFF; color: #000000; box-shadow: 0 10px 30px -12px rgba(255,255,255,0.35); }
+    .btn-metal {
+      color: #FFFFFF; border: 1px solid transparent;
+      background: linear-gradient(#000, #000) padding-box,
+                  linear-gradient(135deg, rgba(255,255,255,0.55), rgba(113,113,122,0.25) 45%, rgba(255,255,255,0.4) 75%, rgba(113,113,122,0.2)) border-box;
+    }
+    .kicker { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: #71717A; }
   </style>
 </head>
 
@@ -244,206 +291,290 @@
     </div>
   </div>
 
-  <!-- =================== NAV =================== -->
-  <header class="fixed top-0 inset-x-0 z-50">
-    <div class="mx-auto max-w-6xl px-3 sm:px-6 pt-[max(0.6rem,env(safe-area-inset-top))]">
-      <nav class="rounded-2xl border border-zinc-800/80 bg-obsidian/60 backdrop-blur-md supports-[backdrop-filter]:bg-obsidian/50" aria-label="Main">
-        <div class="flex items-center justify-between gap-3 h-14 px-3 sm:px-4">
-          <a href="#home" data-nav-link="home" class="press flex items-center gap-2 rounded-lg font-mono text-[15px] font-semibold tracking-tight text-zinc-100" aria-label="juan.bio — Home">
-            <span class="grid place-items-center h-7 w-7 rounded-lg bg-graphite border border-zinc-800">
+  <!-- =================== NAV (floating pill) =================== -->
+  <header class="fixed top-0 inset-x-0 z-50 pointer-events-none">
+    <div class="mx-auto max-w-6xl px-2.5 sm:px-6 pt-[max(0.75rem,env(safe-area-inset-top))] flex flex-col items-center gap-2">
+      <nav class="pill-nav pointer-events-auto w-full md:w-auto max-w-full rounded-full" aria-label="Main">
+        <div class="flex items-center justify-between gap-2 md:gap-4 h-14 pl-2 pr-2 sm:pl-3">
+          <a href="#home" data-nav-link="home" class="press flex items-center gap-2 rounded-full pr-1 font-mono text-[15px] font-semibold tracking-tight text-white shrink-0" aria-label="juan.bio — Home">
+            <span class="grid place-items-center h-8 w-8 rounded-full bg-graphite border border-white/10">
               <span class="h-2 w-2 rounded-full bg-gradient-to-br from-cyan to-emerald shadow-[0_0_10px_rgba(16,185,129,0.8)]"></span>
             </span>
-            <span>juan<span class="text-emerald">.bio</span></span>
+            <span>juan<span class="text-emerald-300">.bio</span></span>
           </a>
 
-          <div class="nav-group relative hidden md:flex items-center text-[13px]">
-            <a href="#home" data-nav="home" class="nav-a px-3.5 py-2 text-zinc-400 hover:text-zinc-100 transition-colors" data-i18n="nav.home">Home</a>
-            <a href="#about" data-nav="about" class="nav-a px-3.5 py-2 text-zinc-400 hover:text-zinc-100 transition-colors" data-i18n="nav.about">About</a>
-            <a href="#showcase" data-nav="showcase" class="nav-a px-3.5 py-2 text-zinc-400 hover:text-zinc-100 transition-colors" data-i18n="nav.showcase">Showcase</a>
-            <a href="#contact" data-nav="contact" class="nav-a px-3.5 py-2 text-zinc-400 hover:text-zinc-100 transition-colors" data-i18n="nav.contact">Contact</a>
-            <span aria-hidden="true" class="nav-ind absolute -bottom-[9px] left-0 h-[2px] bg-gradient-to-r from-cyan to-emerald shadow-[0_0_12px_rgba(16,185,129,0.7)]"></span>
+          <div class="nav-group relative hidden md:flex items-center p-1 text-[13px] font-medium">
+            <span aria-hidden="true" class="nav-pill-ind absolute top-1 bottom-1 left-0 rounded-full"></span>
+            <a href="#home" data-nav="home" class="nav-a relative z-10 px-4 py-1.5 rounded-full text-zinc-400 transition-colors" data-i18n="nav.home">Home</a>
+            <a href="#about" data-nav="about" class="nav-a relative z-10 px-4 py-1.5 rounded-full text-zinc-400 transition-colors" data-i18n="nav.about">About</a>
+            <a href="#showcase" data-nav="showcase" class="nav-a relative z-10 px-4 py-1.5 rounded-full text-zinc-400 transition-colors" data-i18n="nav.showcase">Showcase</a>
+            <a href="#contact" data-nav="contact" class="nav-a relative z-10 px-4 py-1.5 rounded-full text-zinc-400 transition-colors" data-i18n="nav.contact">Contact</a>
           </div>
 
-          <div id="langToggle" role="group" aria-label="Language / Idioma" class="relative grid grid-cols-2 p-0.5 rounded-lg border border-zinc-800 bg-graphite font-mono text-[11px] font-semibold">
-            <span aria-hidden="true" class="seg-pill absolute top-0.5 bottom-0.5 left-0.5 w-[calc(50%-2px)] rounded-md bg-zinc-800 border border-zinc-700/60"></span>
-            <button type="button" data-lang="es" class="press relative z-10 h-7 w-9 rounded-md text-zinc-500">ES</button>
-            <button type="button" data-lang="en" class="press relative z-10 h-7 w-9 rounded-md text-zinc-500">EN</button>
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <div id="langToggle" role="group" aria-label="Language / Idioma" class="relative grid grid-cols-2 p-0.5 rounded-full border border-white/10 bg-graphite font-mono text-[11px] font-semibold">
+              <span aria-hidden="true" class="seg-pill absolute top-0.5 bottom-0.5 left-0.5 w-[calc(50%-2px)] rounded-full bg-white/10 border border-white/15"></span>
+              <button type="button" data-lang="es" class="press relative z-10 h-8 w-9 rounded-full text-zinc-500">ES</button>
+              <button type="button" data-lang="en" class="press relative z-10 h-8 w-9 rounded-full text-zinc-500">EN</button>
+            </div>
+            <a href="#contact" data-nav-link="contact" class="press btn-white inline-flex items-center gap-1.5 h-9 px-3 sm:px-4 rounded-full text-[13px] font-semibold">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/></svg>
+              <span class="sr-only min-[375px]:not-sr-only" data-i18n="nav.cta">Contact</span>
+            </a>
           </div>
         </div>
+      </nav>
 
-        <div class="nav-group relative md:hidden grid grid-cols-4 border-t border-zinc-800/70 text-[12px]">
-          <a href="#home" data-nav="home" class="nav-a h-10 grid place-items-center text-zinc-400 transition-colors" data-i18n="nav.home">Home</a>
-          <a href="#about" data-nav="about" class="nav-a h-10 grid place-items-center text-zinc-400 transition-colors" data-i18n="nav.about">About</a>
-          <a href="#showcase" data-nav="showcase" class="nav-a h-10 grid place-items-center text-zinc-400 transition-colors" data-i18n="nav.showcase">Showcase</a>
-          <a href="#contact" data-nav="contact" class="nav-a h-10 grid place-items-center text-zinc-400 transition-colors" data-i18n="nav.contact">Contact</a>
-          <span aria-hidden="true" class="nav-ind absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-cyan to-emerald shadow-[0_0_12px_rgba(16,185,129,0.7)]"></span>
+      <nav class="pill-nav md:hidden pointer-events-auto w-full max-w-[22rem] rounded-full" aria-label="Sections">
+        <div class="nav-group relative grid grid-cols-4 p-1 text-[12px] font-medium">
+          <span aria-hidden="true" class="nav-pill-ind absolute top-1 bottom-1 left-0 rounded-full"></span>
+          <a href="#home" data-nav="home" class="nav-a relative z-10 h-8 grid place-items-center rounded-full text-zinc-400 transition-colors whitespace-nowrap" data-i18n="nav.home">Home</a>
+          <a href="#about" data-nav="about" class="nav-a relative z-10 h-8 grid place-items-center rounded-full text-zinc-400 transition-colors whitespace-nowrap" data-i18n="nav.about">About</a>
+          <a href="#showcase" data-nav="showcase" class="nav-a relative z-10 h-8 grid place-items-center rounded-full text-zinc-400 transition-colors whitespace-nowrap" data-i18n="nav.showcase">Showcase</a>
+          <a href="#contact" data-nav="contact" class="nav-a relative z-10 h-8 grid place-items-center rounded-full text-zinc-400 transition-colors whitespace-nowrap" data-i18n="nav.contact">Contact</a>
         </div>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- =================== HERO =================== -->
-    <section id="home" data-section class="relative overflow-x-clip pt-36 md:pt-32 pb-20 lg:pb-24 lg:min-h-[100svh] flex items-center">
-      <div aria-hidden="true" class="pointer-events-none absolute inset-0 arch-grid"></div>
-      <div aria-hidden="true" class="pointer-events-none absolute top-10 -left-32 h-[380px] w-[380px] rounded-full bg-cyan/[0.09] blur-[90px]"></div>
-      <div aria-hidden="true" class="pointer-events-none absolute top-40 -right-24 h-[420px] w-[420px] rounded-full bg-emerald/[0.08] blur-[100px]"></div>
+    <!-- =================== HERO (asymmetric bento) =================== -->
+    <section id="home" data-section class="relative isolate overflow-x-clip pt-40 md:pt-32 pb-24 lg:pb-28 lg:min-h-[100svh] flex items-center">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 arch-grid"></div>
+      <div aria-hidden="true" class="ambient ambient-cobalt top-0 -left-40 h-[640px] w-[640px]"></div>
+      <div aria-hidden="true" class="ambient ambient-cyan top-24 right-[-10rem] h-[620px] w-[620px]"></div>
 
-      <div class="relative w-full mx-auto max-w-6xl px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-14 lg:gap-8 items-center">
-        <!-- Left -->
-        <div>
-          <p class="hero-reveal reveal inline-flex items-center gap-2.5 rounded-full border border-emerald/25 bg-emerald/[0.06] px-3.5 py-1.5 font-mono text-[10px] sm:text-xs tracking-[0.06em]">
+      <div class="relative w-full mx-auto max-w-6xl px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] gap-16 lg:gap-10 items-center">
+        <!-- Left: authority & clarity -->
+        <div class="min-w-0">
+          <p class="hero-reveal reveal inline-flex items-center gap-2.5 rounded-full border border-emerald/25 bg-emerald/[0.06] px-3.5 py-1.5 font-mono text-[10px] sm:text-[11px] tracking-[0.06em]">
             <span class="pulse-dot relative h-2 w-2 shrink-0 rounded-full bg-emerald text-emerald"></span>
-            <span class="shimmer" data-i18n="hero.available">AVAILABLE FOR RESEARCH &amp; COLLABORATIONS</span>
+            <span class="shimmer" data-i18n="hero.available">AVAILABLE FOR RESEARCH &amp; AI PROJECTS</span>
           </p>
 
-          <h1 class="hero-reveal reveal mt-6 text-[2.6rem] leading-[1.03] sm:text-6xl lg:text-[4.6rem] font-extrabold tracking-[-0.035em] text-zinc-50" data-i18n="hero.title"><span class="grad-cyan">Biomedical</span> &amp; <span class="grad-emerald">AI</span> Architect</h1>
+          <h1 class="hero-reveal reveal mt-7 text-[clamp(2.8rem,5.2vw,4.6rem)] leading-[0.98] font-bold metal-text">Juan Maldonado Colón</h1>
 
-          <p class="hero-reveal reveal mt-4 text-lg sm:text-xl font-semibold text-zinc-200">
-            Juan Maldonado Colón, BS <span class="font-mono text-sm font-medium text-zinc-500">(Candidate)</span>
+          <p class="hero-reveal reveal mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span class="font-display text-xl sm:text-2xl font-semibold tracking-tight text-white" data-i18n="hero.title"><span class="grad-cyan">Biomedical</span> &amp; <span class="grad-emerald">AI</span> Architect</span>
+            <span class="font-mono text-[11px] text-zinc-500">BS (Candidate) · PUCPR</span>
           </p>
 
-          <p class="hero-reveal reveal mt-4 font-mono text-[13px] sm:text-[15px] text-zinc-300 min-h-[3.4em] sm:min-h-[1.7em]" aria-hidden="true">
-            <span class="text-emerald">❯</span>
+          <p class="hero-reveal reveal mt-4 font-mono text-[13px] sm:text-[14px] text-cyan-300 min-h-[3.4em] sm:min-h-[1.7em]" aria-hidden="true">
+            <span class="text-emerald-300">❯</span>
             <span id="tw"></span><span id="caret" class="caret"></span>
           </p>
           <span class="sr-only" data-i18n="hero.srRoles">Prostate Cancer Research Volunteer at PHSU; Multi-Agent and Automation Systems Builder; Biomedical Sciences, 3rd year, PUCPR; Founder at Mystery Scent Vault.</span>
 
-          <ul class="hero-reveal reveal mt-6 flex flex-wrap gap-1.5 font-mono text-[11px]">
-            <li class="rounded-md border border-cyan/20 bg-cyan/[0.06] px-2 py-1 text-cyan-300">Molecular Biology</li>
-            <li class="rounded-md border border-cyan/20 bg-cyan/[0.06] px-2 py-1 text-cyan-300">DNA Hypermethylation</li>
-            <li class="rounded-md border border-emerald/20 bg-emerald/[0.06] px-2 py-1 text-emerald-300">Python</li>
-            <li class="rounded-md border border-emerald/20 bg-emerald/[0.06] px-2 py-1 text-emerald-300">Claude Code</li>
-            <li class="rounded-md border border-emerald/20 bg-emerald/[0.06] px-2 py-1 text-emerald-300">Make &amp; APIs</li>
-          </ul>
+          <p class="hero-reveal reveal mt-5 max-w-xl text-[15px] sm:text-base leading-relaxed text-zinc-300" data-i18n="hero.summary">A hybrid profile across <span class="text-white">Biomedical Sciences</span>, <span class="text-white">oncology research at PHSU</span> and <span class="text-white">AI automation</span>: I work at the bench on prostate cancer models and turn lab workflows into reproducible Python and multi-agent systems.</p>
 
-          <div class="hero-reveal reveal mt-8 flex flex-wrap items-center gap-2.5">
-            <a href="#showcase" data-nav-link="showcase" class="press inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-zinc-100 text-zinc-950 text-sm font-semibold hover:bg-white">
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-              <span data-i18n="hero.explore">Explore my work below</span>
+          <div class="hero-reveal reveal mt-9 flex flex-wrap items-center gap-3">
+            <a href="#showcase" data-nav-link="showcase" class="press btn-white inline-flex items-center gap-2 h-12 px-6 rounded-full text-sm font-semibold">
+              <span data-i18n="hero.projects">View projects</span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <a href="#contact" data-nav-link="contact" class="press inline-flex items-center gap-2 h-11 px-4 rounded-xl border border-zinc-800 bg-graphite/70 text-sm font-medium text-zinc-200 hover:border-zinc-700">
-              <span data-i18n="hero.contact">Get in touch</span>
-              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            <a href="Juan_Maldonado_Colon.vcf" download="Juan_Maldonado_Colon.vcf" class="press btn-metal inline-flex items-center gap-2 h-12 px-5 rounded-full text-sm font-medium">
+              <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg>
+              <span data-i18n="hero.vcf">Save contact</span> <span class="font-mono text-[11px] text-zinc-500">vCard</span>
             </a>
           </div>
         </div>
 
-        <!-- Right: lanyard -->
-        <div class="relative flex justify-center lg:-mt-44 select-none">
-          <div id="rigWrap" class="rig-wrap rig-enter">
-            <div id="rig" class="relative flex flex-col items-center">
-              <span aria-hidden="true" class="lg:hidden metal block h-2.5 w-14 rounded-full"></span>
-              <div aria-hidden="true" class="strap relative w-8 h-28 lg:h-60 rounded-b-sm overflow-hidden lg:[mask-image:linear-gradient(to_bottom,transparent,#000_30%)] lg:[-webkit-mask-image:linear-gradient(to_bottom,transparent,#000_30%)]">
-                <span class="strap-text absolute inset-0 flex items-center justify-center font-mono text-[9px] font-semibold text-zinc-400 whitespace-nowrap">PHSU • AI LAB • PHSU • AI LAB</span>
-                <span class="absolute inset-y-0 left-[3px] border-l border-dashed border-zinc-700/70"></span>
-                <span class="absolute inset-y-0 right-[3px] border-r border-dashed border-zinc-700/70"></span>
-              </div>
-              <div aria-hidden="true" class="relative -mt-1 flex flex-col items-center z-10">
-                <span class="metal block h-6 w-10 rounded-md"></span>
-                <span class="block h-5 w-5 -mt-1 rounded-full border-[3px] border-zinc-400 border-t-zinc-200"></span>
-              </div>
+        <!-- Right: 3D badge + bento micro-cards -->
+        <div class="relative min-w-0 grid grid-cols-1 lg:grid-cols-[auto_minmax(0,1fr)] gap-14 lg:gap-5 items-center">
+          <div class="relative flex justify-center lg:-mt-40 select-none">
+            <div id="rigWrap" class="rig-wrap rig-enter">
+              <div id="rig" class="relative flex flex-col items-center">
+                <span aria-hidden="true" class="lg:hidden metal block h-2.5 w-14 rounded-full"></span>
+                <div aria-hidden="true" class="strap relative w-8 h-28 lg:h-60 rounded-b-sm overflow-hidden lg:[mask-image:linear-gradient(to_bottom,transparent,#000_30%)] lg:[-webkit-mask-image:linear-gradient(to_bottom,transparent,#000_30%)]">
+                  <span class="strap-text absolute inset-0 flex items-center justify-center font-mono text-[9px] font-semibold text-zinc-400 whitespace-nowrap">PHSU • AI LAB • PHSU • AI LAB</span>
+                  <span class="absolute inset-y-0 left-[3px] border-l border-dashed border-zinc-700/70"></span>
+                  <span class="absolute inset-y-0 right-[3px] border-r border-dashed border-zinc-700/70"></span>
+                </div>
+                <div aria-hidden="true" class="relative -mt-1 flex flex-col items-center z-10">
+                  <span class="metal block h-6 w-10 rounded-md"></span>
+                  <span class="block h-5 w-5 -mt-1 rounded-full border-[3px] border-zinc-400 border-t-zinc-200"></span>
+                </div>
+                <div class="-mt-3" style="perspective: 900px;">
+                  <div id="badge" class="relative w-[272px] sm:w-[300px] rounded-[22px] p-[1px] bg-gradient-to-br from-cyan/50 via-zinc-700/60 to-emerald/50 shadow-[0_40px_80px_-24px_rgba(0,0,0,0.9),0_0_60px_-20px_rgba(6,182,212,0.35)]"
+                       role="img" aria-label="ID badge — Juan Maldonado Colón: Biomedical Research, AI & Automation">
+                    <div class="badge-glass relative overflow-hidden rounded-[21px] p-4">
+                      <div id="shine" aria-hidden="true" class="pointer-events-none absolute -inset-x-1/2 inset-y-0 bg-[linear-gradient(105deg,transparent_35%,rgba(255,255,255,0.10)_45%,rgba(103,232,249,0.08)_50%,transparent_60%)]"></div>
+                      <div class="mx-auto mb-3 h-2.5 w-14 rounded-full bg-obsidian shadow-[inset_0_1px_3px_rgba(0,0,0,0.9)] border border-zinc-800"></div>
 
-              <div class="-mt-3" style="perspective: 900px;">
-                <div id="badge" class="relative w-[272px] sm:w-[300px] rounded-[22px] p-[1px] bg-gradient-to-br from-cyan/50 via-zinc-700/60 to-emerald/50 shadow-[0_40px_80px_-24px_rgba(0,0,0,0.9),0_0_60px_-20px_rgba(6,182,212,0.35)]"
-                     role="img" aria-label="ID badge — Juan Maldonado Colón: Biomedical Research, AI & Automation">
-                  <div class="badge-glass relative overflow-hidden rounded-[21px] p-4">
-                    <div id="shine" aria-hidden="true" class="pointer-events-none absolute -inset-x-1/2 inset-y-0 bg-[linear-gradient(105deg,transparent_35%,rgba(255,255,255,0.10)_45%,rgba(103,232,249,0.08)_50%,transparent_60%)]"></div>
-                    <div class="mx-auto mb-3 h-2.5 w-14 rounded-full bg-obsidian shadow-[inset_0_1px_3px_rgba(0,0,0,0.9)] border border-zinc-800"></div>
+                      <div class="flex items-center justify-between font-mono text-[9.5px] tracking-wider">
+                        <span class="text-zinc-400">PHSU <span class="text-zinc-600">•</span> AI LAB</span>
+                        <span class="inline-flex items-center gap-1 text-emerald-300"><span class="pulse-dot relative h-1.5 w-1.5 rounded-full bg-emerald text-emerald"></span>ACTIVE</span>
+                      </div>
 
-                    <div class="flex items-center justify-between font-mono text-[9.5px] tracking-wider">
-                      <span class="text-zinc-400">PHSU <span class="text-zinc-600">•</span> AI LAB</span>
-                      <span class="inline-flex items-center gap-1 text-emerald-300"><span class="pulse-dot relative h-1.5 w-1.5 rounded-full bg-emerald text-emerald"></span>ACTIVE</span>
-                    </div>
+                      <div class="relative mt-3 overflow-hidden rounded-xl border border-white/10">
+                        <img src="assets/perfil.jpg" alt="" width="1376" height="768" decoding="async" draggable="false"
+                             class="block w-full aspect-[4/3.3] object-cover object-[22%_45%] pointer-events-none" />
+                        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-obsidian/60 via-transparent to-transparent"></div>
+                        <span class="absolute left-2 bottom-2 rounded-md bg-obsidian/70 backdrop-blur px-1.5 py-0.5 font-mono text-[9px] text-zinc-300">ID · JMC-0426</span>
+                      </div>
 
-                    <div class="relative mt-3 overflow-hidden rounded-xl border border-white/10">
-                      <img src="assets/perfil.jpg" alt="" width="1376" height="768" decoding="async" draggable="false"
-                           class="block w-full aspect-[4/3.3] object-cover object-[22%_45%] pointer-events-none" />
-                      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-obsidian/60 via-transparent to-transparent"></div>
-                      <span class="absolute left-2 bottom-2 rounded-md bg-obsidian/70 backdrop-blur px-1.5 py-0.5 font-mono text-[9px] text-zinc-300">ID · JMC-0426</span>
-                    </div>
+                      <p class="mt-3.5 text-[17px] font-bold tracking-tight text-zinc-50 leading-tight">Juan Maldonado Colón</p>
+                      <p class="font-mono text-[10px] text-zinc-500 mt-0.5">BS (Candidate) · PUCPR</p>
+                      <div class="mt-2.5 flex flex-wrap gap-1">
+                        <span class="rounded-md border border-cyan/25 bg-cyan/[0.08] px-1.5 py-0.5 font-mono text-[9.5px] text-cyan-300" data-i18n="badge.role1">Biomedical Research</span>
+                        <span class="rounded-md border border-emerald/25 bg-emerald/[0.08] px-1.5 py-0.5 font-mono text-[9.5px] text-emerald-300" data-i18n="badge.role2">AI &amp; Automation</span>
+                      </div>
 
-                    <p class="mt-3.5 text-[17px] font-bold tracking-tight text-zinc-50 leading-tight">Juan Maldonado Colón</p>
-                    <p class="font-mono text-[10px] text-zinc-500 mt-0.5">BS (Candidate) · PUCPR</p>
-                    <div class="mt-2.5 flex flex-wrap gap-1">
-                      <span class="rounded-md border border-cyan/25 bg-cyan/[0.08] px-1.5 py-0.5 font-mono text-[9.5px] text-cyan-300" data-i18n="badge.role1">Biomedical Research</span>
-                      <span class="rounded-md border border-emerald/25 bg-emerald/[0.08] px-1.5 py-0.5 font-mono text-[9.5px] text-emerald-300" data-i18n="badge.role2">AI &amp; Automation</span>
-                    </div>
-
-                    <div class="mt-3.5 pt-3 border-t border-dashed border-zinc-800 flex items-end gap-3">
-                      <svg id="qr" class="h-[58px] w-[58px] shrink-0 rounded-md bg-zinc-100 p-1" viewBox="0 0 21 21" aria-hidden="true" shape-rendering="crispEdges"></svg>
-                      <div class="min-w-0 flex-1 font-mono text-[9px] leading-[1.6] text-zinc-500">
-                        <p><span class="text-zinc-600">ACCESS</span> <span class="text-cyan-300">WET-LAB</span> · <span class="text-emerald-300">DEV</span></p>
-                        <p><span class="text-zinc-600">VALID</span> <span class="text-zinc-300">2026 — 2027</span></p>
-                        <div class="barcode mt-1.5 h-5 w-full opacity-70 rounded-[1px]"></div>
+                      <div class="mt-3.5 pt-3 border-t border-dashed border-zinc-800 flex items-end gap-3">
+                        <svg id="qr" class="h-[58px] w-[58px] shrink-0 rounded-md bg-zinc-100 p-1" viewBox="0 0 21 21" aria-hidden="true" shape-rendering="crispEdges"></svg>
+                        <div class="min-w-0 flex-1 font-mono text-[9px] leading-[1.6] text-zinc-500">
+                          <p><span class="text-zinc-600">ACCESS</span> <span class="text-cyan-300">WET-LAB</span> · <span class="text-emerald-300">DEV</span></p>
+                          <p><span class="text-zinc-600">VALID</span> <span class="text-zinc-300">2026 — 2027</span></p>
+                          <div class="barcode mt-1.5 h-5 w-full opacity-70 rounded-[1px]"></div>
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
+            <p class="absolute -bottom-9 left-1/2 -translate-x-1/2 font-mono text-[10px] text-zinc-600 whitespace-nowrap" data-i18n="badge.hint">↔ drag or tilt the badge</p>
           </div>
-          <p class="absolute -bottom-9 left-1/2 -translate-x-1/2 font-mono text-[10px] text-zinc-600 whitespace-nowrap" data-i18n="badge.hint">↔ drag or tilt the badge</p>
+
+          <div class="grid grid-cols-2 lg:grid-cols-1 gap-3" data-stagger>
+            <div class="reveal card glass col-span-2 lg:col-span-1 rounded-2xl p-4">
+              <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500" data-i18n="mini.focusK">Current focus</p>
+              <p class="mt-2 font-display text-[15px] font-semibold leading-snug text-white" data-i18n="mini.focus">Molecular Oncology &amp; Bioinformatics</p>
+              <p class="mt-1.5 font-mono text-[11px] text-cyan-300">@ PHSU</p>
+            </div>
+            <div class="reveal card glass rounded-2xl p-4 min-w-0">
+              <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">Core Stack</p>
+              <ul class="mt-2.5 flex flex-wrap gap-1 font-mono text-[10.5px]">
+                <li class="rounded-md border border-emerald/25 bg-emerald/[0.07] px-1.5 py-0.5 text-emerald-300">Python</li>
+                <li class="rounded-md border border-emerald/25 bg-emerald/[0.07] px-1.5 py-0.5 text-emerald-300">pandas</li>
+                <li class="rounded-md border border-cyan/25 bg-cyan/[0.07] px-1.5 py-0.5 text-cyan-300">Claude Code</li>
+                <li class="rounded-md border border-cyan/25 bg-cyan/[0.07] px-1.5 py-0.5 text-cyan-300">Make</li>
+              </ul>
+            </div>
+            <div class="reveal card glass rounded-2xl p-4 min-w-0">
+              <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500" data-i18n="mini.locK">Location</p>
+              <p class="mt-2 font-display text-[15px] font-semibold text-white inline-flex items-center gap-1.5">
+                <svg class="h-4 w-4 text-cyan-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+                Puerto Rico
+              </p>
+              <p class="mt-1.5 font-mono text-[11px] text-zinc-500">UTC−4 · AST</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- =================== ABOUT =================== -->
-    <section id="about" data-section class="relative mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-24 scroll-mt-24">
-      <div class="reveal mb-8">
-        <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500" data-i18n="about.kicker">// About me</p>
-        <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-zinc-50" data-i18n="about.title">Science at the bench. <span class="text-zinc-500">Systems in the cloud.</span></h2>
+    <section id="about" data-section class="relative mx-auto max-w-6xl px-4 sm:px-6 py-24 sm:py-32 lg:py-36 scroll-mt-24 isolate overflow-x-clip">
+      <div aria-hidden="true" class="ambient ambient-cobalt top-24 left-[-6rem] h-[560px] w-[560px]"></div>
+      <div aria-hidden="true" class="ambient ambient-cyan bottom-10 right-[-4rem] h-[520px] w-[520px]"></div>
+      <div class="reveal mb-12 sm:mb-14">
+        <p class="kicker" data-i18n="about.kicker">// About me</p>
+        <h2 class="mt-2 text-[2rem] sm:text-5xl font-bold leading-[1.05] metal-text" data-i18n="about.title">Science at the bench. <span class="text-zinc-500">Systems in the cloud.</span></h2>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4" data-stagger>
         <!-- Story -->
-        <article class="reveal card card-glow lg:col-span-7 rounded-3xl border border-zinc-800/80 bg-graphite p-6 sm:p-8">
-          <div class="space-y-4 text-[15px] leading-relaxed text-zinc-400">
+        <article class="reveal card card-glow lg:col-span-7 rounded-3xl glass p-6 sm:p-8">
+          <div class="space-y-4 text-[15px] leading-relaxed text-zinc-300">
             <p data-i18n="about.p1">I'm a <span class="text-zinc-100">3rd-year Biomedical Sciences</span> student at <span class="text-zinc-100">PUCPR</span> and a prostate cancer research volunteer at <span class="text-cyan-300">Ponce Health Sciences University (PHSU)</span>, where I work at the bench with molecular techniques such as DNA hypermethylation, protein extraction and cell culture.</p>
             <p data-i18n="about.p2">In parallel, I'm a <span class="text-zinc-100">Claude Coder</span> and automation architect. I build intelligent multi-agent systems wired to Python, Make, APIs, WhatsApp and Telegram — the same analytical mindset I bring to science runs my own digital decant business, <span class="text-emerald-300">Mystery Scent Vault</span>.</p>
           </div>
 
           <div class="mt-7 grid grid-cols-2 gap-2.5">
-            <a href="Juan_Maldonado_Colon.vcf" download="Juan_Maldonado_Colon.vcf" class="press col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2 h-12 px-4 rounded-xl bg-zinc-100 text-zinc-950 text-sm font-semibold hover:bg-white">
+            <a href="Juan_Maldonado_Colon.vcf" download="Juan_Maldonado_Colon.vcf" class="press btn-white col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2 h-12 px-4 rounded-full text-sm font-semibold">
               <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg>
               <span data-i18n="cta.vcf">Save contact</span> <span class="font-mono text-[11px] text-zinc-500">.vcf</span>
             </a>
-            <a href="https://wa.me/19393324625" target="_blank" rel="noopener" class="press col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2 h-12 px-4 rounded-xl bg-emerald text-zinc-950 text-sm font-semibold shadow-[0_0_0_1px_rgba(16,185,129,0.4),0_8px_30px_-8px_rgba(16,185,129,0.6)] hover:bg-emerald-400">
+            <a href="https://wa.me/19393324625" target="_blank" rel="noopener" class="press col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2 h-12 px-4 rounded-full bg-emerald text-zinc-950 text-sm font-semibold shadow-[0_0_0_1px_rgba(16,185,129,0.4),0_8px_30px_-8px_rgba(16,185,129,0.6)] hover:bg-emerald-400">
               <svg class="wa-ico h-[18px] w-[18px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35ZM12.05 21.5h-.01a9.43 9.43 0 0 1-4.8-1.32l-.35-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44 2.52 0 4.89.99 6.67 2.77a9.37 9.37 0 0 1 2.76 6.68c0 5.2-4.24 9.44-9.44 9.44Zm8.04-17.48A11.3 11.3 0 0 0 12.05.7C5.78.7.68 5.8.68 12.06c0 2 .52 3.96 1.52 5.68L.58 23.7l6.1-1.6a11.33 11.33 0 0 0 5.37 1.37h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.04-1.18-5.89-3.33-8.04Z"/></svg>
               WhatsApp
             </a>
-            <a href="https://instagram.com/xx_g4brielll" target="_blank" rel="noopener" class="press inline-flex items-center justify-center gap-2 h-12 px-3 rounded-xl border border-zinc-800 bg-obsidian/60 text-zinc-200 hover:border-zinc-700">
+            <a href="https://instagram.com/xx_g4brielll" target="_blank" rel="noopener" class="press inline-flex items-center justify-center gap-2 h-12 px-3 rounded-full btn-metal text-zinc-200">
               <svg class="h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg>
               <span class="font-mono text-[12px] truncate">@xx_g4brielll</span>
             </a>
-            <button type="button" data-copy-email class="press inline-flex items-center justify-center gap-2 h-12 px-3 rounded-xl border border-zinc-800 bg-obsidian/60 text-zinc-200 hover:border-zinc-700">
+            <button type="button" data-copy-email class="press inline-flex items-center justify-center gap-2 h-12 px-3 rounded-full btn-metal text-zinc-200">
               <svg class="h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-8A2.5 2.5 0 0 0 3 5.5v8A2.5 2.5 0 0 0 5.5 16H8"/></svg>
               <span class="text-[13px] font-medium" data-i18n="cta.copy">Copy email</span>
             </button>
           </div>
         </article>
 
-        <!-- Timeline -->
-        <article class="reveal card lg:col-span-5 lg:row-span-2 rounded-3xl border border-zinc-800/80 bg-graphite p-6 sm:p-8">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-semibold text-zinc-100" data-i18n="tl.title">Academic &amp; professional path</h3>
-            <span class="font-mono text-[10px] text-zinc-600">timeline.log</span>
+        <!-- Pillars -->
+        <div class="reveal lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4">
+          <div class="card card-glow rounded-3xl glass p-5 sm:p-6" style="--glow: rgba(6,182,212,0.12)">
+            <div class="flex items-center justify-between">
+              <span class="grid place-items-center h-10 w-10 rounded-xl border border-cyan/25 bg-cyan/10 text-cyan-300">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.5L4.5 19A1.5 1.5 0 0 0 5.8 21h12.4a1.5 1.5 0 0 0 1.3-2L14 9.5V3"/><path d="M7.5 15h9"/></svg>
+              </span>
+              <span class="font-mono text-[10px] text-zinc-600">01</span>
+            </div>
+            <h3 class="mt-5 text-[17px] font-semibold text-white" data-i18n="pil.1t">Wet Lab</h3>
+            <p class="mt-1.5 text-[13px] leading-relaxed text-zinc-400" data-i18n="pil.1d">Cell culture, docetaxel assays, FACS and DNA hypermethylation in prostate cancer models at PHSU.</p>
           </div>
-          <ol class="relative mt-6 ml-1.5">
+          <div class="card card-glow rounded-3xl glass p-5 sm:p-6" style="--glow: rgba(16,185,129,0.12)">
+            <div class="flex items-center justify-between">
+              <span class="grid place-items-center h-10 w-10 rounded-xl border border-emerald/25 bg-emerald/10 text-emerald-300">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="5" r="1.7"/><circle cx="19" cy="5" r="1.7"/><circle cx="5" cy="19" r="1.7"/><circle cx="19" cy="19" r="1.7"/><path d="m6.3 6.3 3.8 3.8M17.7 6.3l-3.8 3.8M6.3 17.7l3.8-3.8M17.7 17.7l-3.8-3.8"/></svg>
+              </span>
+              <span class="font-mono text-[10px] text-zinc-600">02</span>
+            </div>
+            <h3 class="mt-5 text-[17px] font-semibold text-white" data-i18n="pil.2t">AI Automation</h3>
+            <p class="mt-1.5 text-[13px] leading-relaxed text-zinc-400" data-i18n="pil.2d">Multi-agent systems wired to Python, Make and APIs that turn manual workflows into reproducible pipelines.</p>
+          </div>
+          <div class="card card-glow rounded-3xl glass p-5 sm:p-6" style="--glow: rgba(29,78,216,0.16)">
+            <div class="flex items-center justify-between">
+              <span class="grid place-items-center h-10 w-10 rounded-xl border border-white/15 bg-white/[0.06] text-white">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></svg>
+              </span>
+              <span class="font-mono text-[10px] text-zinc-600">03</span>
+            </div>
+            <h3 class="mt-5 text-[17px] font-semibold text-white" data-i18n="pil.3t">Clinical &amp; Surgical Vision</h3>
+            <p class="mt-1.5 text-[13px] leading-relaxed text-zinc-400" data-i18n="pil.3d">Harvard &amp; Stanford CME training to read the science through the patient — from pathophysiology to the surgical decision.</p>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="reveal lg:col-span-7 grid grid-cols-3 gap-2.5 sm:gap-4">
+          <div class="card card-glow rounded-3xl glass p-4 sm:p-6" style="--glow: rgba(6,182,212,0.12)">
+            <p class="font-mono text-[26px] sm:text-4xl font-semibold text-white leading-none"><span data-count="3" data-decimals="0">0</span><span class="text-cyan text-base sm:text-xl align-top" data-i18n="stat.ord">rd</span></p>
+            <p class="mt-3 text-[11px] sm:text-xs font-semibold text-zinc-300 leading-snug" data-i18n="stat.1">Year</p>
+            <p class="mt-0.5 text-[10px] sm:text-[11px] text-zinc-500 leading-snug" data-i18n="stat.1s">Biomedical Sciences &amp; PHSU Research</p>
+          </div>
+          <div class="card card-glow rounded-3xl glass p-4 sm:p-6" style="--glow: rgba(6,182,212,0.12)">
+            <p class="font-mono text-[26px] sm:text-4xl font-semibold text-white leading-none"><span data-count="3.5" data-decimals="2">0.00</span></p>
+            <p class="mt-3 text-[11px] sm:text-xs font-semibold text-zinc-300 leading-snug" data-i18n="stat.2">Credits</p>
+            <p class="mt-0.5 text-[10px] sm:text-[11px] text-zinc-500 leading-snug">AMA PRA Cat. 1 — Harvard &amp; Stanford</p>
+          </div>
+          <div class="card card-glow rounded-3xl glass p-4 sm:p-6" style="--glow: rgba(16,185,129,0.12)">
+            <p class="font-mono text-[26px] sm:text-4xl font-semibold text-white leading-none"><span data-count="24" data-decimals="0">0</span><span class="text-emerald">/7</span></p>
+            <p class="mt-3 text-[11px] sm:text-xs font-semibold text-zinc-300 leading-snug inline-flex items-center gap-1.5"><span class="pulse-dot relative h-1.5 w-1.5 rounded-full bg-emerald text-emerald"></span><span data-i18n="stat.3">Active</span></p>
+            <p class="mt-0.5 text-[10px] sm:text-[11px] text-zinc-500 leading-snug" data-i18n="stat.3s">Multi-Agent Automation</p>
+          </div>
+        </div>
+
+        <!-- Timeline -->
+        <article class="reveal card lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-3 rounded-3xl glass p-6 sm:p-8 flex flex-col">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-sm font-semibold text-zinc-100" data-i18n="tl.title">Academic &amp; professional path</h3>
+            <span class="shrink-0 pt-0.5 font-mono text-[10px] text-zinc-600">timeline.log</span>
+          </div>
+          <ol class="relative mt-6 ml-1.5 flex-1 flex flex-col justify-between gap-7">
             <span aria-hidden="true" class="absolute left-[4px] top-2 bottom-2 w-px bg-gradient-to-b from-cyan/60 via-emerald/50 to-cyan/40"></span>
-            <li class="tl reveal relative pl-7 pb-7">
+            <li class="tl reveal relative pl-7">
               <span class="absolute left-0 top-1.5 h-[9px] w-[9px] rounded-full bg-cyan shadow-[0_0_0_4px_rgba(6,182,212,0.15),0_0_14px_rgba(6,182,212,0.9)]"></span>
               <p class="font-mono text-[10px] uppercase tracking-wider text-cyan-300" data-i18n="tl.now">Present</p>
               <p class="mt-1 text-[15px] font-semibold text-zinc-100 leading-snug" data-i18n="tl.1t">Prostate Cancer Research Volunteer</p>
               <p class="text-sm text-zinc-500">Ponce Health Sciences University (PHSU)</p>
             </li>
-            <li class="tl reveal relative pl-7 pb-7">
+            <li class="tl reveal relative pl-7">
               <span class="absolute left-0 top-1.5 h-[9px] w-[9px] rounded-full bg-emerald shadow-[0_0_0_4px_rgba(16,185,129,0.15),0_0_14px_rgba(16,185,129,0.9)]"></span>
               <p class="font-mono text-[10px] uppercase tracking-wider text-emerald-300" data-i18n="tl.now">Present</p>
               <p class="mt-1 text-[15px] font-semibold text-zinc-100 leading-snug" data-i18n="tl.2t">Founder &amp; Automation Architect</p>
               <p class="text-sm text-zinc-500">Mystery Scent Vault</p>
             </li>
-            <li class="tl reveal relative pl-7 pb-7">
+            <li class="tl reveal relative pl-7">
               <span class="absolute left-0 top-1.5 h-[9px] w-[9px] rounded-full bg-cyan shadow-[0_0_0_4px_rgba(6,182,212,0.15),0_0_14px_rgba(6,182,212,0.9)]"></span>
               <p class="font-mono text-[10px] uppercase tracking-wider text-cyan-300" data-i18n="tl.3d">Sep – Dec 2026</p>
               <p class="mt-1 text-[15px] font-semibold text-zinc-100 leading-snug" data-i18n="tl.3t">CME Medical Certifications</p>
@@ -456,58 +587,43 @@
               <p class="text-sm text-zinc-500">Pontificia Universidad Católica de Puerto Rico (PUCPR)</p>
             </li>
           </ol>
+          <p class="mt-auto pt-8 font-mono text-[10px] text-zinc-600">PHSU · PUCPR · Harvard Medical School · Stanford Medicine</p>
         </article>
-
-        <!-- Stats -->
-        <div class="reveal lg:col-span-7 grid grid-cols-3 gap-2.5 sm:gap-4">
-          <div class="card card-glow rounded-3xl border border-zinc-800/80 bg-graphite p-4 sm:p-6" style="--glow: rgba(6,182,212,0.12)">
-            <p class="font-mono text-[26px] sm:text-4xl font-semibold text-zinc-50 leading-none"><span data-count="3" data-decimals="0">0</span><span class="text-cyan text-base sm:text-xl align-top" data-i18n="stat.ord">rd</span></p>
-            <p class="mt-3 text-[11px] sm:text-xs font-semibold text-zinc-300 leading-snug" data-i18n="stat.1">Year</p>
-            <p class="mt-0.5 text-[10px] sm:text-[11px] text-zinc-500 leading-snug" data-i18n="stat.1s">Biomedical Sciences &amp; PHSU Research</p>
-          </div>
-          <div class="card card-glow rounded-3xl border border-zinc-800/80 bg-graphite p-4 sm:p-6" style="--glow: rgba(6,182,212,0.12)">
-            <p class="font-mono text-[26px] sm:text-4xl font-semibold text-zinc-50 leading-none"><span data-count="3.5" data-decimals="2">0.00</span></p>
-            <p class="mt-3 text-[11px] sm:text-xs font-semibold text-zinc-300 leading-snug" data-i18n="stat.2">Credits</p>
-            <p class="mt-0.5 text-[10px] sm:text-[11px] text-zinc-500 leading-snug">AMA PRA Cat. 1 — Harvard &amp; Stanford</p>
-          </div>
-          <div class="card card-glow rounded-3xl border border-zinc-800/80 bg-graphite p-4 sm:p-6" style="--glow: rgba(16,185,129,0.12)">
-            <p class="font-mono text-[26px] sm:text-4xl font-semibold text-zinc-50 leading-none"><span data-count="24" data-decimals="0">0</span><span class="text-emerald">/7</span></p>
-            <p class="mt-3 text-[11px] sm:text-xs font-semibold text-zinc-300 leading-snug inline-flex items-center gap-1.5"><span class="pulse-dot relative h-1.5 w-1.5 rounded-full bg-emerald text-emerald"></span><span data-i18n="stat.3">Active</span></p>
-            <p class="mt-0.5 text-[10px] sm:text-[11px] text-zinc-500 leading-snug" data-i18n="stat.3s">Multi-Agent Automation</p>
-          </div>
-        </div>
       </div>
     </section>
 
     <!-- =================== SHOWCASE =================== -->
-    <section id="showcase" data-section class="relative mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-24 scroll-mt-24">
-      <div class="reveal flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 mb-8">
+    <section id="showcase" data-section class="relative mx-auto max-w-6xl px-4 sm:px-6 py-24 sm:py-32 lg:py-36 scroll-mt-24 isolate overflow-x-clip">
+      <div aria-hidden="true" class="ambient ambient-cyan top-40 left-[10%] h-[620px] w-[620px]"></div>
+      <div aria-hidden="true" class="ambient ambient-cobalt top-[45%] right-[-6rem] h-[640px] w-[640px]"></div>
+      <div class="reveal flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 sm:mb-14">
         <div>
-          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500" data-i18n="sc.kicker">// Selected work</p>
-          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-zinc-50">Portfolio Showcase</h2>
+          <p class="kicker" data-i18n="sc.kicker">// Selected work</p>
+          <h2 class="mt-2 text-[2rem] sm:text-5xl font-bold leading-[1.05] metal-text">Portfolio Showcase</h2>
+          <p class="mt-3 max-w-md text-[15px] leading-relaxed text-zinc-400" data-i18n="sc.sub">Oncology research, Python lab scripts, live automation and verified medical education.</p>
         </div>
-        <div id="tabs" role="tablist" aria-label="Portfolio Showcase" class="relative grid grid-cols-3 p-1 rounded-2xl border border-zinc-800 bg-graphite w-full sm:w-[460px]">
-          <span id="tabPill" aria-hidden="true" class="tab-pill absolute top-1 bottom-1 left-1 w-[calc((100%-0.5rem)/3)] rounded-xl bg-zinc-800 border border-zinc-700/60 shadow-[0_6px_20px_-8px_rgba(0,0,0,0.8)]"></span>
-          <button type="button" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true" class="relative z-10 h-11 px-1 rounded-xl text-[12px] sm:text-[13px] font-semibold leading-tight text-zinc-100 transition-colors" data-i18n="tab.0">Projects &amp; Lab</button>
-          <button type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1" class="relative z-10 h-11 px-1 rounded-xl text-[12px] sm:text-[13px] font-semibold leading-tight text-zinc-500 transition-colors" data-i18n="tab.1">Certifications</button>
-          <button type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" class="relative z-10 h-11 px-1 rounded-xl text-[12px] sm:text-[13px] font-semibold leading-tight text-zinc-500 transition-colors" data-i18n="tab.2">Skills &amp; Wet Lab</button>
+        <div id="tabs" role="tablist" aria-label="Portfolio Showcase" class="relative grid grid-cols-3 p-1 rounded-full glass w-full md:w-[460px] shrink-0">
+          <span id="tabPill" aria-hidden="true" class="tab-pill absolute top-1 bottom-1 left-1 w-[calc((100%-0.5rem)/3)] rounded-full bg-white/10 border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_0_20px_-6px_rgba(34,211,238,0.45)]"></span>
+          <button type="button" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true" class="relative z-10 h-11 px-1 rounded-full text-[12px] sm:text-[13px] font-semibold leading-tight text-zinc-100 transition-colors" data-i18n="tab.0">Projects &amp; Lab</button>
+          <button type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1" class="relative z-10 h-11 px-1 rounded-full text-[12px] sm:text-[13px] font-semibold leading-tight text-zinc-500 transition-colors" data-i18n="tab.1">Certifications</button>
+          <button type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" class="relative z-10 h-11 px-1 rounded-full text-[12px] sm:text-[13px] font-semibold leading-tight text-zinc-500 transition-colors" data-i18n="tab.2">Skills &amp; Wet Lab</button>
         </div>
       </div>
 
       <!-- Panel 0 -->
-      <div id="panel-0" role="tabpanel" aria-labelledby="tab-0" class="reveal grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div id="panel-0" role="tabpanel" aria-labelledby="tab-0" class="reveal grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
         <!-- Oncology -->
-        <article class="pc card card-glow rounded-3xl border border-zinc-800/80 bg-graphite p-6 sm:p-7 flex flex-col" style="--glow: rgba(6,182,212,0.10)">
+        <article class="pc card card-glow lg:col-span-7 rounded-3xl glass p-6 sm:p-8 flex flex-col" style="--glow: rgba(6,182,212,0.10)">
           <div class="flex items-start justify-between gap-3">
             <div class="grid place-items-center h-11 w-11 rounded-xl border border-cyan/25 bg-cyan/10 text-cyan">
               <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.5L4.5 19A1.5 1.5 0 0 0 5.8 21h12.4a1.5 1.5 0 0 0 1.3-2L14 9.5V3"/><path d="M7.5 15h9"/></svg>
             </div>
             <span class="font-mono text-[10px] uppercase tracking-wider text-cyan-300 border border-cyan/20 bg-cyan/[0.06] rounded-md px-2 py-1">Oncology · PHSU</span>
           </div>
-          <h3 class="mt-5 text-xl font-semibold tracking-tight text-zinc-50" data-i18n="p.title">Oncology Research — PHSU</h3>
-          <p class="mt-2 text-[15px] leading-relaxed text-zinc-400" data-i18n="p.onc">Integrating wet-lab techniques with automated data pipelines for prostate cancer research at <span class="text-zinc-200">Ponce Health Sciences University (PHSU)</span>.</p>
+          <h3 class="mt-5 text-2xl font-semibold text-white" data-i18n="p.title">Oncology Research — PHSU</h3>
+          <p class="mt-2 text-[15px] leading-relaxed text-zinc-300" data-i18n="p.onc">Integrating wet-lab techniques with automated data pipelines for prostate cancer research at <span class="text-zinc-200">Ponce Health Sciences University (PHSU)</span>.</p>
 
-          <div class="mt-5 rounded-2xl border border-zinc-800/80 bg-obsidian p-4">
+          <div class="mt-5 rounded-2xl border border-white/[0.07] bg-obsidian p-4">
             <div class="flex items-center justify-between font-mono text-[10px] text-zinc-500"><span>bench → data pipeline</span><span class="text-zinc-600" data-i18n="p.flow">workflow</span></div>
             <ol class="mt-3 flex flex-wrap items-center gap-1.5 font-mono text-[10.5px]">
               <li class="rounded-md border border-cyan/25 bg-cyan/[0.07] px-2 py-1 text-cyan-300" data-i18n="p.w1">Cell culture</li><li aria-hidden="true" class="text-zinc-700">→</li>
@@ -539,17 +655,17 @@
         </article>
 
         <!-- Mystery Scent Vault -->
-        <article class="pc card card-glow rounded-3xl border border-zinc-800/80 bg-graphite p-6 sm:p-7" style="--glow: rgba(16,185,129,0.10)">
+        <article class="pc card card-glow lg:col-span-5 rounded-3xl glass p-6 sm:p-8 flex flex-col" style="--glow: rgba(16,185,129,0.10)">
           <div class="flex items-start justify-between gap-3">
             <div class="grid place-items-center h-11 w-11 rounded-xl border border-emerald/25 bg-emerald/10 text-emerald">
               <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="5" r="1.7"/><circle cx="19" cy="5" r="1.7"/><circle cx="5" cy="19" r="1.7"/><circle cx="19" cy="19" r="1.7"/><path d="m6.3 6.3 3.8 3.8M17.7 6.3l-3.8 3.8M6.3 17.7l3.8-3.8M17.7 17.7l-3.8-3.8"/></svg>
             </div>
             <span class="font-mono text-[10px] uppercase tracking-wider text-emerald-300 border border-emerald/20 bg-emerald/[0.06] rounded-md px-2 py-1">Multi-Agent System</span>
           </div>
-          <h3 class="mt-5 text-xl font-semibold tracking-tight text-zinc-50">Mystery Scent Vault</h3>
-          <p class="mt-2 text-[15px] leading-relaxed text-zinc-400" data-i18n="p.msv">Digital decant business run end-to-end by specialized AI agents wired to Python, Claude Code, Make, APIs, WhatsApp and Telegram.</p>
+          <h3 class="mt-5 text-2xl font-semibold text-white">Mystery Scent Vault</h3>
+          <p class="mt-2 text-[15px] leading-relaxed text-zinc-300" data-i18n="p.msv">Digital decant business run end-to-end by specialized AI agents wired to Python, Claude Code, Make, APIs, WhatsApp and Telegram.</p>
 
-          <div class="mt-5 rounded-2xl border border-zinc-800/80 bg-obsidian p-4">
+          <div class="mt-5 mb-5 rounded-2xl border border-white/[0.07] bg-obsidian p-4">
             <div class="flex flex-col sm:flex-row sm:items-stretch">
               <div class="node flex-1 rounded-xl border border-zinc-800 bg-graphite px-2 py-2.5 text-center" data-node="0"><p class="font-mono text-[9px] text-zinc-600">01</p><p class="node-title text-[12px] font-semibold text-zinc-200" data-i18n="f.0">Client</p></div>
               <div class="relative self-center sm:w-4 sm:h-px w-px h-4 bg-zinc-800 overflow-hidden"><span class="conn-fill absolute inset-0 bg-emerald" data-conn="0"></span></div>
@@ -575,18 +691,18 @@
             </div>
           </div>
 
-          <button type="button" id="simBtn" class="press mt-5 inline-flex items-center justify-center gap-2 h-11 px-4 rounded-xl bg-emerald text-zinc-950 text-sm font-semibold hover:bg-emerald-400 disabled:opacity-60 disabled:pointer-events-none">
+          <button type="button" id="simBtn" class="press mt-5 lg:mt-auto self-start inline-flex items-center justify-center gap-2 h-11 px-4 rounded-xl bg-emerald text-zinc-950 text-sm font-semibold hover:bg-emerald-400 disabled:opacity-60 disabled:pointer-events-none">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg>
             <span id="simLabel">Simulate Live Flow</span>
           </button>
         </article>
 
         <!-- Calculator -->
-        <article id="calc" class="pc card lg:col-span-2 rounded-3xl border border-zinc-800/80 bg-graphite p-6 sm:p-7">
+        <article id="calc" class="pc card lg:col-span-12 rounded-3xl glass p-6 sm:p-8">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
               <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500" data-i18n="c.kicker">Lab mini-tool</p>
-              <h3 class="mt-1 text-xl font-semibold tracking-tight text-zinc-50" data-i18n="c.title">Dilution Calculator</h3>
+              <h3 class="mt-1 text-2xl font-semibold text-white" data-i18n="c.title">Dilution Calculator</h3>
             </div>
             <span class="font-mono text-sm rounded-lg border border-cyan/25 bg-cyan/[0.06] px-3 py-1.5 text-cyan-300">C<sub>1</sub>V<sub>1</sub> = C<sub>2</sub>V<sub>2</sub></span>
           </div>
@@ -602,7 +718,7 @@
               </div>
               <div id="calcFields" class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
             </div>
-            <div class="rounded-2xl border border-zinc-800 bg-obsidian p-5 flex flex-col justify-between gap-4" aria-live="polite">
+            <div class="rounded-2xl border border-white/[0.07] bg-obsidian p-5 flex flex-col justify-between gap-4" aria-live="polite">
               <div>
                 <p class="font-mono text-[10px] uppercase tracking-wider text-zinc-500"><span data-i18n="c.result">Result</span> · <span id="resLabel">V₁</span></p>
                 <p class="mt-2 font-mono text-4xl font-semibold text-zinc-50 break-all"><span id="resNum" class="result-num">—</span> <span id="resUnit" class="text-lg text-cyan-300"></span></p>
@@ -614,20 +730,20 @@
         </article>
 
         <!-- Bioinformatics & automation scripts -->
-        <article id="bioinfo" class="pc card lg:col-span-2 rounded-3xl border border-zinc-800/80 bg-graphite p-6 sm:p-7">
+        <article id="bioinfo" class="pc card lg:col-span-12 rounded-3xl glass p-6 sm:p-8">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
               <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500" data-i18n="py.kicker">Bioinformatics &amp; Automation</p>
-              <h3 class="mt-1 text-xl font-semibold tracking-tight text-zinc-50" data-i18n="py.title">Lab scripts in Python</h3>
+              <h3 class="mt-1 text-2xl font-semibold text-white" data-i18n="py.title">Lab scripts in Python</h3>
             </div>
             <span class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider rounded-md border border-emerald/25 bg-emerald/[0.06] px-2 py-1 text-emerald-300">
               <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
               <span data-i18n="py.badge">synthetic data · no PHI</span>
             </span>
           </div>
-          <p class="mt-2 text-[15px] leading-relaxed text-zinc-400 max-w-3xl" data-i18n="py.intro">Routine bench math and cytometer exports turned into reproducible code. Pure logic and synthetic data only — no patient information (HIPAA-safe).</p>
+          <p class="mt-2 text-[15px] leading-relaxed text-zinc-300 max-w-3xl" data-i18n="py.intro">Routine bench math and cytometer exports turned into reproducible code. Pure logic and synthetic data only — no patient information (HIPAA-safe).</p>
 
-          <div class="mt-5 rounded-2xl border border-zinc-800 bg-[#0b0b0e] overflow-hidden">
+          <div class="mt-5 rounded-2xl border border-white/[0.07] bg-[#030304] overflow-hidden">
             <div class="flex items-center gap-2 border-b border-zinc-800/80 pl-3 pr-2">
               <div aria-hidden="true" class="hidden sm:flex gap-1.5 shrink-0 pr-2"><span class="h-2.5 w-2.5 rounded-full bg-zinc-700"></span><span class="h-2.5 w-2.5 rounded-full bg-zinc-700"></span><span class="h-2.5 w-2.5 rounded-full bg-zinc-700"></span></div>
               <div id="pyTabs" role="tablist" aria-label="Python scripts" class="relative flex min-w-0 flex-1 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -641,14 +757,14 @@
                 <span class="hidden sm:inline" data-i18n="py.copy">Copy</span>
               </button>
             </div>
-            <p id="pyDesc" class="px-4 pt-3 pb-1 text-[13px] leading-relaxed text-zinc-400"></p>
+            <p id="pyDesc" class="px-4 pt-3 pb-1 text-[13px] leading-relaxed text-zinc-300"></p>
             <div id="pyCode" role="tabpanel" tabindex="0" class="relative grid grid-cols-[auto_minmax(0,1fr)] max-h-[460px] overflow-auto overscroll-contain font-mono text-[11.5px] sm:text-[12.5px] leading-[1.7] pb-3 pt-2 outline-none focus-visible:ring-1 focus-visible:ring-cyan/40">
-              <pre id="pyGutter" aria-hidden="true" class="sticky left-0 z-10 select-none bg-[#0b0b0e] pl-4 pr-3 text-right text-zinc-700"></pre>
+              <pre id="pyGutter" aria-hidden="true" class="sticky left-0 z-10 select-none bg-[#030304] pl-4 pr-3 text-right text-zinc-700"></pre>
               <pre class="pr-5 w-max"><code id="pyLines" class="text-zinc-300"></code></pre>
             </div>
           </div>
 
-          <div class="mt-3 rounded-2xl border border-zinc-800 bg-obsidian overflow-hidden">
+          <div class="mt-3 rounded-2xl border border-white/[0.07] bg-obsidian overflow-hidden">
             <div class="flex items-center justify-between gap-3 pl-4 pr-2 h-11 border-b border-zinc-800/80">
               <span class="font-mono text-[11px] text-zinc-500 truncate">terminal · <span data-i18n="py.out">sample output</span></span>
               <button type="button" id="pyRun" class="press shrink-0 inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-emerald text-zinc-950 text-[12px] font-semibold hover:bg-emerald-400 disabled:opacity-60 disabled:pointer-events-none">
@@ -662,83 +778,98 @@
       </div>
 
       <!-- Panel 1: certifications -->
-      <div id="panel-1" role="tabpanel" aria-labelledby="tab-1" class="grid grid-cols-1 md:grid-cols-2 gap-4" hidden>
+      <div id="panel-1" role="tabpanel" aria-labelledby="tab-1" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5" hidden>
+        <div class="pc card md:col-span-2 rounded-3xl glass p-6 sm:p-8 grid grid-cols-1 md:grid-cols-[auto_minmax(0,1fr)_auto] gap-6 md:gap-10 items-center">
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">CME · AMA PRA Category 1™</p>
+            <p class="mt-2 flex items-baseline gap-2"><span class="font-display text-5xl sm:text-6xl font-bold metal-text">3.50</span><span class="font-mono text-sm text-cyan-300" data-i18n="cert.credits">credits</span></p>
+          </div>
+          <div class="min-w-0">
+            <p class="font-display text-lg font-semibold text-white" data-i18n="cert.inst">2 institutions · 2 clinical domains</p>
+            <p class="mt-1.5 text-[14px] leading-relaxed text-zinc-400" data-i18n="cert.sum">Regenerative medicine at Harvard Medical School and cardiovascular risk management at Stanford Medicine — clinical context for my bench research.</p>
+          </div>
+          <span class="justify-self-start md:justify-self-end inline-flex items-center gap-1.5 rounded-full border border-emerald/25 bg-emerald/[0.06] px-3 py-1.5 font-mono text-[11px] text-emerald-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span data-i18n="cert.verified">Verified certificates</span>
+          </span>
+        </div>
         <button type="button" data-cert="assets/harvard-cert.png" data-desc="cert.hDesc" data-title="Harvard Medical School — Stem Cell Medicine: Parkinson's Disease"
-          class="pc cert-card press card card-glow text-left rounded-3xl border border-zinc-800/80 bg-graphite p-4 sm:p-5" style="--glow: rgba(6,182,212,0.10)">
+          class="pc cert-card press card card-glow text-left rounded-3xl glass p-4 sm:p-6" style="--glow: rgba(6,182,212,0.10)">
           <div class="overflow-hidden rounded-2xl border border-zinc-800 bg-[#f7f3ea] aspect-[16/10]">
             <img src="assets/harvard-cert.png" alt="" decoding="async" class="cert-img h-full w-full object-cover object-[50%_18%]" />
           </div>
           <div class="mt-4 px-1">
             <p class="font-mono text-[10px] uppercase tracking-wider text-cyan-300">Harvard Medical School</p>
-            <h3 class="mt-1 text-[17px] font-semibold leading-snug text-zinc-100">Stem Cell Medicine: Parkinson's Disease</h3>
+            <h3 class="mt-1 text-lg font-semibold leading-snug text-white">Stem Cell Medicine: Parkinson's Disease</h3>
             <div class="mt-3 flex flex-wrap items-center gap-1.5 font-mono text-[10.5px]">
               <span class="rounded-md border border-cyan/20 bg-cyan/[0.06] px-1.5 py-0.5 text-cyan-300">2.00 Credits · AMA PRA Cat. 1™</span>
               <span class="rounded-md border border-zinc-800 px-1.5 py-0.5 text-zinc-500" data-i18n="cert.dec">Dec 2026</span>
             </div>
-            <p class="mt-2.5 text-[13px] leading-relaxed text-zinc-400" data-i18n="cert.hDesc">Advanced foundations in regenerative medicine that deepen my understanding of cellular and neurodegenerative processes, widening my scientific range.</p>
+            <p class="mt-2.5 text-[13px] leading-relaxed text-zinc-300" data-i18n="cert.hDesc">Advanced foundations in regenerative medicine that deepen my understanding of cellular and neurodegenerative processes, widening my scientific range.</p>
             <p class="cert-cta mt-3 text-xs text-zinc-500 transition-colors" data-i18n="cert.view">View certificate →</p>
           </div>
         </button>
         <button type="button" data-cert="assets/stanford-cert.png" data-desc="cert.sDesc" data-title="Stanford University School of Medicine — Hypertension in Primary Care"
-          class="pc cert-card press card card-glow text-left rounded-3xl border border-zinc-800/80 bg-graphite p-4 sm:p-5" style="--glow: rgba(6,182,212,0.10)">
+          class="pc cert-card press card card-glow text-left rounded-3xl glass p-4 sm:p-6" style="--glow: rgba(6,182,212,0.10)">
           <div class="overflow-hidden rounded-2xl border border-zinc-800 bg-white aspect-[16/10]">
             <img src="assets/stanford-cert.png" alt="" decoding="async" class="cert-img h-full w-full object-cover object-[50%_10%]" />
           </div>
           <div class="mt-4 px-1">
             <p class="font-mono text-[10px] uppercase tracking-wider text-cyan-300">Stanford University School of Medicine</p>
-            <h3 class="mt-1 text-[17px] font-semibold leading-snug text-zinc-100">Hypertension in Primary Care — Improving Control and Reducing Risk</h3>
+            <h3 class="mt-1 text-lg font-semibold leading-snug text-white">Hypertension in Primary Care — Improving Control and Reducing Risk</h3>
             <div class="mt-3 flex flex-wrap items-center gap-1.5 font-mono text-[10.5px]">
               <span class="rounded-md border border-cyan/20 bg-cyan/[0.06] px-1.5 py-0.5 text-cyan-300">1.50 Credits · AMA PRA Cat. 1™</span>
               <span class="rounded-md border border-zinc-800 px-1.5 py-0.5 text-zinc-500">Event ID 49147</span>
               <span class="rounded-md border border-zinc-800 px-1.5 py-0.5 text-zinc-500" data-i18n="cert.sep">Sep 2026</span>
             </div>
-            <p class="mt-2.5 text-[13px] leading-relaxed text-zinc-400" data-i18n="cert.sDesc">Solid grounding in comprehensive clinical management and cardiovascular risk reduction, complementing my view of pathophysiology to understand the surgical patient holistically — beyond oncology.</p>
+            <p class="mt-2.5 text-[13px] leading-relaxed text-zinc-300" data-i18n="cert.sDesc">Solid grounding in comprehensive clinical management and cardiovascular risk reduction, complementing my view of pathophysiology to understand the surgical patient holistically — beyond oncology.</p>
             <p class="cert-cta mt-3 text-xs text-zinc-500 transition-colors" data-i18n="cert.view">View certificate →</p>
           </div>
         </button>
       </div>
 
       <!-- Panel 2: skills -->
-      <div id="panel-2" role="tabpanel" aria-labelledby="tab-2" class="grid grid-cols-1 lg:grid-cols-2 gap-4" hidden>
-        <div class="pc rounded-3xl border border-zinc-800/80 bg-graphite p-5 sm:p-6">
+      <div id="panel-2" role="tabpanel" aria-labelledby="tab-2" class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5" hidden>
+        <div class="pc card rounded-3xl glass p-5 sm:p-7">
           <div class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-cyan shadow-[0_0_10px_#06B6D4]"></span><h3 class="text-sm font-semibold text-zinc-100" data-i18n="s.h1">Biomedical &amp; Wet Lab</h3></div>
           <div class="mt-4 grid grid-cols-2 gap-2.5">
-            <div class="magnetic rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-cyan-300">FACS</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug" data-i18n="s.1">Flow Cytometry (FACS)</p></div>
-            <div class="magnetic rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-cyan-300">CELL</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug" data-i18n="s.2">Cell Culture &amp; Passaging</p></div>
-            <div class="magnetic rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-cyan-300">DTX</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug" data-i18n="s.3">Docetaxel Assays</p></div>
-            <div class="magnetic rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-cyan-300">EPIGEN · PROT</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug" data-i18n="s.4">DNA Hypermethylation &amp; Proteins</p></div>
+            <div class="magnetic rounded-2xl border border-white/[0.07] bg-obsidian p-4"><p class="font-mono text-[10px] text-cyan-300">FACS</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug" data-i18n="s.1">Flow Cytometry (FACS)</p></div>
+            <div class="magnetic rounded-2xl border border-white/[0.07] bg-obsidian p-4"><p class="font-mono text-[10px] text-cyan-300">CELL</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug" data-i18n="s.2">Cell Culture &amp; Passaging</p></div>
+            <div class="magnetic rounded-2xl border border-white/[0.07] bg-obsidian p-4"><p class="font-mono text-[10px] text-cyan-300">DTX</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug" data-i18n="s.3">Docetaxel Assays</p></div>
+            <div class="magnetic rounded-2xl border border-white/[0.07] bg-obsidian p-4"><p class="font-mono text-[10px] text-cyan-300">EPIGEN · PROT</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug" data-i18n="s.4">DNA Hypermethylation &amp; Proteins</p></div>
           </div>
         </div>
-        <div class="pc rounded-3xl border border-zinc-800/80 bg-graphite p-5 sm:p-6">
+        <div class="pc card rounded-3xl glass p-5 sm:p-7">
           <div class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-emerald shadow-[0_0_10px_#10B981]"></span><h3 class="text-sm font-semibold text-zinc-100" data-i18n="s.h2">AI &amp; Tech Stack</h3></div>
           <div class="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-            <div class="magnetic rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-emerald-300">.py</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug">Python &amp; Pandas</p></div>
-            <div class="magnetic rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-emerald-300">AI</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug" data-i18n="s.6">AI Automation</p></div>
-            <div class="magnetic rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-emerald-300">CLI</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug">Claude Code</p></div>
-            <div class="magnetic rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-emerald-300">HTTP</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug">Make &amp; REST APIs</p></div>
-            <div class="magnetic rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-emerald-300">BOTS</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug" data-i18n="s.9">WhatsApp / Telegram Bots</p></div>
-            <div class="magnetic rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-emerald-300">AGENTS</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug" data-i18n="s.10">Multi-Agent Systems</p></div>
+            <div class="magnetic rounded-2xl border border-white/[0.07] bg-obsidian p-4"><p class="font-mono text-[10px] text-emerald-300">.py</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug">Python &amp; Pandas</p></div>
+            <div class="magnetic rounded-2xl border border-white/[0.07] bg-obsidian p-4"><p class="font-mono text-[10px] text-emerald-300">AI</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug" data-i18n="s.6">AI Automation</p></div>
+            <div class="magnetic rounded-2xl border border-white/[0.07] bg-obsidian p-4"><p class="font-mono text-[10px] text-emerald-300">CLI</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug">Claude Code</p></div>
+            <div class="magnetic rounded-2xl border border-white/[0.07] bg-obsidian p-4"><p class="font-mono text-[10px] text-emerald-300">HTTP</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug">Make &amp; REST APIs</p></div>
+            <div class="magnetic rounded-2xl border border-white/[0.07] bg-obsidian p-4"><p class="font-mono text-[10px] text-emerald-300">BOTS</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug" data-i18n="s.9">WhatsApp / Telegram Bots</p></div>
+            <div class="magnetic rounded-2xl border border-white/[0.07] bg-obsidian p-4"><p class="font-mono text-[10px] text-emerald-300">AGENTS</p><p class="mt-6 text-[13px] font-semibold text-zinc-100 leading-snug" data-i18n="s.10">Multi-Agent Systems</p></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =================== CONTACT =================== -->
-    <section id="contact" data-section class="relative mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-24 scroll-mt-24">
-      <div class="reveal mb-8">
-        <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500" data-i18n="ct.kicker">// Contact</p>
-        <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-zinc-50" data-i18n="ct.title">Let's build something <span class="grad-cyan">scientific</span> &amp; <span class="grad-emerald">smart</span>.</h2>
+    <section id="contact" data-section class="relative mx-auto max-w-6xl px-4 sm:px-6 py-24 sm:py-32 lg:py-36 scroll-mt-24 isolate overflow-x-clip">
+      <div aria-hidden="true" class="ambient ambient-cobalt top-32 left-[20%] h-[600px] w-[600px]"></div>
+      <div class="reveal mb-12 sm:mb-14">
+        <p class="kicker" data-i18n="ct.kicker">// Contact</p>
+        <h2 class="mt-2 text-[2rem] sm:text-5xl font-bold leading-[1.05] metal-text" data-i18n="ct.title">Let's build something <span class="grad-cyan">scientific</span> &amp; <span class="grad-emerald">smart</span>.</h2>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4" data-stagger>
-        <form id="contactForm" novalidate class="reveal card rounded-3xl border border-zinc-800/80 bg-graphite p-6 sm:p-7">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5" data-stagger>
+        <form id="contactForm" novalidate class="reveal card lg:col-span-7 rounded-3xl glass p-6 sm:p-8">
           <label class="block">
             <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-500" data-i18n="ct.name">Your name</span>
-            <input id="fName" name="name" type="text" autocomplete="name" class="mt-1.5 w-full h-12 rounded-xl border border-zinc-800 bg-obsidian px-3.5 text-[16px] text-zinc-100 placeholder:text-zinc-700 outline-none transition-colors focus:border-cyan/60" data-i18n-attr="placeholder:ct.namePh" placeholder="Jane Doe" />
+            <input id="fName" name="name" type="text" autocomplete="name" class="mt-1.5 w-full h-12 rounded-xl border border-white/10 bg-obsidian px-3.5 text-[16px] text-zinc-100 placeholder:text-zinc-700 outline-none transition-colors focus:border-cyan/60" data-i18n-attr="placeholder:ct.namePh" placeholder="Jane Doe" />
           </label>
           <label class="block mt-4">
             <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-500" data-i18n="ct.msg">Message</span>
-            <textarea id="fMsg" name="message" rows="5" class="mt-1.5 w-full rounded-xl border border-zinc-800 bg-obsidian px-3.5 py-3 text-[16px] text-zinc-100 placeholder:text-zinc-700 outline-none resize-none transition-colors focus:border-cyan/60" data-i18n-attr="placeholder:ct.msgPh" placeholder="Hi Juan, I'd love to collaborate on…"></textarea>
+            <textarea id="fMsg" name="message" rows="5" class="mt-1.5 w-full rounded-xl border border-white/10 bg-obsidian px-3.5 py-3 text-[16px] text-zinc-100 placeholder:text-zinc-700 outline-none resize-none transition-colors focus:border-cyan/60" data-i18n-attr="placeholder:ct.msgPh" placeholder="Hi Juan, I'd love to collaborate on…"></textarea>
           </label>
           <p id="fErr" class="mt-1 font-mono text-[11px] text-rose-400 min-h-[1.2em]" aria-live="assertive"></p>
 
@@ -749,31 +880,31 @@
             <button type="button" role="radio" data-via="mail" class="relative z-10 h-10 text-[13px] font-semibold text-zinc-500 transition-colors">Email</button>
           </div>
 
-          <button type="submit" class="press mt-5 w-full inline-flex items-center justify-center gap-2 h-12 rounded-xl bg-zinc-100 text-zinc-950 text-sm font-semibold hover:bg-white">
+          <button type="submit" class="press btn-white mt-5 w-full inline-flex items-center justify-center gap-2 h-12 rounded-full text-sm font-semibold">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/></svg>
             <span id="sendLabel">Send via WhatsApp</span>
           </button>
           <p class="mt-3 font-mono text-[10px] text-zinc-600" data-i18n="ct.note">Opens WhatsApp (939-332-4625) or your email app with the message pre-formatted.</p>
         </form>
 
-        <div class="reveal grid grid-cols-2 gap-3 sm:gap-4 content-start">
-          <a href="https://wa.me/19393324625" target="_blank" rel="noopener" class="lift card rounded-3xl border border-zinc-800/80 bg-graphite p-5 flex flex-col justify-between min-h-[150px]">
+        <div class="reveal lg:col-span-5 grid grid-cols-2 gap-3 sm:gap-4 content-start">
+          <a href="https://wa.me/19393324625" target="_blank" rel="noopener" class="lift card rounded-3xl glass p-5 flex flex-col justify-between min-h-[150px]">
             <span id="waSlot" class="grid place-items-center h-10 w-10 rounded-xl bg-emerald/10 border border-emerald/25 text-emerald"></span>
             <div class="mt-4"><p class="text-sm font-semibold text-zinc-100">WhatsApp</p><p class="font-mono text-[11px] text-zinc-500">939-332-4625</p></div>
           </a>
-          <a href="https://instagram.com/xx_g4brielll" target="_blank" rel="noopener" class="lift card rounded-3xl border border-zinc-800/80 bg-graphite p-5 flex flex-col justify-between min-h-[150px]">
+          <a href="https://instagram.com/xx_g4brielll" target="_blank" rel="noopener" class="lift card rounded-3xl glass p-5 flex flex-col justify-between min-h-[150px]">
             <span class="grid place-items-center h-10 w-10 rounded-xl bg-zinc-800/60 border border-zinc-700/60 text-zinc-100">
               <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg>
             </span>
             <div class="mt-4 min-w-0"><p class="text-sm font-semibold text-zinc-100">Instagram</p><p class="font-mono text-[11px] text-zinc-500 truncate">@xx_g4brielll</p></div>
           </a>
-          <button type="button" data-copy-email class="lift card text-left rounded-3xl border border-zinc-800/80 bg-graphite p-5 flex flex-col justify-between min-h-[150px]">
+          <button type="button" data-copy-email class="lift card text-left rounded-3xl glass p-5 flex flex-col justify-between min-h-[150px]">
             <span class="grid place-items-center h-10 w-10 rounded-xl bg-cyan/10 border border-cyan/25 text-cyan">
               <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
             </span>
             <div class="mt-4 min-w-0 w-full"><p class="text-sm font-semibold text-zinc-100">Email</p><p class="mt-0.5 inline-flex max-w-full items-center gap-1 whitespace-nowrap font-mono text-[clamp(8.5px,2.6vw,10px)] text-emerald-300/90"><svg class="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-8A2.5 2.5 0 0 0 3 5.5v8A2.5 2.5 0 0 0 5.5 16H8"/></svg><span data-i18n="ct.tap">tap to copy</span></p><p class="font-mono text-[10.5px] text-zinc-500 break-all">Jmaldonadocolon3@pucpr.edu</p></div>
           </button>
-          <a href="Juan_Maldonado_Colon.vcf" download="Juan_Maldonado_Colon.vcf" class="lift card rounded-3xl border border-zinc-800/80 bg-graphite p-5 flex flex-col justify-between min-h-[150px]">
+          <a href="Juan_Maldonado_Colon.vcf" download="Juan_Maldonado_Colon.vcf" class="lift card rounded-3xl glass p-5 flex flex-col justify-between min-h-[150px]">
             <span class="grid place-items-center h-10 w-10 rounded-xl bg-zinc-100 text-zinc-950">
               <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
             </span>
@@ -784,7 +915,7 @@
     </section>
   </main>
 
-  <footer class="border-t border-zinc-900">
+  <footer class="border-t border-white/[0.06]">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 py-8 pb-[max(2rem,env(safe-area-inset-bottom))] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-600">
       <p>© <span id="year">2026</span> Juan Maldonado Colón · <span class="font-mono">juan.bio</span></p>
       <p class="font-mono">Biomedicine <span class="text-cyan">●</span> × AI <span class="text-emerald">●</span></p>
@@ -793,8 +924,8 @@
 
   <!-- =================== MODAL =================== -->
   <div id="modal" class="modal fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-8" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
-    <div data-close class="absolute inset-0 bg-obsidian/70 backdrop-blur-md"></div>
-    <div class="modal-panel relative w-full max-w-4xl max-h-[92dvh] flex flex-col rounded-2xl sm:rounded-3xl border border-zinc-800 bg-graphite/90 backdrop-blur-md shadow-[0_40px_120px_-20px_rgba(0,0,0,0.9)]">
+    <div data-close class="absolute inset-0 bg-black/75 backdrop-blur-md"></div>
+    <div class="modal-panel relative w-full max-w-4xl max-h-[92dvh] flex flex-col rounded-2xl sm:rounded-3xl border border-white/10 bg-graphite/90 backdrop-blur-xl shadow-[0_40px_120px_-20px_rgba(0,0,0,0.9)]">
       <div class="flex items-center justify-between gap-3 px-4 sm:px-5 h-14 border-b border-zinc-800/80 shrink-0">
         <p id="modalTitle" class="text-sm font-medium text-zinc-200 truncate"></p>
         <div class="flex items-center gap-1.5 shrink-0">
@@ -964,11 +1095,19 @@ if __name__ == "__main__":
 
     /* ================= i18n: English lives in the HTML, Spanish here ================= */
     const ES = {
-      'nav.home': 'Inicio', 'nav.about': 'Sobre mí', 'nav.showcase': 'Proyectos', 'nav.contact': 'Contacto',
-      'hero.available': 'DISPONIBLE PARA INVESTIGACIÓN &amp; COLABORACIONES',
+      'nav.home': 'Inicio', 'nav.about': 'Sobre mí', 'nav.showcase': 'Proyectos', 'nav.contact': 'Contacto', 'nav.cta': 'Contacto',
+      'hero.available': 'DISPONIBLE PARA INVESTIGACIÓN &amp; PROYECTOS IA',
       'hero.title': 'Arquitecto <span class="grad-cyan">Biomédico</span> &amp; de <span class="grad-emerald">IA</span>',
       'hero.srRoles': 'Voluntario de investigación en cáncer de próstata en PHSU; creador de sistemas multi-agente y automatización; Ciencias Biomédicas, 3er año, PUCPR; fundador de Mystery Scent Vault.',
-      'hero.explore': 'Explora mi trabajo abajo', 'hero.contact': 'Contáctame',
+      'hero.summary': 'Perfil híbrido entre las <span class="text-white">Ciencias Biomédicas</span>, la <span class="text-white">investigación oncológica en PHSU</span> y la <span class="text-white">automatización con IA</span>: trabajo en el laboratorio con modelos de cáncer de próstata y convierto los flujos de laboratorio en código Python reproducible y sistemas multi-agente.',
+      'hero.projects': 'Ver proyectos', 'hero.vcf': 'Guardar contacto',
+      'mini.focusK': 'Enfoque actual', 'mini.focus': 'Oncología Molecular &amp; Bioinformática', 'mini.locK': 'Ubicación',
+      'pil.1t': 'Laboratorio Húmedo', 'pil.1d': 'Cultivo celular, ensayos con docetaxel, FACS e hipermetilación de ADN en modelos de cáncer de próstata en PHSU.',
+      'pil.2t': 'Automatización con IA', 'pil.2d': 'Sistemas multi-agente conectados a Python, Make y APIs que convierten flujos manuales en pipelines reproducibles.',
+      'pil.3t': 'Visión Clínica / Quirúrgica', 'pil.3d': 'Formación CME de Harvard y Stanford para leer la ciencia desde el paciente — de la fisiopatología a la decisión quirúrgica.',
+      'sc.sub': 'Investigación oncológica, scripts de laboratorio en Python, automatización en vivo y educación médica verificada.',
+      'cert.credits': 'créditos', 'cert.inst': '2 instituciones · 2 dominios clínicos', 'cert.verified': 'Certificados verificados',
+      'cert.sum': 'Medicina regenerativa en Harvard Medical School y manejo del riesgo cardiovascular en Stanford Medicine — contexto clínico para mi investigación de laboratorio.',
       'badge.role1': 'Investigación Biomédica', 'badge.role2': 'IA &amp; Automatización', 'badge.hint': '↔ arrastra o inclina la credencial',
       'about.kicker': '// Sobre mí',
       'about.title': 'Ciencia en el laboratorio. <span class="text-zinc-500">Sistemas en la nube.</span>',
@@ -1030,10 +1169,10 @@ if __name__ == "__main__":
         calc: { c1: 'Concentración stock', v1: 'Volumen de stock', c2: 'Concentración final', v2: 'Volumen final', unknown: 'incógnita', family: 'C₁ y C₂ deben usar el mismo tipo de unidad (molar, % o X).', notDil: '⚠ C₂ > C₁: no es una dilución.', add: (x, u) => `Añade ${x} ${u} de diluyente.`, factor: (x) => `Factor de dilución 1:${x}` },
       },
     };
-    const summaryCard = (accent, tag, title, body) => `<div class="rounded-2xl border border-zinc-800 bg-obsidian p-4"><p class="font-mono text-[10px] text-${accent}-300">${tag}</p><p class="mt-2 text-sm font-semibold text-zinc-100">${title}</p><p class="mt-1 text-[13px] leading-relaxed text-zinc-500">${body}</p></div>`;
+    const summaryCard = (accent, tag, title, body) => `<div class="rounded-2xl border border-white/[0.07] bg-obsidian p-4"><p class="font-mono text-[10px] text-${accent}-300">${tag}</p><p class="mt-2 text-sm font-semibold text-zinc-100">${title}</p><p class="mt-1 text-[13px] leading-relaxed text-zinc-500">${body}</p></div>`;
     const sectionH = (accent, txt) => `<p class="font-mono text-[11px] uppercase tracking-wider text-${accent}-300/80">${txt}</p>`;
     const summaryHTML = (L) => `
-      <div class="space-y-6 text-[15px] leading-relaxed text-zinc-400 p-1 sm:p-2">
+      <div class="space-y-6 text-[15px] leading-relaxed text-zinc-300 p-1 sm:p-2">
         <div class="flex flex-wrap gap-1.5 font-mono text-[10.5px]"><span class="rounded-md border border-cyan/25 bg-cyan/[0.07] px-2 py-1 text-cyan-300">Ponce Health Sciences University</span><span class="rounded-md border border-zinc-800 px-2 py-1 text-zinc-500">${L.tag}</span><span class="rounded-md border border-zinc-800 px-2 py-1 text-zinc-500">Wet lab × Python</span></div>
         <div>${sectionH('zinc', L.focusH)}<p class="mt-1.5">${L.focus}</p></div>
         <div>${sectionH('cyan', L.wetH)}<div class="mt-2.5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">${L.wet.map((c) => summaryCard('cyan', ...c)).join('')}</div></div>
@@ -1151,17 +1290,17 @@ if __name__ == "__main__":
     let activeId = 'home', navLock = 0;
     function placeIndicators(instant) {
       navGroups.forEach((g) => {
-        const link = $(`[data-nav="${activeId}"]`, g), ind = $('.nav-ind', g);
+        const link = $(`[data-nav="${activeId}"]`, g), ind = $('.nav-pill-ind', g);
         $$('.nav-a', g).forEach((a) => {
           const on = a.dataset.nav === activeId;
-          a.classList.toggle('text-zinc-100', on); a.classList.toggle('text-zinc-400', !on);
+          a.classList.toggle('text-white', on); a.classList.toggle('text-zinc-400', !on);
           if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
         });
         if (!g.offsetParent) return;
         const gr = g.getBoundingClientRect(), r = link.getBoundingClientRect();
-        const inset = Math.min(14, r.width * 0.2);
         if (instant) ind.style.transition = 'none';
-        ind.style.transform = `translateX(${(r.left - gr.left + inset).toFixed(1)}px) scaleX(${((r.width - inset * 2) / 100).toFixed(3)})`;
+        ind.style.width = `${r.width.toFixed(1)}px`;
+        ind.style.transform = `translateX(${(r.left - gr.left).toFixed(1)}px)`;
         if (instant) { void ind.offsetWidth; ind.style.transition = ''; }
       });
     }
@@ -1356,7 +1495,7 @@ if __name__ == "__main__":
       if (kind === 'img') {
         modalOpts = opts;
         modalBody.innerHTML = `<img src="${opts.src}" alt="${opts.title.replace(/"/g, '&quot;')}" class="mx-auto w-full h-auto max-h-[calc(92dvh-11rem)] object-contain rounded-lg bg-white" />
-          <p id="certCaption" class="mx-auto max-w-2xl mt-4 px-1 text-[13.5px] leading-relaxed text-zinc-400"></p>`;
+          <p id="certCaption" class="mx-auto max-w-2xl mt-4 px-1 text-[13.5px] leading-relaxed text-zinc-300"></p>`;
         $('#certCaption').innerHTML = DICT[lang][opts.desc] ?? EN[opts.desc] ?? '';
         $('#modalTitle').textContent = opts.title; $('#modalOpen').href = opts.src; $('#modalOpen').hidden = false;
       } else {
@@ -1579,7 +1718,7 @@ if __name__ == "__main__":
             <span class="mt-1 flex items-center justify-between gap-2"><span class="font-mono text-xl text-zinc-600">?</span>${selectHTML(key, f)}</span></div>`;
         }
         const accent = f.kind === 'conc' ? 'focus-within:border-cyan/60' : 'focus-within:border-emerald/60';
-        return `<label class="block rounded-xl border border-zinc-800 bg-obsidian px-3.5 pt-2.5 pb-2 transition-colors ${accent}">
+        return `<label class="block rounded-xl border border-white/10 bg-obsidian px-3.5 pt-2.5 pb-2 transition-colors ${accent}">
           <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-500"><span class="text-zinc-300">${f.label}</span> · ${L[key]}</span>
           <span class="mt-1 flex items-center gap-2">
             <input type="number" inputmode="decimal" step="any" min="0" placeholder="0" value="${f.value}" data-key="${key}" class="w-full min-w-0 bg-transparent font-mono text-xl text-zinc-50 placeholder:text-zinc-700 outline-none" />
